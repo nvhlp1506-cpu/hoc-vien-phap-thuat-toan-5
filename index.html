@@ -2,7 +2,10 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0f29" />
   <title>Học Viện Pháp Thuật Toán 5 — Math Mage Arena (Kết Nối Tri Thức)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,11 +17,16 @@
   <style>
     :root {
       --font-main: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
     }
 
     * {
       box-sizing: border-box;
       user-select: none;
+      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -28,9 +36,14 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
       font-family: var(--font-main);
       background: #0b0f29;
       color: #f8fafc;
+    }
+
+    button, select {
+      touch-action: manipulation;
     }
 
     /* Giao diện kính mờ (Glassmorphism) hiện đại */
@@ -238,6 +251,98 @@
       background: rgba(255, 255, 255, 0.25);
       border-radius: 99px;
     }
+
+    /* Cuộn mượt cho modal trên iOS/Android & tránh giật hover trên thiết bị chạm */
+    .modal-scroll {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    @media (hover: none) {
+      .btn-3d:hover:not(:disabled),
+      .skill-card:hover:not(:disabled) {
+        transform: none;
+        filter: none;
+      }
+    }
+
+    /* Safe-area cho tai thỏ iPhone & thanh home iPad/mobile */
+    #hudTopOverlay {
+      padding-top: max(8px, var(--sat));
+      padding-left: max(8px, var(--sal));
+      padding-right: max(8px, var(--sar));
+    }
+
+    #skillDock {
+      padding-bottom: max(10px, var(--sab));
+      padding-left: max(10px, var(--sal));
+      padding-right: max(10px, var(--sar));
+    }
+
+    #btnUsePotion {
+      left: max(12px, var(--sal));
+    }
+
+    #stageTopicChipWrap {
+      right: max(12px, var(--sar));
+    }
+
+    /* Tối ưu cho điện thoại xoay ngang & màn hình chiều cao thấp */
+    @media (max-height: 520px) {
+      #hudTopOverlay {
+        padding-top: max(4px, var(--sat));
+        gap: 4px;
+      }
+      #hudHeaderBar {
+        padding: 4px 8px;
+      }
+      #hpBarsRow {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+      .hp-card {
+        padding: 6px 10px;
+      }
+      .hp-track {
+        height: 10px !important;
+      }
+      #skillDock {
+        padding-top: 6px;
+        padding-bottom: max(6px, var(--sab));
+      }
+      #skillGrid {
+        gap: 6px;
+      }
+      .skill-card {
+        padding: 7px 10px;
+        border-radius: 13px;
+        min-height: 44px;
+      }
+      .skill-icon-wrap {
+        width: 26px;
+        height: 26px;
+      }
+      .skill-title {
+        margin-top: 2px;
+        font-size: 12px;
+      }
+      #btnUsePotion {
+        bottom: 6px;
+        padding: 5px 9px;
+      }
+    }
+
+    @media (max-height: 520px) and (min-width: 520px) {
+      #skillGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-height: 450px) {
+      .skill-desc {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body class="flex flex-col h-[100dvh] w-screen overflow-hidden select-none">
@@ -248,143 +353,146 @@
   <div id="arenaWrapper" class="relative flex-1 w-full min-h-0 overflow-hidden">
     <canvas id="arenaCanvas"></canvas>
 
-    <!-- THANH HUD TRÊN CÙNG -->
-    <header class="absolute top-0 left-0 right-0 z-20 p-2 sm:p-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-      <!-- Trái: Cấp độ, Ải & Kinh nghiệm -->
-      <div class="glass-panel rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2.5 sm:gap-3 pointer-events-auto">
-        <div class="flex flex-col">
-          <div class="flex items-center gap-1.5 sm:gap-2">
-            <span id="stageBadge" class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-[11px] sm:text-xs font-black tracking-wide uppercase shadow">
-              Ải 1
-            </span>
-            <span id="playerLevelText" class="text-xs sm:text-sm font-extrabold text-amber-300">
-              Cấp 1
-            </span>
-          </div>
-          <div class="mt-1 flex items-center gap-1.5">
-            <span class="text-[10px] font-bold text-sky-300">EXP</span>
-            <div class="w-16 sm:w-24 h-2 bg-slate-900/90 rounded-full overflow-hidden border border-white/15">
-              <div id="expBarFill" class="h-full bg-gradient-to-r from-sky-400 to-cyan-300 transition-all duration-500" style="width: 0%;"></div>
+    <!-- KHỐI HUD TRÊN CÙNG (XẾP DỌC TỰ ĐỘNG KHÔNG BAO GIỜ CHỒNG CHÉO TRÊN MOBILE) -->
+    <div id="hudTopOverlay" class="absolute top-0 left-0 right-0 z-20 flex flex-col gap-1.5 sm:gap-2 pointer-events-none">
+      <!-- THANH HUD TRÊN CÙNG -->
+      <header id="hudHeaderBar" class="px-1 sm:px-3 pt-1 sm:pt-2 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+        <!-- Trái: Cấp độ, Ải & Kinh nghiệm -->
+        <div class="glass-panel rounded-2xl px-2.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2 sm:gap-3 pointer-events-auto min-w-0">
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <span id="stageBadge" class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-[10px] sm:text-xs font-black tracking-wide uppercase shadow whitespace-nowrap">
+                Ải 1
+              </span>
+              <span id="playerLevelText" class="text-xs sm:text-sm font-extrabold text-amber-300 whitespace-nowrap">
+                Cấp 1
+              </span>
+            </div>
+            <div class="mt-1 flex items-center gap-1.5">
+              <span class="text-[10px] font-bold text-sky-300">EXP</span>
+              <div class="w-14 sm:w-24 h-2 bg-slate-900/90 rounded-full overflow-hidden border border-white/15">
+                <div id="expBarFill" class="h-full bg-gradient-to-r from-sky-400 to-cyan-300 transition-all duration-500" style="width: 0%;"></div>
+              </div>
             </div>
           </div>
+
+          <div class="h-7 w-px bg-white/15 shrink-0"></div>
+
+          <!-- Vàng -->
+          <div class="flex items-center gap-1 sm:gap-1.5 shrink-0" title="Vàng dùng để nâng cấp trong Cửa Hàng">
+            <span class="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 text-amber-950 font-black text-[11px] sm:text-xs shadow">
+              G
+            </span>
+            <span id="goldText" class="font-black text-xs sm:text-base text-yellow-300">20</span>
+          </div>
+
+          <!-- Combo Streak -->
+          <div id="comboBadge" class="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-xl bg-gradient-to-r from-orange-500/30 to-rose-500/30 border border-orange-400/40 shrink-0">
+            <span class="text-sm">🔥</span>
+            <span id="comboText" class="font-black text-xs sm:text-sm text-orange-200">Chuỗi 0</span>
+          </div>
         </div>
 
-        <div class="h-7 w-px bg-white/15"></div>
+        <!-- Phải: Độ khó, Cửa Hàng, Thành Tựu, Nhạc nền, SFX -->
+        <div class="flex items-center gap-1 sm:gap-2 pointer-events-auto">
+          <div id="comboBadgeMobile" class="flex sm:hidden items-center gap-1 px-2 py-1.5 rounded-xl glass-panel border-orange-400/40 min-h-[34px]">
+            <span class="text-xs">🔥</span>
+            <span id="comboTextMobile" class="font-black text-xs text-orange-200">0</span>
+          </div>
 
-        <!-- Vàng -->
-        <div class="flex items-center gap-1.5" title="Vàng dùng để nâng cấp trong Cửa Hàng">
-          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 text-amber-950 font-black text-xs shadow">
-            G
-          </span>
-          <span id="goldText" class="font-black text-sm sm:text-base text-yellow-300">20</span>
+          <button id="btnDifficulty" class="btn-3d glass-panel hover:bg-white/15 rounded-xl px-2 py-1.5 sm:px-3 sm:py-2 min-h-[34px] sm:min-h-[38px] flex items-center gap-1 text-xs sm:text-sm font-extrabold text-cyan-200" title="Đổi cấp độ & chuyên đề Toán 5">
+            <svg class="w-4 h-4 text-cyan-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            <span id="diffLabel">Dễ</span>
+          </button>
+
+          <button id="btnShop" class="btn-3d rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 min-h-[34px] sm:min-h-[38px] bg-gradient-to-b from-amber-400 to-amber-600 border border-amber-200/60 shadow-[0_4px_0_#92400e] flex items-center gap-1.5 text-xs sm:text-sm font-black text-amber-950" title="Mở Cửa Hàng Pháp Thuật">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3z" />
+            </svg>
+            <span class="hidden sm:inline">Cửa Hàng</span>
+          </button>
+
+          <button id="btnProfile" class="btn-3d glass-panel rounded-xl px-2 py-1.5 sm:px-3 sm:py-2 min-h-[34px] sm:min-h-[38px] text-amber-300 flex items-center gap-1 text-xs sm:text-sm font-black" title="Thành Tựu & Thống Kê">
+            <span>🏆</span>
+            <span id="achCountBadge" class="text-[11px] font-black text-amber-200">0/8</span>
+          </button>
+
+          <button id="btnMusic" class="btn-3d glass-panel rounded-xl p-1.5 sm:p-2 min-w-[34px] min-h-[34px] sm:min-w-[38px] sm:min-h-[38px] flex items-center justify-center text-white" title="Bật / Tắt nhạc nền" aria-label="Bật tắt nhạc nền">
+            <span id="iconMusic" class="text-sm sm:text-base block leading-none opacity-55">🎵</span>
+          </button>
+
+          <button id="btnSound" class="btn-3d glass-panel rounded-xl p-1.5 sm:p-2 min-w-[34px] min-h-[34px] sm:min-w-[38px] sm:min-h-[38px] flex items-center justify-center text-white" title="Bật / Tắt hiệu ứng âm thanh" aria-label="Bật tắt hiệu ứng âm thanh">
+            <svg id="iconSoundOn" class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <svg id="iconSoundOff" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- THANH MÁU PHÁP SƯ & QUÁI VẬT -->
+      <div id="hpBarsRow" class="px-1.5 sm:px-5 flex items-start justify-between gap-2 sm:gap-3">
+        <!-- Pháp Sư (Trái) -->
+        <div class="hp-card glass-panel rounded-2xl p-2 sm:p-3 w-[48.5%] max-w-[280px]">
+          <div class="flex items-center justify-between mb-1 gap-1">
+            <span id="playerNameText" class="font-black text-[11px] sm:text-sm text-emerald-300 truncate">Pháp Sư Toán 5</span>
+            <span id="playerHpText" class="font-extrabold text-[10px] sm:text-xs text-white shrink-0">120 / 120</span>
+          </div>
+          <div class="hp-track h-3 sm:h-4 w-full">
+            <div id="playerHpTrail" class="hp-trail" style="width: 100%;"></div>
+            <div id="playerHpFill" class="hp-fill hp-fill-player" style="width: 100%;"></div>
+          </div>
+          <div class="mt-1 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-300 font-bold gap-1">
+            <span id="statAtk" class="truncate">ST: 24 • Giáp: 0</span>
+            <span id="comboMultText" class="text-amber-300 shrink-0">x1.00</span>
+          </div>
+          <div id="playerStatusRow" class="mt-1 flex flex-wrap gap-1 hidden">
+            <span id="playerShieldTag" class="px-1.5 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-300/50 text-[10px] font-black text-emerald-200">
+              🛡️ Lá Chắn (-40% ST)
+            </span>
+          </div>
         </div>
 
-        <!-- Combo Streak -->
-        <div id="comboBadge" class="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-xl bg-gradient-to-r from-orange-500/30 to-rose-500/30 border border-orange-400/40">
-          <span class="text-sm">🔥</span>
-          <span id="comboText" class="font-black text-xs sm:text-sm text-orange-200">Chuỗi 0</span>
+        <!-- Quái Vật (Phải) -->
+        <div class="hp-card glass-panel rounded-2xl p-2 sm:p-3 w-[48.5%] max-w-[280px]">
+          <div class="flex items-center justify-between mb-1 gap-1">
+            <span id="monsterNameText" class="font-black text-[11px] sm:text-sm text-rose-300 truncate">Slime Băng</span>
+            <span id="monsterHpText" class="font-extrabold text-[10px] sm:text-xs text-white shrink-0">105 / 105</span>
+          </div>
+          <div class="hp-track h-3 sm:h-4 w-full">
+            <div id="monsterHpTrail" class="hp-trail" style="width: 100%;"></div>
+            <div id="monsterHpFill" class="hp-fill hp-fill-monster" style="width: 100%;"></div>
+          </div>
+          <div class="mt-1 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-300 font-bold gap-1">
+            <span id="monsterSubtitle" class="text-purple-300 truncate">Rừng Phân Số</span>
+            <span id="monsterIntentText" class="text-rose-300 shrink-0">⚔️ Đánh 14</span>
+          </div>
+          <div id="monsterStatusRow" class="mt-1 flex flex-wrap gap-1 hidden"></div>
         </div>
-      </div>
-
-      <!-- Phải: Độ khó, Cửa Hàng, Thành Tựu, Nhạc nền, SFX -->
-      <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
-        <div id="comboBadgeMobile" class="flex sm:hidden items-center gap-1 px-2 py-1.5 rounded-xl glass-panel border-orange-400/40">
-          <span class="text-xs">🔥</span>
-          <span id="comboTextMobile" class="font-black text-xs text-orange-200">0</span>
-        </div>
-
-        <button id="btnDifficulty" class="btn-3d glass-panel hover:bg-white/15 rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-cyan-200" title="Đổi cấp độ & chuyên đề Toán 5">
-          <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-          </svg>
-          <span id="diffLabel">Dễ</span>
-        </button>
-
-        <button id="btnShop" class="btn-3d rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 bg-gradient-to-b from-amber-400 to-amber-600 border border-amber-200/60 shadow-[0_4px_0_#92400e] flex items-center gap-1.5 text-xs sm:text-sm font-black text-amber-950" title="Mở Cửa Hàng Pháp Thuật">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3z" />
-          </svg>
-          <span class="hidden sm:inline">Cửa Hàng</span>
-        </button>
-
-        <button id="btnProfile" class="btn-3d glass-panel rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 text-amber-300 flex items-center gap-1 text-xs sm:text-sm font-black" title="Thành Tựu & Thống Kê">
-          <span>🏆</span>
-          <span id="achCountBadge" class="text-[11px] font-black text-amber-200">0/8</span>
-        </button>
-
-        <button id="btnMusic" class="btn-3d glass-panel rounded-xl p-1.5 sm:p-2 text-white" title="Bật / Tắt nhạc nền" aria-label="Bật tắt nhạc nền">
-          <span id="iconMusic" class="text-sm sm:text-base block leading-none opacity-55">🎵</span>
-        </button>
-
-        <button id="btnSound" class="btn-3d glass-panel rounded-xl p-1.5 sm:p-2 text-white" title="Bật / Tắt hiệu ứng âm thanh" aria-label="Bật tắt hiệu ứng âm thanh">
-          <svg id="iconSoundOn" class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-          </svg>
-          <svg id="iconSoundOff" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- THANH MÁU PHÁP SƯ & QUÁI VẬT -->
-    <div class="absolute top-14 sm:top-16 left-0 right-0 z-10 px-3 sm:px-6 flex items-start justify-between gap-3 pointer-events-none">
-      <!-- Pháp Sư (Trái) -->
-      <div class="glass-panel rounded-2xl p-2 sm:p-3 w-[47%] max-w-[270px]">
-        <div class="flex items-center justify-between mb-1 gap-1">
-          <span id="playerNameText" class="font-black text-xs sm:text-sm text-emerald-300 truncate">Pháp Sư Toán 5</span>
-          <span id="playerHpText" class="font-extrabold text-[11px] sm:text-xs text-white shrink-0">120 / 120</span>
-        </div>
-        <div class="hp-track h-3.5 sm:h-4 w-full">
-          <div id="playerHpTrail" class="hp-trail" style="width: 100%;"></div>
-          <div id="playerHpFill" class="hp-fill hp-fill-player" style="width: 100%;"></div>
-        </div>
-        <div class="mt-1 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-300 font-bold gap-1">
-          <span id="statAtk" class="truncate">ST: 24 • Giáp: 0</span>
-          <span id="comboMultText" class="text-amber-300 shrink-0">x1.00</span>
-        </div>
-        <div id="playerStatusRow" class="mt-1 flex flex-wrap gap-1 hidden">
-          <span id="playerShieldTag" class="px-1.5 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-300/50 text-[10px] font-black text-emerald-200">
-            🛡️ Lá Chắn (-40% ST)
-          </span>
-        </div>
-      </div>
-
-      <!-- Quái Vật (Phải) -->
-      <div class="glass-panel rounded-2xl p-2 sm:p-3 w-[47%] max-w-[270px]">
-        <div class="flex items-center justify-between mb-1 gap-1">
-          <span id="monsterNameText" class="font-black text-xs sm:text-sm text-rose-300 truncate">Slime Băng</span>
-          <span id="monsterHpText" class="font-extrabold text-[11px] sm:text-xs text-white shrink-0">105 / 105</span>
-        </div>
-        <div class="hp-track h-3.5 sm:h-4 w-full">
-          <div id="monsterHpTrail" class="hp-trail" style="width: 100%;"></div>
-          <div id="monsterHpFill" class="hp-fill hp-fill-monster" style="width: 100%;"></div>
-        </div>
-        <div class="mt-1 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-300 font-bold gap-1">
-          <span id="monsterSubtitle" class="text-purple-300 truncate">Rừng Phân Số</span>
-          <span id="monsterIntentText" class="text-rose-300 shrink-0">⚔️ Đánh 14</span>
-        </div>
-        <div id="monsterStatusRow" class="mt-1 flex flex-wrap gap-1 hidden"></div>
       </div>
     </div>
 
     <!-- THÔNG BÁO TRẠNG THÁI TRẬN ĐẤU -->
-    <div id="battleBanner" class="pointer-events-none absolute top-[32%] left-1/2 -translate-x-1/2 z-20 opacity-0 transition-all duration-300">
-      <div id="battleBannerInner" class="px-4 py-1.5 rounded-full glass-panel border-amber-300/50 text-xs sm:text-sm font-black text-amber-200 tracking-wide shadow-lg whitespace-nowrap">
+    <div id="battleBanner" class="pointer-events-none absolute left-1/2 -translate-x-1/2 z-20 opacity-0 transition-all duration-300 max-w-[92vw]" style="top: clamp(128px, 34%, 220px);">
+      <div id="battleBannerInner" class="px-3.5 sm:px-4 py-1.5 rounded-full glass-panel border-amber-300/50 text-xs sm:text-sm font-black text-amber-200 tracking-wide shadow-lg truncate">
         Chọn phép thuật để bắt đầu!
       </div>
     </div>
 
     <!-- NHÃN CHUYÊN ĐỀ ĐANG ĐẤU (GÓC DƯỚI PHẢI ĐẤU TRƯỜNG) -->
-    <div class="pointer-events-none absolute bottom-3 right-3 z-20 hidden sm:flex items-center gap-1.5 glass-panel rounded-xl px-3 py-1.5 text-[11px] font-extrabold text-sky-200">
+    <div id="stageTopicChipWrap" class="pointer-events-none absolute bottom-3 right-3 z-20 hidden sm:flex items-center gap-1.5 glass-panel rounded-xl px-3 py-1.5 text-[11px] font-extrabold text-sky-200">
       <span>📘</span>
       <span id="stageTopicChip">Chuyên đề: Rừng Phân Số</span>
     </div>
 
     <!-- NÚT DÙNG BÌNH MÁU NHANH (GÓC DƯỚI TRÁI ĐẤU TRƯỜNG) -->
-    <button id="btnUsePotion" class="btn-3d absolute bottom-3 left-3 z-20 glass-panel rounded-2xl px-3 py-2 flex items-center gap-2 border-emerald-400/40 hover:bg-emerald-500/20">
-      <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow">
-        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+    <button id="btnUsePotion" class="btn-3d absolute bottom-2.5 sm:bottom-3 left-3 z-20 glass-panel rounded-2xl px-2.5 py-1.5 sm:px-3 sm:py-2 flex items-center gap-2 border-emerald-400/40 hover:bg-emerald-500/20">
+      <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
         </svg>
       </div>
@@ -399,61 +507,61 @@
        THANH 4 THẺ BÀI KỸ NĂNG PHÍA DƯỚI
        ===================================================================== -->
   <section id="skillDock" class="relative z-20 w-full bg-gradient-to-b from-[#11193d] to-[#090d24] border-t border-white/15 px-2.5 py-2.5 sm:px-5 sm:py-3.5 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
-    <div class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+    <div id="skillGrid" class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
       <!-- 1. Cầu Lửa -->
-      <button id="skillFire" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-orange-500 to-red-600">
-        <div class="flex items-center justify-between">
-          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner">
+      <button id="skillFire" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-orange-500 to-red-600 min-h-[52px]">
+        <div class="flex items-center justify-between gap-1">
+          <span class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0">
             <svg class="w-5 h-5 text-yellow-200" fill="currentColor" viewBox="0 0 24 24">
               <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
             </svg>
           </span>
-          <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black text-amber-200">THIÊU ĐỐT</span>
+          <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[9px] sm:text-[10px] font-black text-amber-200 whitespace-nowrap">THIÊU ĐỐT</span>
         </div>
-        <div class="mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Cầu Lửa</div>
-        <div id="descFire" class="text-[11px] font-bold text-orange-100/90 mt-0.5">ST ổn định • Dễ</div>
+        <div class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Cầu Lửa</div>
+        <div id="descFire" class="skill-desc text-[11px] font-bold text-orange-100/90 mt-0.5">ST ổn định • Dễ</div>
       </button>
 
       <!-- 2. Bão Sấm Sét -->
-      <button id="skillLightning" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-sky-500 to-indigo-600">
-        <div class="flex items-center justify-between">
-          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner">
+      <button id="skillLightning" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-sky-500 to-indigo-600 min-h-[52px]">
+        <div class="flex items-center justify-between gap-1">
+          <span class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0">
             <svg class="w-5 h-5 text-cyan-200" fill="currentColor" viewBox="0 0 24 24">
               <path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z" />
             </svg>
           </span>
-          <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black text-cyan-200">CHÍ MẠNG</span>
+          <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[9px] sm:text-[10px] font-black text-cyan-200 whitespace-nowrap">CHÍ MẠNG</span>
         </div>
-        <div class="mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Bão Sấm Sét</div>
-        <div id="descLightning" class="text-[11px] font-bold text-sky-100/90 mt-0.5">ST lớn • Làm yếu quái</div>
+        <div class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Bão Sấm Sét</div>
+        <div id="descLightning" class="skill-desc text-[11px] font-bold text-sky-100/90 mt-0.5">ST lớn • Làm yếu quái</div>
       </button>
 
       <!-- 3. Ánh Sáng Hộ Mệnh -->
-      <button id="skillHeal" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-emerald-500 to-teal-600">
-        <div class="flex items-center justify-between">
-          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner">
+      <button id="skillHeal" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-emerald-500 to-teal-600 min-h-[52px]">
+        <div class="flex items-center justify-between gap-1">
+          <span class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0">
             <svg class="w-5 h-5 text-emerald-100" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm1 14h-2v-3H8v-2h3V7h2v3h3v2h-3v3z" />
             </svg>
           </span>
-          <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black text-emerald-100">HỒI + KHIÊN</span>
+          <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[9px] sm:text-[10px] font-black text-emerald-100 whitespace-nowrap">HỒI + KHIÊN</span>
         </div>
-        <div class="mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Ánh Sáng Hộ Mệnh</div>
-        <div id="descHeal" class="text-[11px] font-bold text-emerald-100/90 mt-0.5">Hồi HP & Giảm 40% ST</div>
+        <div class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Ánh Sáng Hộ Mệnh</div>
+        <div id="descHeal" class="skill-desc text-[11px] font-bold text-emerald-100/90 mt-0.5">Hồi HP & Giảm 40% ST</div>
       </button>
 
       <!-- 4. Siêu Tân Tinh (Ultimate) -->
-      <button id="skillUltimate" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-fuchsia-600 via-purple-600 to-violet-800" disabled>
-        <div class="flex items-center justify-between">
-          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner">
+      <button id="skillUltimate" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-fuchsia-600 via-purple-600 to-violet-800 min-h-[52px]" disabled>
+        <div class="flex items-center justify-between gap-1">
+          <span class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0">
             <svg class="w-5 h-5 text-yellow-200" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2l2.4 7.4h7.6l-6.15 4.47 2.35 7.33L12 16.73l-6.2 4.47 2.35-7.33L2 9.4h7.6L12 2z" />
             </svg>
           </span>
-          <span id="ultChargeBadge" class="px-1.5 py-0.5 rounded-md bg-black/40 text-[10px] font-black text-fuchsia-200">🔥 0/3</span>
+          <span id="ultChargeBadge" class="px-1.5 py-0.5 rounded-md bg-black/40 text-[9px] sm:text-[10px] font-black text-fuchsia-200 whitespace-nowrap">🔥 0/3</span>
         </div>
-        <div class="mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Siêu Tân Tinh</div>
-        <div id="descUlt" class="text-[11px] font-bold text-fuchsia-100/90 mt-0.5">Choáng quái • Hủy diệt!</div>
+        <div class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Siêu Tân Tinh</div>
+        <div id="descUlt" class="skill-desc text-[11px] font-bold text-fuchsia-100/90 mt-0.5">Choáng quái • Hủy diệt!</div>
       </button>
     </div>
   </section>
@@ -461,8 +569,8 @@
   <!-- =====================================================================
        MODAL CHỌN CẤP ĐỘ TOÁN 5 (KẾT NỐI TRI THỨC)
        ===================================================================== -->
-  <div id="modalDifficulty" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-md overflow-y-auto">
-    <div class="animate-pop glass-panel w-full max-w-lg rounded-3xl p-5 sm:p-6 text-center border-indigo-400/30 my-auto max-h-[94dvh] overflow-y-auto">
+  <div id="modalDifficulty" class="modal-scroll fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-md overflow-y-auto">
+    <div class="animate-pop glass-panel w-full max-w-lg rounded-3xl p-4 sm:p-6 text-center border-indigo-400/30 my-auto max-h-[94dvh] overflow-y-auto modal-scroll">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-xs font-extrabold text-indigo-200 mb-2.5">
         <span>✨</span> TOÁN LỚP 5 • KẾT NỐI TRI THỨC
       </div>
@@ -562,8 +670,8 @@
   <!-- =====================================================================
        MODAL CÂU HỎI TOÁN 5 (HỖ TRỢ SVG, BẢNG NHÁP, GỢI Ý 50/50 & LỜI GIẢI)
        ===================================================================== -->
-  <div id="modalQuiz" class="hidden fixed inset-0 z-40 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/65 backdrop-blur-sm">
-    <div id="quizCard" class="animate-pop glass-panel relative w-full max-w-xl rounded-3xl p-4 sm:p-6 border-2 border-cyan-300/35 max-h-[94dvh] overflow-y-auto">
+  <div id="modalQuiz" class="hidden modal-scroll fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-slate-950/65 backdrop-blur-sm overflow-y-auto">
+    <div id="quizCard" class="animate-pop glass-panel relative w-full max-w-xl lg:max-w-2xl rounded-3xl p-3.5 sm:p-6 border-2 border-cyan-300/35 my-auto max-h-[94dvh] overflow-y-auto modal-scroll">
       <!-- Header: Tên chiêu, Gợi ý 50/50, Bảng Nháp & Thưởng tốc độ -->
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-1.5">
@@ -639,7 +747,7 @@
             <button id="btnSpClose" type="button" class="px-2 py-0.5 rounded-lg bg-cyan-500 text-[11px] font-black text-slate-950">Đóng</button>
           </div>
         </div>
-        <canvas id="scratchpadCanvas" class="w-full h-44 block touch-none cursor-crosshair"></canvas>
+        <canvas id="scratchpadCanvas" class="w-full h-36 sm:h-48 md:h-52 block touch-none cursor-crosshair"></canvas>
       </div>
     </div>
   </div>
@@ -1691,6 +1799,7 @@
       const dom = {
         canvas: document.getElementById("arenaCanvas"),
         arenaWrapper: document.getElementById("arenaWrapper"),
+        hudTopOverlay: document.getElementById("hudTopOverlay"),
         stageBadge: document.getElementById("stageBadge"),
         playerLevelText: document.getElementById("playerLevelText"),
         expBarFill: document.getElementById("expBarFill"),
@@ -1859,17 +1968,33 @@
       function resizeCanvas() {
         const rect = dom.arenaWrapper.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        viewW = Math.max(320, rect.width);
-        viewH = Math.max(260, rect.height);
+        viewW = Math.max(280, Math.floor(rect.width));
+        viewH = Math.max(120, Math.floor(rect.height));
         dom.canvas.width = Math.floor(viewW * dpr);
         dom.canvas.height = Math.floor(viewH * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
       function getPositions() {
-        const groundY = viewH * 0.78;
-        const unitScale = Math.min(1.18, Math.max(0.68, Math.min(viewW / 860, viewH / 480)));
-        return { groundY, unitScale, playerX: viewW * 0.24, monsterX: viewW * 0.76 };
+        const hudH = dom.hudTopOverlay ? dom.hudTopOverlay.getBoundingClientRect().height : 112;
+        const bottomReserve = viewH < 240 ? 18 : 28;
+        const availH = Math.max(96, viewH - hudH - bottomReserve);
+        const groundY = Math.min(viewH - bottomReserve, Math.max(hudH + availH * 0.78, viewH * 0.76));
+        const scaleW = viewW / 860;
+        const scaleH = availH / 225;
+        const unitScale = Math.min(1.24, Math.max(0.44, Math.min(scaleW, scaleH)));
+
+        const center = viewW * 0.5;
+        let playerX = viewW * 0.24;
+        let monsterX = viewW * 0.76;
+        if (viewW >= 960) {
+          playerX = Math.max(viewW * 0.24, center - 310);
+          monsterX = Math.min(viewW * 0.76, center + 310);
+        } else if (viewW < 520) {
+          playerX = viewW * 0.23;
+          monsterX = viewW * 0.77;
+        }
+        return { groundY, unitScale, playerX, monsterX, hudH };
       }
 
       function spawnParticles(x, y, count, opts = {}) {
@@ -1899,7 +2024,13 @@
       }
 
       function spawnFloatingText(x, y, text, color = "#ffffff", scale = 1, subtext = "") {
-        floatingTexts.push({ x, y, vy: -65, text, subtext, color, scale, life: 1.25 });
+        const { unitScale, hudH } = getPositions();
+        const padX = Math.min(92, viewW * 0.2);
+        const clampedX = Math.min(viewW - padX, Math.max(padX, x));
+        const minY = hudH + 34;
+        const clampedY = Math.max(minY, y);
+        const responsiveScale = scale * Math.max(0.74, Math.min(1.12, unitScale));
+        floatingTexts.push({ x: clampedX, y: clampedY, vy: -58, text, subtext, color, scale: responsiveScale, life: 1.25 });
       }
 
       function spawnLightningBolt(x1, y1, x2, y2, color = "#7dd3fc") {
@@ -3075,18 +3206,28 @@
         dom.quizHintCount.textContent = state.player.hints;
         dom.btnQuizHint.disabled = state.player.hints <= 0;
 
-        // Render đáp án (3 cột cho câu so sánh, 2x2 cho câu 4 đáp án)
-        dom.quizOptionsGrid.className = q.choices.length === 3 ? "grid grid-cols-3 gap-2.5 sm:gap-3" : "grid grid-cols-2 gap-2.5 sm:gap-3";
+        // Render đáp án thích ứng: 3 cột (so sánh), 1->2 cột (đáp án dài), 2x2 (ngắn)
+        const maxOptLen = Math.max(...q.choices.map((c) => stripHtml(c.text).length), 0);
+        const isCompare3 = q.choices.length === 3;
+        const isLongOpts = !isCompare3 && maxOptLen > 24;
+        dom.quizOptionsGrid.className = isCompare3
+          ? "grid grid-cols-3 gap-2 sm:gap-3"
+          : isLongOpts
+            ? "grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3"
+            : "grid grid-cols-2 gap-2 sm:gap-3";
         dom.quizOptionsGrid.innerHTML = "";
         q.choices.forEach((choiceObj, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "btn-3d rounded-2xl py-3 sm:py-3.5 px-3 bg-gradient-to-b from-slate-700/95 to-slate-800/95 hover:from-indigo-600 hover:to-indigo-700 border-2 border-white/20 shadow-[0_5px_0_#0f172a] flex items-center justify-between gap-2 text-left";
+          btn.className = "btn-3d rounded-2xl py-2.5 sm:py-3.5 px-3 min-h-[50px] bg-gradient-to-b from-slate-700/95 to-slate-800/95 hover:from-indigo-600 hover:to-indigo-700 border-2 border-white/20 shadow-[0_5px_0_#0f172a] flex items-center justify-between gap-2 text-left";
           btn.dataset.index = idx;
           btn.dataset.correct = choiceObj.isCorrect ? "1" : "0";
+          const textCls = isLongOpts
+            ? "flex-1 text-left text-xs sm:text-sm font-extrabold text-white leading-snug"
+            : "flex-1 text-center text-base sm:text-xl font-black text-white leading-snug pr-1 sm:pr-2";
           btn.innerHTML = `
             <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-black/35 text-xs font-black text-cyan-300 shrink-0">${idx + 1}</span>
-            <span class="flex-1 text-center text-base sm:text-xl font-black text-white leading-snug pr-2">${formatMathHTML(choiceObj.text)}</span>
+            <span class="${textCls}">${formatMathHTML(choiceObj.text)}</span>
           `;
           btn.addEventListener("click", () => handleQuizAnswer(idx, btn));
           dom.quizOptionsGrid.appendChild(btn);
@@ -3224,11 +3365,11 @@
         state.turnLocked = true;
         updateUI();
 
-        const { groundY, playerX, monsterX } = getPositions();
-        const startX = playerX + 46;
-        const startY = groundY - 58;
+        const { groundY, unitScale, playerX, monsterX } = getPositions();
+        const startX = playerX + 46 * unitScale;
+        const startY = groundY - 58 * unitScale;
         const targetX = monsterX;
-        const targetY = groundY - 54;
+        const targetY = groundY - 54 * unitScale;
 
         const p = state.player;
         const m = state.monster;
@@ -3409,7 +3550,7 @@
           return;
         }
 
-        const { groundY, playerX, monsterX } = getPositions();
+        const { groundY, unitScale, playerX, monsterX } = getPositions();
         m.lungeX = 36;
         sound.castFire();
 
@@ -3417,9 +3558,9 @@
         m.charging = false;
 
         projectiles.push({
-          x1: monsterX - 40, y1: groundY - 56,
-          x2: playerX, y2: groundY - 52,
-          x: monsterX - 40, y: groundY - 56,
+          x1: monsterX - 40 * unitScale, y1: groundY - 56 * unitScale,
+          x2: playerX, y2: groundY - 52 * unitScale,
+          x: monsterX - 40 * unitScale, y: groundY - 56 * unitScale,
           progress: 0, duration: 0.44, arcHeight: 28,
           radius: isChargedHit ? 19 : 13, coreColor: m.template.accent,
           trailColors: [m.template.accent, "#f43f5e", "#ffffff"], trailCount: isChargedHit ? 5 : 3,
@@ -3782,11 +3923,24 @@
         const rect = dom.scratchpadCanvas.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        dom.scratchpadCanvas.width = Math.floor(rect.width * dpr);
-        dom.scratchpadCanvas.height = Math.floor(rect.height * dpr);
+        const newW = Math.floor(rect.width * dpr);
+        const newH = Math.floor(rect.height * dpr);
+        const c = dom.scratchpadCanvas;
+        let snapshot = null;
+        if (c.width > 0 && c.height > 0) {
+          snapshot = document.createElement("canvas");
+          snapshot.width = c.width;
+          snapshot.height = c.height;
+          snapshot.getContext("2d").drawImage(c, 0, 0);
+        }
+        c.width = newW;
+        c.height = newH;
         scratchpad.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         scratchpad.ctx.lineCap = "round";
         scratchpad.ctx.lineJoin = "round";
+        if (snapshot) {
+          scratchpad.ctx.drawImage(snapshot, 0, 0, rect.width, rect.height);
+        }
       }
 
       function getSpPoint(e) {
@@ -3808,9 +3962,10 @@
           sctx.globalCompositeOperation = scratchpad.eraser ? "destination-out" : "source-over";
           sctx.strokeStyle = scratchpad.color;
           sctx.fillStyle = scratchpad.color;
-          sctx.lineWidth = scratchpad.eraser ? 18 : 3;
+          const strokeW = scratchpad.eraser ? 18 : 3;
+          sctx.lineWidth = strokeW;
           sctx.beginPath();
-          sctx.arc(pt.x, pt.y, (scratchpad.eraser ? 18 : 3) / 2, 0, Math.PI * 2);
+          sctx.arc(pt.x, pt.y, strokeW / 2, 0, Math.PI * 2);
           sctx.fill();
         };
         const move = (e) => {
@@ -3826,12 +3981,24 @@
         };
         const stop = () => { scratchpad.drawing = false; };
 
-        c.addEventListener("mousedown", start);
-        c.addEventListener("mousemove", move);
-        window.addEventListener("mouseup", stop);
-        c.addEventListener("touchstart", start, { passive: false });
-        c.addEventListener("touchmove", move, { passive: false });
-        c.addEventListener("touchend", stop);
+        if (window.PointerEvent) {
+          c.addEventListener("pointerdown", (e) => {
+            if (c.setPointerCapture) {
+              try { c.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+            start(e);
+          });
+          c.addEventListener("pointermove", move);
+          c.addEventListener("pointerup", stop);
+          c.addEventListener("pointercancel", stop);
+        } else {
+          c.addEventListener("mousedown", start);
+          c.addEventListener("mousemove", move);
+          window.addEventListener("mouseup", stop);
+          c.addEventListener("touchstart", start, { passive: false });
+          c.addEventListener("touchmove", move, { passive: false });
+          c.addEventListener("touchend", stop);
+        }
 
         document.querySelectorAll(".sp-color-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -4054,10 +4221,19 @@
         }
       });
 
-      window.addEventListener("resize", () => {
+      function handleViewportChange() {
         resizeCanvas();
         if (!dom.scratchpadOverlay.classList.contains("hidden")) resizeScratchpad();
-      });
+      }
+
+      window.addEventListener("resize", handleViewportChange);
+      window.addEventListener("orientationchange", () => setTimeout(handleViewportChange, 120));
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", handleViewportChange);
+      }
+      if (window.ResizeObserver && dom.arenaWrapper) {
+        new ResizeObserver(() => resizeCanvas()).observe(dom.arenaWrapper);
+      }
 
       window.onload = function () {
         const hadSave = loadProgress();
