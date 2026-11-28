@@ -1,0 +1,4081 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Học Viện Pháp Thuật Toán 5 — Math Mage Arena (Kết Nối Tri Thức)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Nunito hỗ trợ tiếng Việt đẹp, hiện đại, thân thiện với học sinh -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-main: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-main);
+      background: #0b0f29;
+      color: #f8fafc;
+    }
+
+    /* Giao diện kính mờ (Glassmorphism) hiện đại */
+    .glass-panel {
+      background: rgba(15, 23, 52, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .glass-light {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Nút bấm 3D bóng bẩy kiểu game mobile hiện đại */
+    .btn-3d {
+      position: relative;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+    .btn-3d:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px) scale(0.98);
+    }
+    .btn-3d:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      filter: grayscale(0.55);
+    }
+
+    /* Thẻ kỹ năng */
+    .skill-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 10px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .skill-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+    .skill-card:hover:not(:disabled) {
+      transform: translateY(-4px);
+      filter: brightness(1.08);
+    }
+    .skill-card:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    }
+    .skill-card:disabled {
+      opacity: 0.48;
+      filter: grayscale(0.65);
+      cursor: not-allowed;
+    }
+
+    /* Hiệu ứng phát sáng cho chiêu cuối Siêu Tân Tinh khi sẵn sàng */
+    @keyframes ultimateGlow {
+      0%, 100% {
+        box-shadow: 0 6px 0 #581c87, 0 0 18px rgba(232, 121, 249, 0.8), 0 0 36px rgba(168, 85, 247, 0.5);
+        border-color: #f5d0fe;
+      }
+      50% {
+        box-shadow: 0 6px 0 #581c87, 0 0 28px rgba(250, 204, 21, 0.95), 0 0 50px rgba(232, 121, 249, 0.8);
+        border-color: #fef08a;
+      }
+    }
+    .ultimate-ready {
+      animation: ultimateGlow 1.5s infinite ease-in-out;
+    }
+
+    /* Thanh HP với vệt trắng tụt chậm */
+    .hp-track {
+      position: relative;
+      background: rgba(10, 14, 30, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+    .hp-trail {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      background: linear-gradient(90deg, #fef08a, #ffffff);
+      border-radius: 999px;
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    }
+    .hp-fill {
+      position: relative;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.22s ease-out;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    }
+    .hp-fill-player {
+      background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7);
+    }
+    .hp-fill-monster {
+      background: linear-gradient(90deg, #e11d48, #f43f5e, #fb7185);
+    }
+
+    /* Định dạng phân số và hỗn số chuẩn SGK Toán 5 */
+    .math-mixed {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .math-whole, .math-mixed .whole {
+      font-size: 1.18em;
+      font-weight: 900;
+      margin-right: 3px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .math-fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      line-height: 1;
+      margin: 0 3px;
+      white-space: nowrap;
+    }
+    .math-num, .math-fraction .num {
+      font-size: 0.86em;
+      font-weight: 800;
+      padding: 0 4px 1.5px 4px;
+      border-bottom: 2px solid currentColor;
+      text-align: center;
+      line-height: 1.1;
+      display: block;
+    }
+    .math-den, .math-fraction .den {
+      font-size: 0.86em;
+      font-weight: 800;
+      padding: 1.5px 4px 0 4px;
+      text-align: center;
+      line-height: 1.1;
+      display: block;
+    }
+    .math-var {
+      font-style: italic;
+      font-family: Georgia, serif;
+      font-weight: 800;
+    }
+
+    /* Animation mở modal & rung lắc khi sai */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .animate-shake {
+      animation: shakeWrong 0.35s ease-in-out;
+    }
+
+    /* Thanh thời gian câu hỏi */
+    .timer-bar-fill {
+      transition: width 0.08s linear, background-color 0.3s ease;
+    }
+
+    /* Canvas chiếm trọn vùng đấu trường */
+    #arenaCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Custom scrollbar nhỏ gọn */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-[100dvh] w-screen overflow-hidden select-none">
+
+  <!-- =====================================================================
+       KHU VỰC ĐẤU TRƯỜNG CHÍNH (CANVAS 60FPS + HUD NỔI)
+       ===================================================================== -->
+  <div id="arenaWrapper" class="relative flex-1 w-full min-h-0 overflow-hidden">
+    <canvas id="arenaCanvas"></canvas>
+
+    <!-- THANH HUD TRÊN CÙNG -->
+    <header class="absolute top-0 left-0 right-0 z-20 p-2 sm:p-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+      <!-- Trái: Cấp độ, Ải & Kinh nghiệm -->
+      <div class="glass-panel rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2.5 sm:gap-3 pointer-events-auto">
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span id="stageBadge" class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-[11px] sm:text-xs font-black tracking-wide uppercase shadow">
+              Ải 1
+            </span>
+            <span id="playerLevelText" class="text-xs sm:text-sm font-extrabold text-amber-300">
+              Cấp 1
+            </span>
+          </div>
+          <div class="mt-1 flex items-center gap-1.5">
+            <span class="text-[10px] font-bold text-sky-300">EXP</span>
+            <div class="w-16 sm:w-24 h-2 bg-slate-900/90 rounded-full overflow-hidden border border-white/15">
+              <div id="expBarFill" class="h-full bg-gradient-to-r from-sky-400 to-cyan-300 transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-7 w-px bg-white/15"></div>
+
+        <!-- Vàng -->
+        <div class="flex items-center gap-1.5" title="Vàng dùng để nâng cấp trong Cửa Hàng">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 text-amber-950 font-black text-xs shadow">
+            G
+          </span>
+          <span id="goldText" class="font-black text-sm sm:text-base text-yellow-300">20</span>
+        </div>
+
+        <!-- Combo Streak -->
+        <div id="comboBadge" class="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-xl bg-gradient-to-r from-orange-500/30 to-rose-500/30 border border-orange-400/40">
+          <span class="text-sm">🔥</span>
+          <span id="comboText" class="font-black text-xs sm:text-sm text-orange-200">Chuỗi 0</span>
+        </div>
+      </div>
+
+      <!-- Phải: Độ khó, Cửa Hàng, Thành Tựu, Nhạc nền, SFX -->
+      <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+        <div id="comboBadgeMobile" class="flex sm:hidden items-center gap-1 px-2 py-1.5 rounded-xl glass-panel border-orange-400/40">
+          <span class="text-xs">🔥</span>
+          <span id="comboTextMobile" class="font-black text-xs text-orange-200">0</span>
+        </div>
+
+        <button id="btnDifficulty" class="btn-3d glass-panel hover:bg-white/15 rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-cyan-200" title="Đổi cấp độ & chuyên đề Toán 5">
+          <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          <span id="diffLabel">Dễ</span>
+        </button>
+
+        <button id="btnShop" class="btn-3d rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 bg-gradient-to-b from-amber-400 to-amber-600 border border-amber-200/60 shadow-[0_4px_0_#92400e] flex items-center gap-1.5 text-xs sm:text-sm font-black text-amber-950" title="Mở Cửa Hàng Pháp Thuật">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3z" />
+          </svg>
+          <span class="hidden sm:inline">Cửa Hàng</span>
+        </button>
+
+        <button id="btnProfile" class="btn-3d glass-panel rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 text-amber-300 flex items-center gap-1 text-xs sm:text-sm font-black" title="Thành Tựu & Thống Kê">
+          <span>🏆</span>
+          <span id="achCountBadge" class="text-[11px] font-black text-amber-200">0/8</span>
+        </button>
+
+        <button id="btnMusic" class="btn-3d glass-panel rounded-xl p-1.5 sm:p-2 text-white" title="Bật / Tắt nhạc nền" aria-label="Bật tắt nhạc nền">
+          <span id="iconMusic" class="text-sm sm:text-base block leading-none opacity-55">🎵</span>
+        </button>
+
+        <button id="btnSound" class="btn-3d glass-panel rounded-xl p-1.5 sm:p-2 text-white" title="Bật / Tắt hiệu ứng âm thanh" aria-label="Bật tắt hiệu ứng âm thanh">
+          <svg id="iconSoundOn" class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="iconSoundOff" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- THANH MÁU PHÁP SƯ & QUÁI VẬT -->
+    <div class="absolute top-14 sm:top-16 left-0 right-0 z-10 px-3 sm:px-6 flex items-start justify-between gap-3 pointer-events-none">
+      <!-- Pháp Sư (Trái) -->
+      <div class="glass-panel rounded-2xl p-2 sm:p-3 w-[47%] max-w-[270px]">
+        <div class="flex items-center justify-between mb-1 gap-1">
+          <span id="playerNameText" class="font-black text-xs sm:text-sm text-emerald-300 truncate">Pháp Sư Toán 5</span>
+          <span id="playerHpText" class="font-extrabold text-[11px] sm:text-xs text-white shrink-0">120 / 120</span>
+        </div>
+        <div class="hp-track h-3.5 sm:h-4 w-full">
+          <div id="playerHpTrail" class="hp-trail" style="width: 100%;"></div>
+          <div id="playerHpFill" class="hp-fill hp-fill-player" style="width: 100%;"></div>
+        </div>
+        <div class="mt-1 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-300 font-bold gap-1">
+          <span id="statAtk" class="truncate">ST: 24 • Giáp: 0</span>
+          <span id="comboMultText" class="text-amber-300 shrink-0">x1.00</span>
+        </div>
+        <div id="playerStatusRow" class="mt-1 flex flex-wrap gap-1 hidden">
+          <span id="playerShieldTag" class="px-1.5 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-300/50 text-[10px] font-black text-emerald-200">
+            🛡️ Lá Chắn (-40% ST)
+          </span>
+        </div>
+      </div>
+
+      <!-- Quái Vật (Phải) -->
+      <div class="glass-panel rounded-2xl p-2 sm:p-3 w-[47%] max-w-[270px]">
+        <div class="flex items-center justify-between mb-1 gap-1">
+          <span id="monsterNameText" class="font-black text-xs sm:text-sm text-rose-300 truncate">Slime Băng</span>
+          <span id="monsterHpText" class="font-extrabold text-[11px] sm:text-xs text-white shrink-0">105 / 105</span>
+        </div>
+        <div class="hp-track h-3.5 sm:h-4 w-full">
+          <div id="monsterHpTrail" class="hp-trail" style="width: 100%;"></div>
+          <div id="monsterHpFill" class="hp-fill hp-fill-monster" style="width: 100%;"></div>
+        </div>
+        <div class="mt-1 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-300 font-bold gap-1">
+          <span id="monsterSubtitle" class="text-purple-300 truncate">Rừng Phân Số</span>
+          <span id="monsterIntentText" class="text-rose-300 shrink-0">⚔️ Đánh 14</span>
+        </div>
+        <div id="monsterStatusRow" class="mt-1 flex flex-wrap gap-1 hidden"></div>
+      </div>
+    </div>
+
+    <!-- THÔNG BÁO TRẠNG THÁI TRẬN ĐẤU -->
+    <div id="battleBanner" class="pointer-events-none absolute top-[32%] left-1/2 -translate-x-1/2 z-20 opacity-0 transition-all duration-300">
+      <div id="battleBannerInner" class="px-4 py-1.5 rounded-full glass-panel border-amber-300/50 text-xs sm:text-sm font-black text-amber-200 tracking-wide shadow-lg whitespace-nowrap">
+        Chọn phép thuật để bắt đầu!
+      </div>
+    </div>
+
+    <!-- NHÃN CHUYÊN ĐỀ ĐANG ĐẤU (GÓC DƯỚI PHẢI ĐẤU TRƯỜNG) -->
+    <div class="pointer-events-none absolute bottom-3 right-3 z-20 hidden sm:flex items-center gap-1.5 glass-panel rounded-xl px-3 py-1.5 text-[11px] font-extrabold text-sky-200">
+      <span>📘</span>
+      <span id="stageTopicChip">Chuyên đề: Rừng Phân Số</span>
+    </div>
+
+    <!-- NÚT DÙNG BÌNH MÁU NHANH (GÓC DƯỚI TRÁI ĐẤU TRƯỜNG) -->
+    <button id="btnUsePotion" class="btn-3d absolute bottom-3 left-3 z-20 glass-panel rounded-2xl px-3 py-2 flex items-center gap-2 border-emerald-400/40 hover:bg-emerald-500/20">
+      <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow">
+        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+        </svg>
+      </div>
+      <div class="text-left leading-tight">
+        <div class="text-[11px] font-black text-emerald-200">Bình Máu</div>
+        <div id="potionCountText" class="text-[10px] font-bold text-white/80">Còn: 1</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       THANH 4 THẺ BÀI KỸ NĂNG PHÍA DƯỚI
+       ===================================================================== -->
+  <section id="skillDock" class="relative z-20 w-full bg-gradient-to-b from-[#11193d] to-[#090d24] border-t border-white/15 px-2.5 py-2.5 sm:px-5 sm:py-3.5 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+    <div class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+      <!-- 1. Cầu Lửa -->
+      <button id="skillFire" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-orange-500 to-red-600">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner">
+            <svg class="w-5 h-5 text-yellow-200" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
+            </svg>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black text-amber-200">THIÊU ĐỐT</span>
+        </div>
+        <div class="mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Cầu Lửa</div>
+        <div id="descFire" class="text-[11px] font-bold text-orange-100/90 mt-0.5">ST ổn định • Dễ</div>
+      </button>
+
+      <!-- 2. Bão Sấm Sét -->
+      <button id="skillLightning" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-sky-500 to-indigo-600">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner">
+            <svg class="w-5 h-5 text-cyan-200" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z" />
+            </svg>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black text-cyan-200">CHÍ MẠNG</span>
+        </div>
+        <div class="mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Bão Sấm Sét</div>
+        <div id="descLightning" class="text-[11px] font-bold text-sky-100/90 mt-0.5">ST lớn • Làm yếu quái</div>
+      </button>
+
+      <!-- 3. Ánh Sáng Hộ Mệnh -->
+      <button id="skillHeal" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-emerald-500 to-teal-600">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner">
+            <svg class="w-5 h-5 text-emerald-100" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm1 14h-2v-3H8v-2h3V7h2v3h3v2h-3v3z" />
+            </svg>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black text-emerald-100">HỒI + KHIÊN</span>
+        </div>
+        <div class="mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Ánh Sáng Hộ Mệnh</div>
+        <div id="descHeal" class="text-[11px] font-bold text-emerald-100/90 mt-0.5">Hồi HP & Giảm 40% ST</div>
+      </button>
+
+      <!-- 4. Siêu Tân Tinh (Ultimate) -->
+      <button id="skillUltimate" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-fuchsia-600 via-purple-600 to-violet-800" disabled>
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner">
+            <svg class="w-5 h-5 text-yellow-200" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l2.4 7.4h7.6l-6.15 4.47 2.35 7.33L12 16.73l-6.2 4.47 2.35-7.33L2 9.4h7.6L12 2z" />
+            </svg>
+          </span>
+          <span id="ultChargeBadge" class="px-1.5 py-0.5 rounded-md bg-black/40 text-[10px] font-black text-fuchsia-200">🔥 0/3</span>
+        </div>
+        <div class="mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Siêu Tân Tinh</div>
+        <div id="descUlt" class="text-[11px] font-bold text-fuchsia-100/90 mt-0.5">Choáng quái • Hủy diệt!</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODAL CHỌN CẤP ĐỘ TOÁN 5 (KẾT NỐI TRI THỨC)
+       ===================================================================== -->
+  <div id="modalDifficulty" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-md overflow-y-auto">
+    <div class="animate-pop glass-panel w-full max-w-lg rounded-3xl p-5 sm:p-6 text-center border-indigo-400/30 my-auto max-h-[94dvh] overflow-y-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-xs font-extrabold text-indigo-200 mb-2.5">
+        <span>✨</span> TOÁN LỚP 5 • KẾT NỐI TRI THỨC
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black bg-gradient-to-r from-amber-200 via-yellow-300 to-cyan-200 bg-clip-text text-transparent">
+        Học Viện Pháp Thuật Toán 5
+      </h1>
+      <p class="mt-1.5 text-xs sm:text-sm text-slate-300 font-semibold">
+        Giải Toán 5 chuẩn xác để tung phép thuật hạ quái vật. Trả lời nhanh trong 45% thời gian đầu nhận <span class="text-amber-300 font-extrabold">+25% sát thương!</span>
+      </p>
+
+      <!-- Chọn phạm vi kho đề Toán 5 GDPT 2018 (12 Chủ đề) -->
+      <div class="mt-3.5 text-left space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300">
+            Kho đề Toán 5 (GDPT 2018):
+          </span>
+          <span id="bankStatusPill" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-200">
+            Đang kiểm tra kho đề...
+          </span>
+        </div>
+        <div id="topicSelectorGrid" class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-topic="all" class="topic-quick-btn px-2 py-1.5 rounded-xl text-xs font-extrabold border border-cyan-300 bg-cyan-500/30 text-white">🌟 Cả 12 CĐ</button>
+          <button type="button" data-topic="hk1" class="topic-quick-btn px-2 py-1.5 rounded-xl text-xs font-extrabold border border-white/15 bg-white/5 text-slate-200">📗 Học kì 1</button>
+          <button type="button" data-topic="hk2" class="topic-quick-btn px-2 py-1.5 rounded-xl text-xs font-extrabold border border-white/15 bg-white/5 text-slate-200">📘 Học kì 2</button>
+        </div>
+        <select id="topicSelect" class="w-full rounded-xl bg-slate-900/90 border border-white/20 px-3 py-2 text-xs sm:text-sm font-bold text-slate-100 focus:outline-none focus:border-cyan-400">
+          <option value="all">🌟 Tất cả 12 Chủ đề (Tự khớp theo ải & tổng hợp)</option>
+          <option value="hk1">📗 Học kì 1 (Chủ đề 1 → Chủ đề 6)</option>
+          <option value="hk2">📘 Học kì 2 (Chủ đề 7 → Chủ đề 12)</option>
+          <option value="cd1">Chủ đề 1: Ôn tập và bổ sung (Phân số, Hỗn số, Tỉ số)</option>
+          <option value="cd2">Chủ đề 2: Số thập phân (Hàng, So sánh, Làm tròn)</option>
+          <option value="cd3">Chủ đề 3: Một số đơn vị đo diện tích (km², ha, m²)</option>
+          <option value="cd4">Chủ đề 4: Các phép tính với số thập phân</option>
+          <option value="cd5">Chủ đề 5: Một số hình phẳng (Tam giác, Hình thang, Hình tròn)</option>
+          <option value="cd6">Chủ đề 6: Ôn tập Học kì 1</option>
+          <option value="cd7">Chủ đề 7: Tỉ số phần trăm, Tổng-Tỉ, Hiệu-Tỉ, Tỉ lệ bản đồ</option>
+          <option value="cd8">Chủ đề 8: Thể tích & Đơn vị đo thể tích (cm³, dm³, m³, lít)</option>
+          <option value="cd9">Chủ đề 9: Diện tích và thể tích hình khối (Hộp, Lập phương, Trụ)</option>
+          <option value="cd10">Chủ đề 10: Số đo thời gian & Chuyển động đều (v, s, t)</option>
+          <option value="cd11">Chủ đề 11: Thống kê (Biểu đồ quạt tròn) & Xác suất</option>
+          <option value="cd12">Chủ đề 12: Ôn tập cuối năm toàn diện (Chuẩn bị vào lớp 6)</option>
+        </select>
+      </div>
+
+      <div class="mt-4 space-y-2.5 text-left">
+        <!-- Dễ -->
+        <button data-diff="easy" class="diff-choice btn-3d w-full rounded-2xl p-3 sm:p-3.5 bg-gradient-to-r from-emerald-600/80 to-teal-700/80 border-2 border-emerald-300/50 shadow-[0_5px_0_#065f46] flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-base sm:text-lg text-white">1. Dễ (Khởi Đầu)</span>
+              <span class="px-2 py-0.5 rounded-full bg-black/25 text-[11px] font-extrabold text-emerald-200">Cơ bản</span>
+            </div>
+            <div class="text-xs sm:text-sm text-emerald-100/90 font-semibold mt-0.5">
+              Rút gọn, so sánh, nhẩm cơ bản & nhận biết hình
+            </div>
+          </div>
+          <span class="text-2xl font-black text-emerald-200">→</span>
+        </button>
+
+        <!-- Trung bình -->
+        <button data-diff="medium" class="diff-choice btn-3d w-full rounded-2xl p-3 sm:p-3.5 bg-gradient-to-r from-sky-600/80 to-indigo-700/80 border-2 border-sky-300/50 shadow-[0_5px_0_#1e3a8a] flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-base sm:text-lg text-white">2. Trung Bình (Pháp Sư)</span>
+              <span class="px-2 py-0.5 rounded-full bg-black/25 text-[11px] font-extrabold text-sky-200">Chuẩn SGK</span>
+            </div>
+            <div class="text-xs sm:text-sm text-sky-100/90 font-semibold mt-0.5">
+              Hỗn số, 4 phép tính thập phân, tỉ số % & diện tích
+            </div>
+          </div>
+          <span class="text-2xl font-black text-sky-200">→</span>
+        </button>
+
+        <!-- Khó -->
+        <button data-diff="hard" class="diff-choice btn-3d w-full rounded-2xl p-3 sm:p-3.5 bg-gradient-to-r from-fuchsia-600/85 to-purple-800/85 border-2 border-fuchsia-300/50 shadow-[0_5px_0_#581c87] flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-base sm:text-lg text-white">3. Khó (Đại Pháp Sư)</span>
+              <span class="px-2 py-0.5 rounded-full bg-black/25 text-[11px] font-extrabold text-yellow-200">+30% Vàng</span>
+            </div>
+            <div class="text-xs sm:text-sm text-fuchsia-100/90 font-semibold mt-0.5">
+              Tìm x, bài toán ngược, thể tích bể & chuyển động nâng cao
+            </div>
+          </div>
+          <span class="text-2xl font-black text-fuchsia-200">→</span>
+        </button>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+        <a href="https://nvhlp1506-cpu.github.io/duong-dua-toan-5-3d/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-200 underline">
+          ← Đường Đua Toán 5 – 3D
+        </a>
+        <button id="btnCloseDiff" class="hidden text-amber-300 hover:text-white underline">
+          Quay lại trận đấu hiện tại →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL CÂU HỎI TOÁN 5 (HỖ TRỢ SVG, BẢNG NHÁP, GỢI Ý 50/50 & LỜI GIẢI)
+       ===================================================================== -->
+  <div id="modalQuiz" class="hidden fixed inset-0 z-40 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div id="quizCard" class="animate-pop glass-panel relative w-full max-w-xl rounded-3xl p-4 sm:p-6 border-2 border-cyan-300/35 max-h-[94dvh] overflow-y-auto">
+      <!-- Header: Tên chiêu, Gợi ý 50/50, Bảng Nháp & Thưởng tốc độ -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-1.5">
+          <span id="quizSkillTag" class="px-2.5 py-1 rounded-xl bg-orange-500/30 border border-orange-300/50 text-xs sm:text-sm font-black text-orange-200">
+            🔥 Cầu Lửa
+          </span>
+          <span id="quizTopicBadge" class="hidden sm:inline-block px-2 py-1 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold text-slate-200">
+            Phân số
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="btnQuizHint" type="button" class="btn-3d px-2.5 py-1 rounded-xl bg-amber-500/25 border border-amber-300/50 text-xs font-black text-amber-200" title="Dùng 1 Ngọc Soi Sáng để loại đáp án sai">
+            🔮 50/50 (<span id="quizHintCount">1</span>)
+          </button>
+          <button id="btnQuizScratchpad" type="button" class="btn-3d px-2.5 py-1 rounded-xl bg-cyan-500/25 border border-cyan-300/50 text-xs font-black text-cyan-200" title="Mở bảng vẽ nháp tay">
+            📝 Nháp
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh đếm ngược thời gian & nhắc thưởng tốc độ -->
+      <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-300 mb-1">
+        <span id="quizSpeedHint" class="text-amber-200">⚡ Nhanh tay: +25% Sát thương!</span>
+        <span id="quizTimerSec" class="font-mono text-cyan-300">30s</span>
+      </div>
+      <div class="w-full h-3 bg-slate-900/90 rounded-full overflow-hidden border border-white/15 mb-3.5 relative">
+        <div id="quizTimerBar" class="timer-bar-fill h-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-cyan-300 rounded-full" style="width: 100%;"></div>
+      </div>
+
+      <!-- Khung đề bài toán -->
+      <div class="rounded-2xl bg-slate-900/80 border border-white/15 py-4 px-3.5 sm:px-5 text-center mb-3.5 shadow-inner">
+        <div id="quizPromptLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1.5">
+          Toán 5 • Kết nối tri thức
+        </div>
+        <div id="quizQuestionText" class="text-lg sm:text-xl font-black text-white leading-relaxed">
+          Đang tải câu hỏi...
+        </div>
+        <div id="quizSvgBox" class="hidden mt-3 flex justify-center"></div>
+      </div>
+
+      <!-- Các đáp án trắc nghiệm (phím 1, 2, 3, 4) -->
+      <div id="quizOptionsGrid" class="grid grid-cols-2 gap-2.5 sm:gap-3"></div>
+
+      <!-- Phản hồi nhanh đúng / sai -->
+      <div id="quizFeedback" class="mt-3 min-h-[22px] text-center text-sm font-black"></div>
+
+      <!-- Khung giải thích tức thì khi trả lời sai / hết giờ -->
+      <div id="quizExplainBox" class="hidden mt-3 rounded-2xl bg-slate-900/90 border border-rose-400/40 p-3.5 text-left space-y-2">
+        <div class="rounded-xl bg-amber-500/15 border border-amber-400/35 px-3 py-2">
+          <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">💡 Công thức ghi nhớ</div>
+          <div id="quizExplainFormula" class="text-xs sm:text-sm font-bold text-amber-100 mt-0.5"></div>
+        </div>
+        <div>
+          <div class="text-[10px] font-black uppercase tracking-wider text-sky-300">📘 Các bước giải</div>
+          <div id="quizExplainSteps" class="text-xs sm:text-sm font-semibold text-slate-200 mt-0.5 leading-relaxed"></div>
+        </div>
+        <button id="btnExplainContinue" type="button" class="btn-3d w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black text-sm shadow-[0_4px_0_#9f1239]">
+          Đã hiểu! Tiếp tục trận đấu (Enter) →
+        </button>
+      </div>
+
+      <!-- Bảng Nháp Tay Overlay bên trong Modal Quiz -->
+      <div id="scratchpadOverlay" class="hidden mt-3 rounded-2xl border-2 border-cyan-300/60 bg-slate-950/95 overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-900 border-b border-white/10">
+          <span class="text-xs font-black text-cyan-200">📝 Bảng Tính Nháp Tay</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-sp-color="#38bdf8" class="sp-color-btn w-5 h-5 rounded-full bg-sky-400 border-2 border-white" title="Bút xanh"></button>
+            <button type="button" data-sp-color="#fde047" class="sp-color-btn w-5 h-5 rounded-full bg-yellow-300 border border-white/50" title="Bút vàng"></button>
+            <button type="button" data-sp-color="#fb7185" class="sp-color-btn w-5 h-5 rounded-full bg-rose-400 border border-white/50" title="Bút hồng"></button>
+            <button id="btnSpEraser" type="button" class="px-2 py-0.5 rounded-lg bg-slate-700 text-[11px] font-bold text-white">Tẩy</button>
+            <button id="btnSpClear" type="button" class="px-2 py-0.5 rounded-lg bg-slate-700 text-[11px] font-bold text-white">Xóa hết</button>
+            <button id="btnSpClose" type="button" class="px-2 py-0.5 rounded-lg bg-cyan-500 text-[11px] font-black text-slate-950">Đóng</button>
+          </div>
+        </div>
+        <canvas id="scratchpadCanvas" class="w-full h-44 block touch-none cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL CỬA HÀNG PHÉP THUẬT (NÂNG CẤP & TRANG PHỤC)
+       ===================================================================== -->
+  <div id="modalShop" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="animate-pop glass-panel w-full max-w-md rounded-3xl p-5 sm:p-6 border-amber-300/40 max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-amber-300">Cửa Hàng Pháp Thuật</h2>
+          <p class="text-xs text-slate-300 font-semibold">Nâng cấp trang bị & mở khóa ngoại hình</p>
+        </div>
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40">
+          <span class="w-5 h-5 rounded-full bg-amber-400 text-amber-950 font-black text-xs flex items-center justify-center">G</span>
+          <span id="shopGoldText" class="font-black text-amber-200">0</span>
+        </div>
+      </div>
+
+      <!-- Tabs Cửa Hàng -->
+      <div class="grid grid-cols-2 gap-2 mb-3.5">
+        <button id="tabShopUpgrades" type="button" class="py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm">⚔️ Trang Bị & Vật Phẩm</button>
+        <button id="tabShopSkins" type="button" class="py-2 rounded-xl bg-white/10 text-slate-200 font-black text-xs sm:text-sm">🧙 Trang Phục Pháp Sư</button>
+      </div>
+
+      <!-- Tab 1: Nâng cấp & Vật phẩm -->
+      <div id="shopPanelUpgrades" class="space-y-2.5">
+        <div class="glass-light rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-black text-sm text-orange-200">Gậy Phép Cổ Đại <span id="shopStaffLv" class="text-xs text-amber-300">Cấp 1</span></div>
+            <div class="text-xs text-slate-300 font-semibold">+8 Sát thương cho mọi phép tấn công</div>
+          </div>
+          <button id="buyStaff" class="btn-3d shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 text-amber-950 font-black text-xs sm:text-sm shadow-[0_4px_0_#92400e]">40 G</button>
+        </div>
+
+        <div class="glass-light rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-black text-sm text-sky-200">Áo Choàng Tinh Tú <span id="shopRobeLv" class="text-xs text-amber-300">Cấp 1</span></div>
+            <div class="text-xs text-slate-300 font-semibold">+25 HP tối đa & +2 Giáp giảm sát thương</div>
+          </div>
+          <button id="buyRobe" class="btn-3d shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 text-amber-950 font-black text-xs sm:text-sm shadow-[0_4px_0_#92400e]">40 G</button>
+        </div>
+
+        <div class="glass-light rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-black text-sm text-fuchsia-200">Nhẫn Chí Mạng <span id="shopRingLv" class="text-xs text-amber-300">Cấp 1</span></div>
+            <div class="text-xs text-slate-300 font-semibold">+6% tỉ lệ chí mạng & +10% ST chí mạng</div>
+          </div>
+          <button id="buyRing" class="btn-3d shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 text-amber-950 font-black text-xs sm:text-sm shadow-[0_4px_0_#92400e]">50 G</button>
+        </div>
+
+        <div class="glass-light rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-black text-sm text-emerald-200">Bình Máu Phép Thuật <span id="shopPotionOwned" class="text-xs text-emerald-300">(Có: 1)</span></div>
+            <div class="text-xs text-slate-300 font-semibold">Dùng ngay trong trận, hồi 45% HP tối đa</div>
+          </div>
+          <button id="buyPotion" class="btn-3d shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-b from-emerald-400 to-teal-600 text-emerald-950 font-black text-xs sm:text-sm shadow-[0_4px_0_#065f46]">25 G</button>
+        </div>
+
+        <div class="glass-light rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-black text-sm text-cyan-200">Ngọc Soi Sáng 50/50 <span id="shopHintOwned" class="text-xs text-cyan-300">(Có: 1)</span></div>
+            <div class="text-xs text-slate-300 font-semibold">Loại bỏ đáp án sai khi gặp bài toán khó</div>
+          </div>
+          <button id="buyHint" class="btn-3d shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-b from-cyan-400 to-sky-600 text-slate-950 font-black text-xs sm:text-sm shadow-[0_4px_0_#075985]">30 G</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Trang phục Pháp Sư -->
+      <div id="shopPanelSkins" class="hidden space-y-2.5"></div>
+
+      <div id="shopMessage" class="mt-3 min-h-[20px] text-center text-xs font-extrabold text-amber-200"></div>
+
+      <button id="btnCloseShop" class="btn-3d mt-3 w-full py-2.5 rounded-2xl bg-slate-700 hover:bg-slate-600 font-black text-sm text-white shadow-[0_4px_0_#1e293b]">
+        Đóng Cửa Hàng
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL THÀNH TỰU & THỐNG KÊ HỌC TẬP
+       ===================================================================== -->
+  <div id="modalProfile" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="animate-pop glass-panel w-full max-w-md rounded-3xl p-5 sm:p-6 border-cyan-300/35 max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-xl font-black text-amber-300">Bảng Thành Tựu & Hồ Sơ</h2>
+          <p class="text-xs text-slate-300 font-semibold">Tiến trình được lưu tự động trên trình duyệt</p>
+        </div>
+        <button id="btnCloseProfile" class="w-8 h-8 rounded-full glass-light font-black text-sm text-slate-200 hover:text-white">✕</button>
+      </div>
+
+      <div id="profileStatsGrid" class="grid grid-cols-3 gap-2 mb-4 text-center"></div>
+
+      <div class="text-xs font-black uppercase tracking-wider text-cyan-300 mb-2">Huy Hiệu Thành Tựu</div>
+      <div id="achievementsList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+
+      <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+        <button id="btnResetProgress" type="button" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-xs font-black text-rose-200">
+          🗑️ Đặt lại tiến trình
+        </button>
+        <button id="btnProfileDone" type="button" class="btn-3d px-4 py-2 rounded-xl bg-slate-700 font-black text-xs sm:text-sm text-white">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL CHIẾN THẮNG / THẤT BẠI
+       ===================================================================== -->
+  <div id="modalResult" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="animate-pop glass-panel w-full max-w-md rounded-3xl p-6 text-center border-2 border-amber-300/40">
+      <div id="resultIcon" class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center text-3xl shadow-lg mb-3">
+        🏆
+      </div>
+      <h2 id="resultTitle" class="text-2xl sm:text-3xl font-black text-amber-300">Chiến Thắng!</h2>
+      <p id="resultSubtitle" class="mt-1 text-sm text-slate-200 font-bold">
+        Bạn đã đánh bại Slime Băng!
+      </p>
+
+      <div id="resultRewards" class="mt-4 grid grid-cols-2 gap-2.5 text-center"></div>
+
+      <div id="levelUpBanner" class="hidden mt-3 py-2 px-3 rounded-2xl bg-gradient-to-r from-amber-500/30 via-yellow-400/30 to-amber-500/30 border border-yellow-300/60 text-sm font-black text-yellow-200">
+        🌟 LÊN CẤP! Tăng HP tối đa & Sát thương!
+      </div>
+
+      <button id="btnResultAction" class="btn-3d mt-5 w-full py-3 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-emerald-950 font-black text-base shadow-[0_5px_0_#065f46]">
+        Sang Ải tiếp theo →
+      </button>
+    </div>
+  </div>
+
+  <!-- Nạp đầy đủ cả 4 kho đề Toán lớp 5 (GDPT 2018 - Kết nối tri thức) -->
+  <script src="mathEngine.js"></script>
+  <script src="ngan-hang-de-thi-thong-minh.js"></script>
+  <script src="ngan-hang-20-cau-hoi.js"></script>
+  <script src="js/generator.js"></script>
+
+  <!-- =====================================================================
+       TOÀN BỘ LOGIC GAME, TOÁN 5 ADAPTER, ĐỒ HỌA CANVAS 60FPS & WEB AUDIO
+       ===================================================================== -->
+  <script>
+    (() => {
+      "use strict";
+
+      const SAVE_KEY = "mathMageToan5_save_v1";
+
+      /* ===================================================================
+         1. HỆ THỐNG ÂM THANH TỔNG HỢP (WEB AUDIO API + NHẠC NỀN NHẸ)
+         =================================================================== */
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.enabled = true;
+          this.musicEnabled = false;
+          this.musicTimer = null;
+          this.musicStep = 0;
+        }
+
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        playTone(freq, type, duration, volume = 0.16, slideTo = null, delay = 0) {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (slideTo !== null) {
+              osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + duration);
+            }
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (_) {}
+        }
+
+        playNoise(duration = 0.22, volume = 0.18, filterFreq = 900) {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+            const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.4));
+            }
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.value = filterFreq;
+
+            const gain = this.ctx.createGain();
+            gain.gain.value = volume;
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+            noise.start();
+          } catch (_) {}
+        }
+
+        toggleMusic(on) {
+          this.musicEnabled = on;
+          clearInterval(this.musicTimer);
+          if (!on) return;
+          const melody = [261.63, 329.63, 392.0, 523.25, 440.0, 392.0, 329.63, 293.66];
+          this.musicTimer = setInterval(() => {
+            if (!this.musicEnabled || !this.enabled) return;
+            try {
+              this.init();
+              if (!this.ctx) return;
+              const freq = melody[this.musicStep % melody.length];
+              this.musicStep++;
+              const now = this.ctx.currentTime;
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, now);
+              gain.gain.setValueAtTime(0.0001, now);
+              gain.gain.linearRampToValueAtTime(0.032, now + 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.6);
+            } catch (_) {}
+          }, 620);
+        }
+
+        click() { this.playTone(540, "sine", 0.08, 0.1, 780); }
+        correct() {
+          this.playTone(523.25, "triangle", 0.12, 0.16, null, 0);
+          this.playTone(659.25, "triangle", 0.14, 0.16, null, 0.07);
+          this.playTone(783.99, "triangle", 0.22, 0.18, null, 0.14);
+        }
+        wrong() {
+          this.playTone(230, "sawtooth", 0.18, 0.12, 160, 0);
+          this.playTone(170, "sawtooth", 0.24, 0.12, 110, 0.12);
+        }
+        castFire() {
+          this.playTone(300, "sawtooth", 0.25, 0.12, 720);
+          this.playNoise(0.22, 0.12, 1400);
+        }
+        castLightning() {
+          this.playTone(980, "square", 0.14, 0.11, 220);
+          this.playNoise(0.28, 0.2, 2600);
+        }
+        castHeal() {
+          [523, 659, 784, 1046].forEach((n, i) => this.playTone(n, "sine", 0.24, 0.13, n * 1.03, i * 0.07));
+        }
+        castUltimate() {
+          this.playTone(160, "sawtooth", 0.55, 0.16, 880, 0);
+          this.playTone(240, "triangle", 0.6, 0.16, 1180, 0.05);
+          setTimeout(() => {
+            this.playNoise(0.5, 0.28, 1200);
+            this.playTone(130, "sine", 0.45, 0.24, 42);
+          }, 360);
+        }
+        hit(isCrit = false) {
+          this.playNoise(isCrit ? 0.34 : 0.2, isCrit ? 0.25 : 0.16, isCrit ? 1800 : 950);
+          this.playTone(isCrit ? 220 : 150, "triangle", 0.18, 0.2, 55);
+        }
+        shieldBlock() {
+          this.playTone(620, "sine", 0.16, 0.15, 920);
+        }
+        bossAppear() {
+          this.playTone(140, "sawtooth", 0.4, 0.16, 95, 0);
+          this.playTone(190, "triangle", 0.45, 0.15, 110, 0.18);
+        }
+        hint() {
+          this.playTone(740, "sine", 0.14, 0.13, 1100);
+        }
+        achievement() {
+          [587.33, 739.99, 880, 1174.66].forEach((n, i) => this.playTone(n, "triangle", 0.22, 0.15, null, i * 0.07));
+        }
+        levelUp() {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => this.playTone(n, "triangle", 0.22, 0.17, null, i * 0.08));
+        }
+        buy() {
+          this.playTone(880, "sine", 0.1, 0.14, null, 0);
+          this.playTone(1318.5, "sine", 0.18, 0.15, null, 0.08);
+        }
+      }
+
+      const sound = new SoundEngine();
+
+      /* ===================================================================
+         2. DỮ LIỆU 10 QUÁI VẬT, 12 CHỦ ĐỀ GDPT 2018, TRANG PHỤC & THÀNH TỰU
+         =================================================================== */
+      const TOPIC_META_12 = {
+        1: { name: "CĐ 1: Ôn tập & Phân số", semester: 1 },
+        2: { name: "CĐ 2: Số thập phân", semester: 1 },
+        3: { name: "CĐ 3: Đơn vị đo diện tích", semester: 1 },
+        4: { name: "CĐ 4: Phép tính số thập phân", semester: 1 },
+        5: { name: "CĐ 5: Chu vi & Diện tích hình phẳng", semester: 1 },
+        6: { name: "CĐ 6: Ôn tập Học kì 1", semester: 1 },
+        7: { name: "CĐ 7: Tỉ số phần trăm & Tỉ lệ", semester: 2 },
+        8: { name: "CĐ 8: Thể tích & Đơn vị đo", semester: 2 },
+        9: { name: "CĐ 9: Diện tích & Thể tích hình khối", semester: 2 },
+        10: { name: "CĐ 10: Thời gian & Chuyển động đều", semester: 2 },
+        11: { name: "CĐ 11: Thống kê & Xác suất", semester: 2 },
+        12: { name: "CĐ 12: Ôn tập cuối năm", semester: 2 }
+      };
+
+      const MONSTER_ROSTER = [
+        {
+          id: "ice_slime", name: "Slime Băng", subtitle: "Hộ Vệ Tinh Thể Băng",
+          topicId: 1, isBoss: false, baseHp: 95, baseAtk: 13, gold: 28, exp: 42,
+          sky: ["#0b1338", "#18306e", "#2b6cb0"], accent: "#38bdf8"
+        },
+        {
+          id: "rune_shroom", name: "Nấm Độc Cổ Ngữ", subtitle: "Tinh Linh Số Thập Phân",
+          topicId: 2, isBoss: false, baseHp: 120, baseAtk: 15, gold: 34, exp: 50,
+          sky: ["#06221c", "#0f4c3a", "#15803d"], accent: "#4ade80"
+        },
+        {
+          id: "fire_imp", name: "Yêu Tinh Lửa", subtitle: "Kẻ Tinh Nghịch Dung Nham",
+          topicId: 4, isBoss: false, baseHp: 145, baseAtk: 18, gold: 40, exp: 60,
+          sky: ["#1a0b2e", "#5b1a3b", "#c2410c"], accent: "#fb923c"
+        },
+        {
+          id: "sand_scorpion", name: "Bọ Cạp Cát Vàng", subtitle: "Sát Thủ Hình Phẳng",
+          topicId: 5, isBoss: false, baseHp: 170, baseAtk: 20, gold: 46, exp: 70,
+          sky: ["#2c1506", "#78350f", "#d97706"], accent: "#fbbf24"
+        },
+        {
+          id: "stone_golem", name: "Golem Đá Cổ", subtitle: "BOSS • Thử Thách Học Kì 1",
+          topicId: 6, isBoss: true, baseHp: 235, baseAtk: 23, gold: 72, exp: 105,
+          sky: ["#0f172a", "#312e81", "#4c1d95"], accent: "#a78bfa"
+        },
+        {
+          id: "ratio_phantom", name: "Bóng Ma Tỉ Số", subtitle: "U Linh Thành Phố Phần Trăm",
+          topicId: 7, isBoss: false, baseHp: 215, baseAtk: 25, gold: 56, exp: 84,
+          sky: ["#090d24", "#3b0764", "#831843"], accent: "#f472b6"
+        },
+        {
+          id: "mecha_knight", name: "Hiệp Sĩ Cơ Khí", subtitle: "Cỗ Máy Đơn Vị Thể Tích",
+          topicId: 8, isBoss: false, baseHp: 245, baseAtk: 27, gold: 64, exp: 95,
+          sky: ["#0f172a", "#1e293b", "#0284c7"], accent: "#22d3ee"
+        },
+        {
+          id: "crystal_witch", name: "Phù Thủy Tinh Thể", subtitle: "Bậc Thầy Hình Khối",
+          topicId: 9, isBoss: false, baseHp: 275, baseAtk: 29, gold: 74, exp: 108,
+          sky: ["#0b112e", "#1e3a8a", "#06b6d4"], accent: "#67e8f9"
+        },
+        {
+          id: "shadow_dragon", name: "Rồng Bóng Đêm", subtitle: "Chúa Tể Tốc Độ Ngân Hà",
+          topicId: 10, isBoss: false, baseHp: 315, baseAtk: 32, gold: 85, exp: 122,
+          sky: ["#09081b", "#2e1065", "#86198f"], accent: "#e879f9"
+        },
+        {
+          id: "void_overlord", name: "Chúa Tể Hư Không", subtitle: "TRÙM CUỐI • Tổng Hợp Toán 5",
+          topicId: 12, isBoss: true, baseHp: 410, baseAtk: 36, gold: 135, exp: 180,
+          sky: ["#050614", "#1e1b4b", "#3b0764"], accent: "#facc15"
+        }
+      ];
+
+      const SKINS = [
+        {
+          id: "star",
+          name: "Học Đồ Tinh Tú",
+          desc: "Trang phục xanh lam cổ điển của Học Viện",
+          cost: 0,
+          robeTop: "#3b82f6", robeMid: "#1e40af", robeBot: "#1e1b4b",
+          cape: "#1d4ed8", scarf: "#38bdf8", hatTop: "#4f46e5", hatBot: "#1e1b4b",
+          trim: "#facc15"
+        },
+        {
+          id: "flame",
+          name: "Hỏa Sư Rực Lửa",
+          desc: "+10% sát thương Cầu Lửa & rực cháy uy lực",
+          cost: 120,
+          robeTop: "#f97316", robeMid: "#dc2626", robeBot: "#450a0a",
+          cape: "#991b1b", scarf: "#fde047", hatTop: "#ea580c", hatBot: "#7c2d12",
+          trim: "#fef08a"
+        },
+        {
+          id: "galaxy",
+          name: "Đại Hiền Triết Ngân Hà",
+          desc: "+15% Vàng & EXP sau mỗi trận thắng",
+          cost: 240,
+          robeTop: "#a855f7", robeMid: "#4c1d95", robeBot: "#0f172a",
+          cape: "#6d28d9", scarf: "#e879f9", hatTop: "#7e22ce", hatBot: "#1e1b4b",
+          trim: "#f0abfc"
+        }
+      ];
+
+      const ACHIEVEMENTS = [
+        { id: "first_solve", icon: "✨", name: "Khởi Đầu Chuẩn Xác", desc: "Giải đúng câu hỏi Toán 5 đầu tiên", reward: 20 },
+        { id: "combo_5", icon: "🔥", name: "Chuỗi Lửa Bất Bại", desc: "Đạt chuỗi 5 câu đúng liên tiếp", reward: 35 },
+        { id: "fast_5", icon: "⚡", name: "Tia Chớp Nhẩm Nhanh", desc: "Nhận thưởng tốc độ +25% đủ 5 lần", reward: 40 },
+        { id: "boss_golem", icon: "🗿", name: "Đánh Bại Golem Đá Cổ", desc: "Hạ gục Boss Ải 5", reward: 60 },
+        { id: "boss_overlord", icon: "👑", name: "Chinh Phục Chúa Tể", desc: "Hạ gục Trùm Cuối Ải 10", reward: 120 },
+        { id: "solved_25", icon: "📘", name: "Học Bá Toán 5", desc: "Giải đúng tổng cộng 25 câu Toán 5", reward: 55 },
+        { id: "shop_3", icon: "🛒", name: "Thương Gia Pháp Thuật", desc: "Mua hoặc nâng cấp 3 lần trong Cửa Hàng", reward: 30 },
+        { id: "level_5", icon: "🌟", name: "Pháp Sư Cấp 5", desc: "Đạt tới Cấp 5", reward: 50 }
+      ];
+
+      /* ===================================================================
+         3. BỘ ĐIỀU PHỐI KHO ĐỀ TOÁN 5 HỢP NHẤT (4 NGUỒN GDPT 2018 - 12 CHỦ ĐỀ)
+         =================================================================== */
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function randPick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function shuffleArray(arr) {
+        const res = [...arr];
+        for (let i = res.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [res[i], res[j]] = [res[j], res[i]];
+        }
+        return res;
+      }
+
+      function stripHtml(str) {
+        return String(str || "")
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function formatMathHTML(rawText) {
+        if (!rawText) return "";
+        const s = String(rawText);
+        if (s.includes("math-mixed") || s.includes("math-fraction")) return s;
+
+        const replaceFractions = (txt) => txt
+          .replace(/(\b\d+)\s+(\d+)\/(\d+)\b/g, (m, whole, num, den) =>
+            `<span class="math-mixed"><span class="math-whole">${whole}</span><span class="math-fraction"><span class="math-num">${num}</span><span class="math-den">${den}</span></span></span>`
+          )
+          .replace(/(\b\d+)\/(\d+)\b/g, (m, num, den) =>
+            `<span class="math-fraction"><span class="math-num">${num}</span><span class="math-den">${den}</span></span>`
+          );
+
+        if (!s.includes("<")) return replaceFractions(s);
+        // Chỉ format phần text ngoài các tag HTML có sẵn
+        return s.split(/(<[^>]+>)/g).map((part) => (part.startsWith("<") ? part : replaceFractions(part))).join("");
+      }
+
+      function formatVnNum(num, maxDec = 3) {
+        const factor = Math.pow(10, maxDec);
+        const clean = Math.round((num + Number.EPSILON) * factor) / factor;
+        return clean.toString().replace(".", ",");
+      }
+
+      function sanitizeAndEnsureFourOptions(rawOptions, fallbackCorrectText = "") {
+        const cleaned = [];
+        const seenPlain = new Set();
+
+        for (const opt of (rawOptions || [])) {
+          if (!opt) continue;
+          const rawText = typeof opt === "string" ? opt : opt.text;
+          const text = String(rawText || "").trim();
+          const plain = stripHtml(text);
+          if (!plain || plain === "undefined" || plain === "NaN") continue;
+          const isCorrect = typeof opt === "string"
+            ? plain === stripHtml(fallbackCorrectText)
+            : !!opt.isCorrect;
+
+          if (seenPlain.has(plain)) {
+            if (isCorrect) {
+              const existing = cleaned.find((c) => stripHtml(c.text) === plain);
+              if (existing) existing.isCorrect = true;
+            }
+            continue;
+          }
+          seenPlain.add(plain);
+          cleaned.push({ text, isCorrect });
+        }
+
+        // Đảm bảo có đúng 1 đáp án đúng
+        let correctIdx = cleaned.findIndex((c) => c.isCorrect);
+        if (correctIdx === -1) {
+          const fb = String(fallbackCorrectText || "").trim();
+          if (fb && !seenPlain.has(stripHtml(fb))) {
+            cleaned.unshift({ text: fb, isCorrect: true });
+            seenPlain.add(stripHtml(fb));
+          } else if (cleaned.length > 0) {
+            cleaned[0].isCorrect = true;
+          }
+          correctIdx = cleaned.findIndex((c) => c.isCorrect);
+        } else {
+          cleaned.forEach((c, idx) => { c.isCorrect = idx === correctIdx; });
+        }
+
+        const correctItem = cleaned[correctIdx] || { text: String(fallbackCorrectText || "1"), isCorrect: true };
+        const cPlain = stripHtml(correctItem.text);
+
+        // Câu so sánh (<, >, =) giữ đúng 3 lựa chọn chuẩn
+        const cmpSet = new Set(["<", ">", "="]);
+        if (cleaned.length > 0 && cleaned.every((o) => cmpSet.has(stripHtml(o.text)))) {
+          for (const sym of ["<", ">", "="]) {
+            if (!seenPlain.has(sym)) {
+              seenPlain.add(sym);
+              cleaned.push({ text: sym, isCorrect: false });
+            }
+          }
+          return cleaned.slice(0, 3);
+        }
+
+        // Giới hạn tối đa 4 phương án, luôn giữ phương án đúng
+        const result = [correctItem];
+        for (const item of cleaned) {
+          if (item !== correctItem && result.length < 4) result.push(item);
+        }
+
+        const isHtmlFrac = correctItem.text.includes("math-fraction") && !correctItem.text.includes("math-mixed");
+        const isHtmlMixed = correctItem.text.includes("math-mixed");
+        const moneyM = cPlain.match(/^(\d+)\.000\s*đ$/i);
+        const timeM = cPlain.match(/^(\d+)\s+giờ\s+(\d+)\s+phút$/);
+        const mixedM = cPlain.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+        const fracM = cPlain.match(/^(\d+)\/(\d+)$/);
+        const numUnitM = cPlain.match(/^(-?\d+(?:[.,]\d+)?)(.*)$/);
+
+        let attempt = 1;
+        while (result.length < 4 && attempt <= 32) {
+          let cand = "";
+          let candPlain = "";
+
+          if (isHtmlMixed || mixedM) {
+            const mNums = isHtmlMixed
+              ? (correctItem.text.match(/(\d+)/g) || ["1", "1", "2"])
+              : [mixedM[1], mixedM[2], mixedM[3]];
+            const w = parseInt(mNums[0], 10);
+            const n = parseInt(mNums[1], 10);
+            const d = Math.max(2, parseInt(mNums[2], 10));
+            const nw = attempt % 2 === 1 ? w + Math.ceil(attempt / 2) : Math.max(1, w - Math.ceil(attempt / 2));
+            const nn = attempt <= 3 ? (((n - 1 + attempt) % (d - 1 || 1)) + 1) : n;
+            cand = isHtmlMixed
+              ? `<span class="math-mixed"><span class="whole">${nw}</span><span class="math-fraction"><span class="num">${nn}</span><span class="den">${d}</span></span></span>`
+              : `${nw} ${nn}/${d}`;
+            candPlain = `${nw} ${nn} ${d}`;
+          } else if (isHtmlFrac || fracM) {
+            const fNums = isHtmlFrac
+              ? (correctItem.text.match(/(\d+)/g) || ["1", "2"])
+              : [fracM[1], fracM[2]];
+            const n = parseInt(fNums[0], 10);
+            const d = Math.max(2, parseInt(fNums[1], 10));
+            const nn = attempt % 2 === 1 ? n + Math.ceil(attempt / 2) : Math.max(1, n - Math.ceil(attempt / 2));
+            const nd = attempt % 3 === 0 ? d + attempt : d;
+            cand = isHtmlFrac
+              ? `<span class="math-fraction"><span class="num">${nn}</span><span class="den">${nd}</span></span>`
+              : `${nn}/${nd}`;
+            candPlain = `${nn}/${nd}`;
+          } else if (moneyM) {
+            const base = parseInt(moneyM[1], 10);
+            const deltas = [10, -10, 20, -20, 50, -50, 30, 40, 60];
+            const v = base + deltas[(attempt - 1) % deltas.length] + Math.floor((attempt - 1) / 9) * 10;
+            if (v > 0) cand = `${v}.000đ`;
+            candPlain = cand;
+          } else if (timeM) {
+            const h = parseInt(timeM[1], 10);
+            const m = parseInt(timeM[2], 10);
+            const padZero = timeM[2] === "00";
+            const totalM = h * 60 + m + (attempt % 2 === 1 ? 15 * Math.ceil(attempt / 2) : -15 * Math.ceil(attempt / 2));
+            if (totalM >= 60) {
+              const nh = Math.floor(totalM / 60);
+              const nm = totalM % 60;
+              const nmStr = (nm === 0 && padZero) ? "00" : (nm < 10 && padZero ? `0${nm}` : `${nm}`);
+              cand = `${nh} giờ ${nmStr} phút`;
+              candPlain = cand;
+            }
+          } else if (numUnitM) {
+            const rawNumStr = numUnitM[1].replace(/\./g, "");
+            const val = parseFloat(rawNumStr.replace(",", "."));
+            const suffix = numUnitM[2] || "";
+            const decPlaces = rawNumStr.includes(",") ? rawNumStr.split(",")[1].length : 0;
+            let step = 1;
+            if (decPlaces >= 2) step = 0.05;
+            else if (decPlaces === 1) step = 0.5;
+            else if (Math.abs(val) >= 100) step = 10;
+            else if (Math.abs(val) >= 30) step = 5;
+            else if (Math.abs(val) >= 10) step = 2;
+
+            const sign = attempt % 2 === 1 ? 1 : -1;
+            const mult = Math.ceil(attempt / 2);
+            const nextVal = val + sign * mult * step;
+            if (!Number.isNaN(nextVal) && nextVal >= 0) {
+              cand = `${formatVnNum(nextVal, Math.max(2, decPlaces))}${suffix}`;
+              candPlain = stripHtml(cand);
+            }
+          } else {
+            cand = `${cPlain} (${attempt})`;
+            candPlain = cand;
+          }
+
+          if (cand && candPlain && !seenPlain.has(candPlain) && !result.some((r) => stripHtml(r.text) === candPlain)) {
+            seenPlain.add(candPlain);
+            result.push({ text: cand, isCorrect: false });
+          }
+          attempt++;
+        }
+
+        while (result.length < 4) {
+          const fallback = `${cPlain} #${result.length + 1}`;
+          if (!seenPlain.has(fallback)) {
+            seenPlain.add(fallback);
+            result.push({ text: fallback, isCorrect: false });
+          } else {
+            break;
+          }
+        }
+
+        return shuffleArray(result);
+      }
+
+      const UnifiedToan5Bank = (() => {
+        // Tiền phân loại 25 generator của SmartMath5Engine theo 12 Chủ đề & 3 Mức độ Thông tư 27
+        const SMART_GEN_META = [
+          { key: "G1_FractionToDecimalFraction", topicId: 1, level: 1 },
+          { key: "G1_MixedFractionToFraction", topicId: 1, level: 1 },
+          { key: "G1_RatioOfQuantities", topicId: 1, level: 2 },
+          { key: "G2_DigitPlaceValue", topicId: 2, level: 1 },
+          { key: "G2_RoundingDecimals", topicId: 2, level: 2 },
+          { key: "G3_ConvertHectareToSquareMeters", topicId: 3, level: 1 },
+          { key: "G3_ConvertKm2ToHa", topicId: 3, level: 1 },
+          { key: "G4_MultiplyByTenHundredOrDecimals", topicId: 4, level: 1 },
+          { key: "G4_WordProblemDecimalMath", topicId: 4, level: 2 },
+          { key: "G5_TriangleArea", topicId: 5, level: 2 },
+          { key: "G5_TrapezoidArea", topicId: 5, level: 2 },
+          { key: "G5_CircleAreaAndCircumference", topicId: 5, level: 2 },
+          { key: "G6_ComprehensiveSemester1", topicId: 6, level: 3 },
+          { key: "G7_SumAndRatioWordProblem", topicId: 7, level: 2 },
+          { key: "G7_DifferenceAndRatioWordProblem", topicId: 7, level: 2 },
+          { key: "G7_PercentageDiscount", topicId: 7, level: 2 },
+          { key: "G8_VolumeUnitsConversion", topicId: 8, level: 1 },
+          { key: "G9_RectangularBoxVolumeAndArea", topicId: 9, level: 2 },
+          { key: "G9_CylinderUnfoldedNet", topicId: 9, level: 1 },
+          { key: "G10_ConvertMinutesToDecimalHours", topicId: 10, level: 1 },
+          { key: "G10_OppositeDirectionMeetingProblem", topicId: 10, level: 3 },
+          { key: "G10_SameDirectionCatchUpProblem", topicId: 10, level: 3 },
+          { key: "G11_PieChartInterpretation", topicId: 11, level: 2 },
+          { key: "G11_ExperimentalProbabilityRatio", topicId: 11, level: 2 },
+          { key: "G12_ComprehensiveYearEndWaterTank", topicId: 12, level: 3 }
+        ];
+
+        const ENGINE5_STAGE_MAP = {
+          1: [1], 2: [2], 3: [4], 4: [2], 5: [4],
+          6: [1, 2, 4], 7: [3], 8: [4], 9: [4], 10: [5],
+          11: [3], 12: [1, 2, 3, 4, 5]
+        };
+
+        const GEN_ISLAND_MAP = {
+          1: [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5]],
+          2: [[2, 1]],
+          3: [[4, 1]],
+          4: [[2, 2], [2, 3], [2, 4], [2, 5]],
+          5: [[4, 2], [4, 3]],
+          6: [[1, 3], [1, 4], [2, 2], [2, 3], [4, 2], [4, 3]],
+          7: [[3, 1], [3, 2], [3, 3], [3, 4], [3, 5]],
+          8: [[4, 1]],
+          9: [[4, 4], [4, 5]],
+          10: [[5, 1], [5, 2], [5, 3], [5, 4], [5, 5]],
+          11: [[3, 1], [3, 2]],
+          12: [[1, 4], [2, 4], [3, 4], [4, 4], [5, 3], [5, 4]]
+        };
+
+        const usedQuestionSigs = new Set();
+        const usedCuratedIds = new Set();
+        let sourceCursor = 0;
+
+        function getAvailableSources() {
+          const list = [];
+          if (typeof window.MathEngine5 !== "undefined" && typeof window.MathEngine5.generate === "function") list.push("engine5");
+          if (typeof window.SmartMath5Engine !== "undefined" && window.SmartMath5Engine.GENERATORS) list.push("smart");
+          if (typeof window.MathGenerator !== "undefined" && typeof window.MathGenerator.generateQuestion === "function") list.push("island");
+          if (typeof NGAN_HANG_20_CAU_HOI !== "undefined" && Array.isArray(NGAN_HANG_20_CAU_HOI) && NGAN_HANG_20_CAU_HOI.length > 0) list.push("curated20");
+          return list;
+        }
+
+        function resolveTopicPool(topicChoice, stageTopicId) {
+          if (topicChoice === "hk1") return [1, 2, 3, 4, 5, 6];
+          if (topicChoice === "hk2") return [7, 8, 9, 10, 11, 12];
+          if (String(topicChoice).startsWith("cd")) {
+            const num = parseInt(String(topicChoice).slice(2), 10);
+            if (num >= 1 && num <= 12) return [num];
+          }
+          // Chế độ "all": 70% theo chủ đề của ải hiện tại, 30% xoay vòng cả 12 chủ đề
+          if (Math.random() < 0.7 && stageTopicId >= 1 && stageTopicId <= 12) {
+            return [stageTopicId];
+          }
+          return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        }
+
+        function fromSmartBank(topicId, targetLevel) {
+          if (typeof window.SmartMath5Engine === "undefined" || !window.SmartMath5Engine.GENERATORS) return null;
+          const gens = window.SmartMath5Engine.GENERATORS;
+          let candidates = SMART_GEN_META.filter((g) => g.topicId === topicId && gens[g.key]);
+          if (candidates.length === 0) candidates = SMART_GEN_META.filter((g) => gens[g.key]);
+          const matchedLevel = candidates.filter((g) => Math.abs(g.level - Math.min(3, targetLevel)) <= 1);
+          const pick = randPick(matchedLevel.length > 0 ? matchedLevel : candidates);
+          const raw = gens[pick.key]();
+          const choices = sanitizeAndEnsureFourOptions(raw.options);
+          const correctObj = choices.find((c) => c.isCorrect);
+          const levelMap = { 1: "Mức 1 (Nhận biết)", 2: "Mức 2 (Thông hiểu)", 3: "Mức 3 (Vận dụng)" };
+          return {
+            topicId: raw.topicId || topicId,
+            topicName: TOPIC_META_12[raw.topicId || topicId]?.name || raw.topicTitle || "Toán 5",
+            sourceLabel: "Kho 100.000+ đề KNTT",
+            difficultyLabel: levelMap[raw.level] || "Thông tư 27",
+            question: raw.question,
+            svg: null,
+            svgLightBg: false,
+            choices,
+            correctText: correctObj ? correctObj.text : "",
+            formula: raw.robotTip || "Áp dụng công thức Toán lớp 5 Kết nối tri thức.",
+            explanation: Array.isArray(raw.solution) ? raw.solution.join("<br>") : String(raw.solution || "")
+          };
+        }
+
+        function fromCurated20(topicPool, targetLevel) {
+          if (typeof NGAN_HANG_20_CAU_HOI === "undefined" || !Array.isArray(NGAN_HANG_20_CAU_HOI)) return null;
+          const parsed = NGAN_HANG_20_CAU_HOI.map((item) => {
+            const m = String(item.chuDe || "").match(/Chủ đề\s*(\d+)/i);
+            return { item, tId: m ? parseInt(m[1], 10) : 1 };
+          });
+          let pool = parsed.filter((p) => topicPool.includes(p.tId) && !usedCuratedIds.has(p.item.id));
+          if (pool.length === 0) {
+            pool = parsed.filter((p) => topicPool.includes(p.tId));
+            if (pool.length > 0) pool.forEach((p) => usedCuratedIds.delete(p.item.id));
+          }
+          if (pool.length === 0) return null;
+
+          const lvMatch = pool.filter((p) => Math.abs((p.item.mucDo || 1) - Math.min(3, targetLevel)) <= 1);
+          const chosen = randPick(lvMatch.length > 0 ? lvMatch : pool);
+          usedCuratedIds.add(chosen.item.id);
+
+          const it = chosen.item;
+          const opts = Object.entries(it.cacLuaChon || {}).map(([letter, text]) => ({
+            text: String(text),
+            isCorrect: letter === it.dapAnDung
+          }));
+          const choices = sanitizeAndEnsureFourOptions(opts, it.cacLuaChon?.[it.dapAnDung] || "");
+          const correctObj = choices.find((c) => c.isCorrect);
+          return {
+            topicId: chosen.tId,
+            topicName: TOPIC_META_12[chosen.tId]?.name || it.chuDe,
+            sourceLabel: "Đề chuẩn Thông tư 27",
+            difficultyLabel: it.tenMucDo || `Mức ${it.mucDo || 1}`,
+            question: it.cauHoi,
+            svg: null,
+            svgLightBg: false,
+            choices,
+            correctText: correctObj ? correctObj.text : "",
+            formula: it.goiYCuaRobot || "Đọc kỹ đề bài và kiểm tra đơn vị đo.",
+            explanation: String(it.loiGiaiChiTiet || "").replace(/\n/g, "<br>")
+          };
+        }
+
+        function fromMathEngine5(topicId, engine5Level) {
+          if (typeof window.MathEngine5 === "undefined" || typeof window.MathEngine5.generate !== "function") return null;
+          const stages = ENGINE5_STAGE_MAP[topicId] || [1, 2, 3, 4, 5];
+          const stageId = randPick(stages);
+          const raw = window.MathEngine5.generate(stageId, engine5Level);
+          const choices = sanitizeAndEnsureFourOptions(raw.options, raw.correctText);
+          const correctObj = choices.find((c) => c.isCorrect);
+          return {
+            topicId,
+            topicName: TOPIC_META_12[topicId]?.name || raw.stageName || "Toán 5",
+            sourceLabel: "Kho Toán 5 Pro",
+            difficultyLabel: raw.difficultyLabel || "Toán 5",
+            question: raw.question,
+            svg: raw.svg || null,
+            svgLightBg: false,
+            choices,
+            correctText: raw.correctText || (correctObj ? correctObj.text : ""),
+            formula: raw.formula || "Áp dụng quy tắc Toán lớp 5 Kết nối tri thức.",
+            explanation: raw.explanation || "Kiểm tra lại từng bước tính cẩn thận."
+          };
+        }
+
+        function fromIslandGenerator(topicId) {
+          if (typeof window.MathGenerator === "undefined" || typeof window.MathGenerator.generateQuestion !== "function") return null;
+          const pairs = GEN_ISLAND_MAP[topicId] || [[1, 1]];
+          const [landId, stageId] = randPick(pairs);
+          const raw = window.MathGenerator.generateQuestion(landId, stageId, 0);
+          if (!raw || !raw.question) return null;
+
+          const rawOpts = Array.isArray(raw.options) && raw.options.length > 0
+            ? raw.options.map((txt) => ({ text: txt, isCorrect: String(txt).trim() === String(raw.correctAnswer).trim() }))
+            : [{ text: String(raw.correctAnswer || "1"), isCorrect: true }];
+
+          const choices = sanitizeAndEnsureFourOptions(rawOpts, raw.correctAnswer);
+          const correctObj = choices.find((c) => c.isCorrect);
+          return {
+            topicId,
+            topicName: TOPIC_META_12[topicId]?.name || "Toán 5",
+            sourceLabel: "Đảo Kho Báu Toán 5",
+            difficultyLabel: stageId === 5 ? "Đấu Boss" : "Luyện tập",
+            question: raw.question,
+            svg: raw.svg || null,
+            svgLightBg: !!raw.svg,
+            choices,
+            correctText: correctObj ? correctObj.text : String(raw.correctAnswer || ""),
+            formula: raw.formula || raw.hint || "Ghi nhớ công thức trọng tâm.",
+            explanation: raw.explanation || "Xem lại các bước tính ở trên."
+          };
+        }
+
+        function generate(difficulty, isHarderSkill, topicChoice, stageTopicId, isBoss) {
+          const base = difficulty === "easy" ? 1 : difficulty === "medium" ? 2 : 3;
+          let lv = base + (isHarderSkill ? 1 : 0);
+          if (isBoss && difficulty === "hard") lv = 4;
+          lv = Math.min(4, Math.max(1, lv));
+
+          let timeLimit = 30;
+          if (difficulty === "easy") timeLimit = isHarderSkill ? 35 : 30;
+          else if (difficulty === "medium") timeLimit = isHarderSkill ? 45 : 38;
+          else timeLimit = isHarderSkill ? 55 : 48;
+
+          const sources = getAvailableSources();
+          const topicPool = resolveTopicPool(topicChoice, stageTopicId);
+          let best = null;
+
+          for (let attempt = 0; attempt < 18; attempt++) {
+            const topicId = randPick(topicPool);
+            const src = sources.length > 0 ? sources[(sourceCursor + attempt) % sources.length] : "fallback";
+
+            let q = null;
+            if (src === "smart") q = fromSmartBank(topicId, lv);
+            else if (src === "curated20") q = fromCurated20(topicPool, lv);
+            else if (src === "engine5") q = fromMathEngine5(topicId, lv);
+            else if (src === "island") q = fromIslandGenerator(topicId);
+
+            if (!q) q = fromMathEngine5(topicId, lv) || fromSmartBank(topicId, lv) || fromIslandGenerator(topicId);
+            if (!q) continue;
+
+            best = q;
+            const sig = `${q.sourceLabel}|${stripHtml(q.question).slice(0, 55)}|${stripHtml(q.correctText)}`;
+            if (!usedQuestionSigs.has(sig)) {
+              if (usedQuestionSigs.size > 300) usedQuestionSigs.clear();
+              usedQuestionSigs.add(sig);
+              sourceCursor = (sourceCursor + 1) % Math.max(1, sources.length);
+              break;
+            }
+          }
+
+          if (best) {
+            best.timeLimit = timeLimit;
+            return best;
+          }
+
+          // Fallback an toàn tuyệt đối
+          const a = randInt(12, 48);
+          const b = randInt(8, 35);
+          const ans = a + b;
+          return {
+            topicId: 1,
+            topicName: TOPIC_META_12[1].name,
+            sourceLabel: "Toán 5 Cơ bản",
+            difficultyLabel: "Cơ bản",
+            question: `${a} + ${b} = ?`,
+            svg: null,
+            svgLightBg: false,
+            choices: sanitizeAndEnsureFourOptions([{ text: `${ans}`, isCorrect: true }], `${ans}`),
+            correctText: `${ans}`,
+            formula: "Cộng các hàng tương ứng từ phải sang trái.",
+            explanation: `${a} + ${b} = ${ans}.`,
+            timeLimit
+          };
+        }
+
+        return { generate, getAvailableSources };
+      })();
+
+      function buildToan5Question(difficulty, isHarderSkill, topicChoice, stageTopicId, isBoss) {
+        return UnifiedToan5Bank.generate(difficulty, isHarderSkill, topicChoice, stageTopicId, isBoss);
+      }
+
+      /* ===================================================================
+         4. TRẠNG THÁI GAME & LƯU TIẾN ĐỘ (LOCALSTORAGE)
+         =================================================================== */
+      const state = {
+        difficulty: "easy",
+        topicChoice: "all",
+        hasSelectedDifficulty: false,
+        stage: 1,
+        highestStage: 1,
+        turnLocked: false,
+        quizActive: false,
+        waitingExplainContinue: false,
+        totalSolved: 0,
+        totalAttempted: 0,
+        fastBonusCount: 0,
+        shopPurchaseCount: 0,
+        maxCombo: 0,
+        unlockedAchievements: [],
+        ownedSkins: ["star"],
+        equippedSkin: "star",
+
+        player: {
+          level: 1,
+          exp: 0,
+          expToNext: 80,
+          hp: 120,
+          maxHp: 120,
+          baseAtk: 24,
+          gold: 20,
+          combo: 0,
+          staffLevel: 1,
+          robeLevel: 1,
+          ringLevel: 1,
+          potions: 1,
+          hints: 1,
+          shieldActive: false,
+          lungeX: 0,
+          hitFlash: 0,
+          recoilX: 0,
+          healGlow: 0
+        },
+
+        monster: {
+          template: MONSTER_ROSTER[0],
+          name: "Slime Băng",
+          subtitle: "Hộ Vệ Tinh Thể Băng",
+          hp: 95,
+          maxHp: 95,
+          atk: 13,
+          goldReward: 28,
+          expReward: 42,
+          burnTurns: 0,
+          burnDmg: 0,
+          stunned: false,
+          weakened: false,
+          turnCount: 0,
+          charging: false,
+          lungeX: 0,
+          hitFlash: 0,
+          recoilX: 0,
+          dissolve: 0
+        },
+
+        currentSkill: null,
+        currentQuestion: null,
+        quizTimer: 0,
+        quizMaxTime: 30,
+        quizIntervalId: null,
+        hintUsedInCurrentQuiz: false
+      };
+
+      function saveProgress() {
+        try {
+          const payload = {
+            difficulty: state.difficulty,
+            topicChoice: state.topicChoice,
+            stage: state.stage,
+            highestStage: state.highestStage,
+            totalSolved: state.totalSolved,
+            totalAttempted: state.totalAttempted,
+            fastBonusCount: state.fastBonusCount,
+            shopPurchaseCount: state.shopPurchaseCount,
+            maxCombo: state.maxCombo,
+            unlockedAchievements: state.unlockedAchievements,
+            ownedSkins: state.ownedSkins,
+            equippedSkin: state.equippedSkin,
+            player: {
+              level: state.player.level,
+              exp: state.player.exp,
+              expToNext: state.player.expToNext,
+              hp: Math.max(1, state.player.hp),
+              maxHp: state.player.maxHp,
+              baseAtk: state.player.baseAtk,
+              gold: state.player.gold,
+              combo: state.player.combo,
+              staffLevel: state.player.staffLevel,
+              robeLevel: state.player.robeLevel,
+              ringLevel: state.player.ringLevel,
+              potions: state.player.potions,
+              hints: state.player.hints
+            }
+          };
+          localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+        } catch (_) {}
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return false;
+          const data = JSON.parse(raw);
+          if (!data || typeof data !== "object") return false;
+
+          if (["easy", "medium", "hard"].includes(data.difficulty)) state.difficulty = data.difficulty;
+          if (data.topicChoice) {
+            const rawTc = String(data.topicChoice);
+            if (rawTc === "auto") state.topicChoice = "all";
+            else if (/^[1-5]$/.test(rawTc)) {
+              const legacyMap = { "1": "cd1", "2": "cd2", "3": "cd7", "4": "cd5", "5": "cd10" };
+              state.topicChoice = legacyMap[rawTc] || "all";
+            } else {
+              state.topicChoice = rawTc;
+            }
+          }
+          if (typeof data.stage === "number" && data.stage >= 1) state.stage = data.stage;
+          if (typeof data.highestStage === "number") state.highestStage = Math.max(state.stage, data.highestStage);
+          if (typeof data.totalSolved === "number") state.totalSolved = data.totalSolved;
+          if (typeof data.totalAttempted === "number") state.totalAttempted = data.totalAttempted;
+          if (typeof data.fastBonusCount === "number") state.fastBonusCount = data.fastBonusCount;
+          if (typeof data.shopPurchaseCount === "number") state.shopPurchaseCount = data.shopPurchaseCount;
+          if (typeof data.maxCombo === "number") state.maxCombo = data.maxCombo;
+          if (Array.isArray(data.unlockedAchievements)) state.unlockedAchievements = data.unlockedAchievements;
+          if (Array.isArray(data.ownedSkins) && data.ownedSkins.length > 0) state.ownedSkins = data.ownedSkins;
+          if (data.equippedSkin) state.equippedSkin = data.equippedSkin;
+
+          if (data.player) {
+            Object.assign(state.player, data.player);
+            state.player.shieldActive = false;
+            state.player.lungeX = 0;
+            state.player.hitFlash = 0;
+            state.player.recoilX = 0;
+            state.player.healGlow = 0;
+            state.player.hp = Math.min(state.player.maxHp, Math.max(1, state.player.hp));
+          }
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      /* ===================================================================
+         5. THAM CHIẾU DOM
+         =================================================================== */
+      const dom = {
+        canvas: document.getElementById("arenaCanvas"),
+        arenaWrapper: document.getElementById("arenaWrapper"),
+        stageBadge: document.getElementById("stageBadge"),
+        playerLevelText: document.getElementById("playerLevelText"),
+        expBarFill: document.getElementById("expBarFill"),
+        goldText: document.getElementById("goldText"),
+        comboText: document.getElementById("comboText"),
+        comboTextMobile: document.getElementById("comboTextMobile"),
+        diffLabel: document.getElementById("diffLabel"),
+
+        playerNameText: document.getElementById("playerNameText"),
+        playerHpText: document.getElementById("playerHpText"),
+        playerHpFill: document.getElementById("playerHpFill"),
+        playerHpTrail: document.getElementById("playerHpTrail"),
+        statAtk: document.getElementById("statAtk"),
+        comboMultText: document.getElementById("comboMultText"),
+        playerStatusRow: document.getElementById("playerStatusRow"),
+        playerShieldTag: document.getElementById("playerShieldTag"),
+
+        monsterNameText: document.getElementById("monsterNameText"),
+        monsterSubtitle: document.getElementById("monsterSubtitle"),
+        monsterHpText: document.getElementById("monsterHpText"),
+        monsterHpFill: document.getElementById("monsterHpFill"),
+        monsterHpTrail: document.getElementById("monsterHpTrail"),
+        monsterIntentText: document.getElementById("monsterIntentText"),
+        monsterStatusRow: document.getElementById("monsterStatusRow"),
+
+        battleBanner: document.getElementById("battleBanner"),
+        battleBannerInner: document.getElementById("battleBannerInner"),
+        stageTopicChip: document.getElementById("stageTopicChip"),
+        potionCountText: document.getElementById("potionCountText"),
+        btnUsePotion: document.getElementById("btnUsePotion"),
+
+        skillFire: document.getElementById("skillFire"),
+        skillLightning: document.getElementById("skillLightning"),
+        skillHeal: document.getElementById("skillHeal"),
+        skillUltimate: document.getElementById("skillUltimate"),
+        ultChargeBadge: document.getElementById("ultChargeBadge"),
+        descFire: document.getElementById("descFire"),
+        descLightning: document.getElementById("descLightning"),
+        descHeal: document.getElementById("descHeal"),
+        descUlt: document.getElementById("descUlt"),
+
+        btnDifficulty: document.getElementById("btnDifficulty"),
+        btnShop: document.getElementById("btnShop"),
+        btnProfile: document.getElementById("btnProfile"),
+        achCountBadge: document.getElementById("achCountBadge"),
+        btnMusic: document.getElementById("btnMusic"),
+        iconMusic: document.getElementById("iconMusic"),
+        btnSound: document.getElementById("btnSound"),
+        iconSoundOn: document.getElementById("iconSoundOn"),
+        iconSoundOff: document.getElementById("iconSoundOff"),
+
+        modalDifficulty: document.getElementById("modalDifficulty"),
+        bankStatusPill: document.getElementById("bankStatusPill"),
+        topicSelectorGrid: document.getElementById("topicSelectorGrid"),
+        topicSelect: document.getElementById("topicSelect"),
+        btnCloseDiff: document.getElementById("btnCloseDiff"),
+
+        modalQuiz: document.getElementById("modalQuiz"),
+        quizCard: document.getElementById("quizCard"),
+        quizSkillTag: document.getElementById("quizSkillTag"),
+        quizTopicBadge: document.getElementById("quizTopicBadge"),
+        btnQuizHint: document.getElementById("btnQuizHint"),
+        quizHintCount: document.getElementById("quizHintCount"),
+        btnQuizScratchpad: document.getElementById("btnQuizScratchpad"),
+        quizSpeedHint: document.getElementById("quizSpeedHint"),
+        quizTimerSec: document.getElementById("quizTimerSec"),
+        quizTimerBar: document.getElementById("quizTimerBar"),
+        quizPromptLabel: document.getElementById("quizPromptLabel"),
+        quizQuestionText: document.getElementById("quizQuestionText"),
+        quizSvgBox: document.getElementById("quizSvgBox"),
+        quizOptionsGrid: document.getElementById("quizOptionsGrid"),
+        quizFeedback: document.getElementById("quizFeedback"),
+        quizExplainBox: document.getElementById("quizExplainBox"),
+        quizExplainFormula: document.getElementById("quizExplainFormula"),
+        quizExplainSteps: document.getElementById("quizExplainSteps"),
+        btnExplainContinue: document.getElementById("btnExplainContinue"),
+
+        scratchpadOverlay: document.getElementById("scratchpadOverlay"),
+        scratchpadCanvas: document.getElementById("scratchpadCanvas"),
+        btnSpEraser: document.getElementById("btnSpEraser"),
+        btnSpClear: document.getElementById("btnSpClear"),
+        btnSpClose: document.getElementById("btnSpClose"),
+
+        modalShop: document.getElementById("modalShop"),
+        shopGoldText: document.getElementById("shopGoldText"),
+        tabShopUpgrades: document.getElementById("tabShopUpgrades"),
+        tabShopSkins: document.getElementById("tabShopSkins"),
+        shopPanelUpgrades: document.getElementById("shopPanelUpgrades"),
+        shopPanelSkins: document.getElementById("shopPanelSkins"),
+        shopStaffLv: document.getElementById("shopStaffLv"),
+        shopRobeLv: document.getElementById("shopRobeLv"),
+        shopRingLv: document.getElementById("shopRingLv"),
+        shopPotionOwned: document.getElementById("shopPotionOwned"),
+        shopHintOwned: document.getElementById("shopHintOwned"),
+        buyStaff: document.getElementById("buyStaff"),
+        buyRobe: document.getElementById("buyRobe"),
+        buyRing: document.getElementById("buyRing"),
+        buyPotion: document.getElementById("buyPotion"),
+        buyHint: document.getElementById("buyHint"),
+        shopMessage: document.getElementById("shopMessage"),
+        btnCloseShop: document.getElementById("btnCloseShop"),
+
+        modalProfile: document.getElementById("modalProfile"),
+        btnCloseProfile: document.getElementById("btnCloseProfile"),
+        profileStatsGrid: document.getElementById("profileStatsGrid"),
+        achievementsList: document.getElementById("achievementsList"),
+        btnResetProgress: document.getElementById("btnResetProgress"),
+        btnProfileDone: document.getElementById("btnProfileDone"),
+
+        modalResult: document.getElementById("modalResult"),
+        resultIcon: document.getElementById("resultIcon"),
+        resultTitle: document.getElementById("resultTitle"),
+        resultSubtitle: document.getElementById("resultSubtitle"),
+        resultRewards: document.getElementById("resultRewards"),
+        levelUpBanner: document.getElementById("levelUpBanner"),
+        btnResultAction: document.getElementById("btnResultAction")
+      };
+
+      /* ===================================================================
+         6. ENGINE ĐỒ HỌA CANVAS 60FPS (10 QUÁI VẬT + SKIN + LÁ CHẮN + HẠT)
+         =================================================================== */
+      const ctx = dom.canvas.getContext("2d");
+      let viewW = 800;
+      let viewH = 500;
+      let elapsedTime = 0;
+      let screenShake = 0;
+      let screenFlashAlpha = 0;
+      let screenFlashColor = "#ffffff";
+
+      const stars = [];
+      const clouds = [];
+      const ambientMotes = [];
+      const particles = [];
+      const projectiles = [];
+      const lightningBolts = [];
+      const shockwaves = [];
+      const floatingTexts = [];
+
+      function initBackgroundElements() {
+        stars.length = 0;
+        clouds.length = 0;
+        ambientMotes.length = 0;
+        for (let i = 0; i < 68; i++) {
+          stars.push({
+            x: Math.random(), y: Math.random() * 0.62,
+            r: Math.random() * 1.8 + 0.5,
+            phase: Math.random() * Math.PI * 2, speed: Math.random() * 2 + 1
+          });
+        }
+        for (let i = 0; i < 6; i++) {
+          clouds.push({
+            x: Math.random() * 1.2 - 0.1, y: 0.14 + Math.random() * 0.28,
+            scale: 0.6 + Math.random() * 0.85, speed: 0.008 + Math.random() * 0.012,
+            alpha: 0.08 + Math.random() * 0.1
+          });
+        }
+        for (let i = 0; i < 28; i++) {
+          ambientMotes.push({
+            x: Math.random(), y: Math.random(),
+            r: Math.random() * 2.5 + 1, vy: -(0.015 + Math.random() * 0.028),
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = dom.arenaWrapper.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewW = Math.max(320, rect.width);
+        viewH = Math.max(260, rect.height);
+        dom.canvas.width = Math.floor(viewW * dpr);
+        dom.canvas.height = Math.floor(viewH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function getPositions() {
+        const groundY = viewH * 0.78;
+        const unitScale = Math.min(1.18, Math.max(0.68, Math.min(viewW / 860, viewH / 480)));
+        return { groundY, unitScale, playerX: viewW * 0.24, monsterX: viewW * 0.76 };
+      }
+
+      function spawnParticles(x, y, count, opts = {}) {
+        const maxParticles = 260;
+        for (let i = 0; i < count; i++) {
+          if (particles.length >= maxParticles) particles.shift();
+          const angle = opts.angle !== undefined
+            ? opts.angle + (Math.random() - 0.5) * (opts.spread || 1.2)
+            : Math.random() * Math.PI * 2;
+          const speed = (opts.minSpeed || 40) + Math.random() * ((opts.maxSpeed || 220) - (opts.minSpeed || 40));
+          const colors = opts.colors || ["#fde047", "#fb923c", "#ffffff"];
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed + (opts.vyBias || 0),
+            r: (opts.minR || 2.5) + Math.random() * ((opts.maxR || 7) - (opts.minR || 2.5)),
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 1,
+            decay: (opts.minDecay || 1.1) + Math.random() * ((opts.maxDecay || 2.2) - (opts.minDecay || 1.1)),
+            gravity: opts.gravity || 0
+          });
+        }
+      }
+
+      function spawnShockwave(x, y, maxRadius, color) {
+        shockwaves.push({ x, y, r: 10, maxR: maxRadius, color, alpha: 0.95 });
+      }
+
+      function spawnFloatingText(x, y, text, color = "#ffffff", scale = 1, subtext = "") {
+        floatingTexts.push({ x, y, vy: -65, text, subtext, color, scale, life: 1.25 });
+      }
+
+      function spawnLightningBolt(x1, y1, x2, y2, color = "#7dd3fc") {
+        const pts = [{ x: x1, y: y1 }];
+        const segments = 9;
+        for (let i = 1; i < segments; i++) {
+          const t = i / segments;
+          pts.push({
+            x: x1 + (x2 - x1) * t + (Math.random() - 0.5) * 46,
+            y: y1 + (y2 - y1) * t + (Math.random() - 0.5) * 34
+          });
+        }
+        pts.push({ x: x2, y: y2 });
+        lightningBolts.push({ pts, color, life: 0.42 });
+      }
+
+      function drawDistantIsland(x, y, size) {
+        ctx.save();
+        ctx.fillStyle = "rgba(30, 41, 82, 0.65)";
+        ctx.beginPath();
+        ctx.moveTo(x - size, y);
+        ctx.lineTo(x + size, y);
+        ctx.lineTo(x + size * 0.35, y + size * 0.85);
+        ctx.lineTo(x - size * 0.2, y + size * 0.65);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "rgba(99, 102, 241, 0.35)";
+        ctx.beginPath();
+        ctx.ellipse(x, y, size, size * 0.22, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawArenaBackground(t) {
+        const tpl = state.monster.template;
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, viewH);
+        skyGrad.addColorStop(0, tpl.sky[0]);
+        skyGrad.addColorStop(0.58, tpl.sky[1]);
+        skyGrad.addColorStop(1, tpl.sky[2]);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, viewW, viewH);
+
+        const moonX = viewW * 0.5;
+        const moonY = viewH * 0.28;
+        const moonGlow = ctx.createRadialGradient(moonX, moonY, 10, moonX, moonY, viewH * 0.44);
+        moonGlow.addColorStop(0, "rgba(255, 250, 220, 0.28)");
+        moonGlow.addColorStop(0.35, "rgba(167, 139, 250, 0.14)");
+        moonGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = moonGlow;
+        ctx.fillRect(0, 0, viewW, viewH);
+
+        for (const s of stars) {
+          const twinkle = 0.4 + 0.6 * Math.abs(Math.sin(t * s.speed + s.phase));
+          ctx.fillStyle = `rgba(255, 255, 255, ${twinkle * 0.85})`;
+          ctx.beginPath();
+          ctx.arc(s.x * viewW, s.y * viewH, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (const c of clouds) {
+          const cx = ((c.x + t * c.speed) % 1.3 - 0.15) * viewW;
+          const cy = c.y * viewH;
+          ctx.fillStyle = `rgba(255, 255, 255, ${c.alpha})`;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 34 * c.scale, 0, Math.PI * 2);
+          ctx.arc(cx + 28 * c.scale, cy - 8 * c.scale, 28 * c.scale, 0, Math.PI * 2);
+          ctx.arc(cx + 54 * c.scale, cy + 2 * c.scale, 24 * c.scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Dãy núi silhouette mờ phía chân trời
+        ctx.fillStyle = "rgba(10, 14, 34, 0.38)";
+        ctx.beginPath();
+        ctx.moveTo(0, viewH * 0.78);
+        ctx.lineTo(viewW * 0.18, viewH * 0.54);
+        ctx.lineTo(viewW * 0.38, viewH * 0.7);
+        ctx.lineTo(viewW * 0.56, viewH * 0.5);
+        ctx.lineTo(viewW * 0.78, viewH * 0.68);
+        ctx.lineTo(viewW, viewH * 0.53);
+        ctx.lineTo(viewW, viewH);
+        ctx.lineTo(0, viewH);
+        ctx.closePath();
+        ctx.fill();
+
+        drawDistantIsland(viewW * 0.12, viewH * 0.44 + Math.sin(t * 0.9) * 6, 48);
+        drawDistantIsland(viewW * 0.88, viewH * 0.39 + Math.cos(t * 0.8) * 7, 56);
+
+        const { groundY } = getPositions();
+        const platW = Math.min(viewW * 0.9, 860);
+        const platH = Math.max(54, viewH * 0.13);
+        const platX = viewW * 0.5;
+        const platY = groundY + 18;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(platX - platW * 0.46, platY + 5);
+        ctx.lineTo(platX - platW * 0.25, platY + platH * 1.45);
+        ctx.lineTo(platX, platY + platH * 1.85);
+        ctx.lineTo(platX + platW * 0.28, platY + platH * 1.35);
+        ctx.lineTo(platX + platW * 0.46, platY + 5);
+        ctx.closePath();
+        const rockGrad = ctx.createLinearGradient(0, platY, 0, platY + platH * 1.8);
+        rockGrad.addColorStop(0, "#1e293b");
+        rockGrad.addColorStop(1, "#090d1f");
+        ctx.fillStyle = rockGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.ellipse(platX, platY, platW * 0.5, platH * 0.62, 0, 0, Math.PI * 2);
+        const topGrad = ctx.createRadialGradient(platX, platY - 10, 20, platX, platY, platW * 0.52);
+        topGrad.addColorStop(0, "#312e81");
+        topGrad.addColorStop(0.65, "#1e1b4b");
+        topGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = topGrad;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = tpl.accent + "77";
+        ctx.stroke();
+
+        // Vòng tròn cổ ngữ xoay ở giữa sàn đấu
+        ctx.save();
+        ctx.translate(platX, platY);
+        ctx.scale(1, 0.32);
+        ctx.rotate(t * 0.25);
+        ctx.strokeStyle = "rgba(167, 139, 250, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, platW * 0.22, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([10, 10]);
+        ctx.beginPath();
+        ctx.arc(0, 0, platW * 0.16, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+        ctx.restore();
+
+        for (const m of ambientMotes) {
+          const mx = (m.x * viewW + Math.sin(t + m.phase) * 14 + viewW) % viewW;
+          const my = ((m.y + t * m.vy) % 1 + 1) % 1 * viewH;
+          const alpha = 0.25 + 0.45 * Math.sin(t * 2 + m.phase);
+          ctx.fillStyle = `rgba(186, 230, 253, ${Math.max(0.08, alpha)})`;
+          ctx.beginPath();
+          ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function getEquippedSkinObj() {
+        return SKINS.find((s) => s.id === state.equippedSkin) || SKINS[0];
+      }
+
+      function drawPlayerWizard(x, groundY, scale, t) {
+        const p = state.player;
+        const skin = getEquippedSkinObj();
+        const bob = Math.sin(t * 3.4) * 5;
+        const drawX = x + p.lungeX - p.recoilX;
+        const drawY = groundY + bob;
+
+        ctx.save();
+        ctx.translate(drawX, drawY);
+        ctx.scale(scale, scale);
+
+        // Bóng dưới chân
+        ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+        ctx.beginPath();
+        ctx.ellipse(0, 14 - bob * 0.4, 38, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hào quang hồi máu hoặc combo
+        if (p.healGlow > 0 || p.combo >= 3) {
+          const glowColor = p.healGlow > 0
+            ? `rgba(52, 211, 153, ${0.45 * p.healGlow})`
+            : `rgba(250, 204, 21, ${0.22 + 0.1 * Math.sin(t * 6)})`;
+          ctx.strokeStyle = glowColor;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(0, 10 - bob * 0.4, 48, 16, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Áo choàng bay phía sau
+        ctx.fillStyle = skin.cape;
+        ctx.beginPath();
+        ctx.moveTo(-12, -52);
+        ctx.quadraticCurveTo(-48, -20 + Math.sin(t * 5) * 6, -42, 8);
+        ctx.lineTo(-10, 4);
+        ctx.closePath();
+        ctx.fill();
+
+        // Thân áo choàng
+        const robeGrad = ctx.createLinearGradient(0, -64, 0, 10);
+        robeGrad.addColorStop(0, skin.robeTop);
+        robeGrad.addColorStop(0.5, skin.robeMid);
+        robeGrad.addColorStop(1, skin.robeBot);
+        ctx.fillStyle = robeGrad;
+        ctx.beginPath();
+        ctx.moveTo(-16, -58);
+        ctx.lineTo(16, -58);
+        ctx.lineTo(28, 10);
+        ctx.quadraticCurveTo(0, 18, -28, 10);
+        ctx.closePath();
+        ctx.fill();
+
+        // Viền trang trí & thắt lưng
+        ctx.fillStyle = skin.trim;
+        ctx.fillRect(-5, -56, 10, 66);
+        ctx.beginPath();
+        ctx.roundRect(-19, -24, 38, 8, 4);
+        ctx.fill();
+
+        // Khăn quàng cổ
+        ctx.fillStyle = skin.scarf;
+        ctx.beginPath();
+        ctx.ellipse(0, -56, 20, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Đầu & khuôn mặt
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.arc(0, -76, 19, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.ellipse(6, -77, 4, 5, 0, 0, Math.PI * 2);
+        ctx.ellipse(14, -77, 3.2, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = skin.scarf;
+        ctx.beginPath();
+        ctx.arc(7, -78, 1.8, 0, Math.PI * 2);
+        ctx.arc(15, -78, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Nón Pháp Sư
+        const hatGrad = ctx.createLinearGradient(-20, -135, 25, -88);
+        hatGrad.addColorStop(0, skin.hatTop);
+        hatGrad.addColorStop(1, skin.hatBot);
+        ctx.fillStyle = hatGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, -90, 32, 9, -0.06, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-22, -91);
+        ctx.quadraticCurveTo(-8, -138, -24, -142);
+        ctx.quadraticCurveTo(10, -128, 22, -91);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = skin.trim;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-20, -92);
+        ctx.quadraticCurveTo(0, -86, 20, -92);
+        ctx.stroke();
+
+        // Gậy phép
+        const staffBob = Math.sin(t * 4.5 + 1) * 4;
+        ctx.save();
+        ctx.translate(34, -36 + staffBob);
+        ctx.rotate(0.18 + (p.lungeX > 5 ? 0.35 : 0));
+        ctx.strokeStyle = "#92400e";
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, 42);
+        ctx.lineTo(0, -42);
+        ctx.stroke();
+        ctx.strokeStyle = skin.trim;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, -50, 12, 0.4, Math.PI * 2 - 0.4);
+        ctx.stroke();
+
+        const orbColor = p.staffLevel >= 4 ? "#f472b6" : p.staffLevel >= 2 ? "#facc15" : "#38bdf8";
+        const orbGlow = ctx.createRadialGradient(0, -50, 2, 0, -50, 24);
+        orbGlow.addColorStop(0, "#ffffff");
+        orbGlow.addColorStop(0.35, orbColor);
+        orbGlow.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = orbGlow;
+        ctx.beginPath();
+        ctx.arc(0, -50, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Lá Chắn Phép (khi dùng Ánh Sáng Hộ Mệnh)
+        if (p.shieldActive) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(52, 211, 153, ${0.55 + 0.25 * Math.sin(t * 6)})`;
+          ctx.fillStyle = "rgba(16, 185, 129, 0.12)";
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(2, -54, 58, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (p.hitFlash > 0) {
+          ctx.globalCompositeOperation = "source-atop";
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.hitFlash * 0.75})`;
+          ctx.fillRect(-70, -160, 140, 200);
+        }
+        ctx.restore();
+      }
+
+      /* --- VẼ 10 LOÀI QUÁI VẬT --- */
+      function drawMonster(x, groundY, scale, t) {
+        const m = state.monster;
+        const bob = Math.sin(t * 3 + 1.2) * 6;
+        const drawX = x - m.lungeX + m.recoilX;
+        const drawY = groundY + bob;
+
+        ctx.save();
+        ctx.translate(drawX, drawY);
+        ctx.scale(scale * (m.template.isBoss ? 1.1 : 1), scale * (m.template.isBoss ? 1.1 : 1));
+
+        if (m.dissolve > 0) {
+          ctx.globalAlpha = Math.max(0, 1 - m.dissolve);
+          ctx.scale(1 + m.dissolve * 0.25, 1 - m.dissolve * 0.4);
+        }
+
+        // Hào quang Boss tụ lực
+        if (m.charging) {
+          ctx.strokeStyle = `rgba(244, 63, 94, ${0.45 + 0.35 * Math.sin(t * 10)})`;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(0, 12 - bob * 0.4, 58, 18, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+        ctx.beginPath();
+        ctx.ellipse(0, 14 - bob * 0.4, 46, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const id = m.template.id;
+        if (id === "ice_slime") drawIceSlime(t);
+        else if (id === "rune_shroom") drawRuneShroom(t);
+        else if (id === "fire_imp") drawFireImp(t);
+        else if (id === "sand_scorpion") drawSandScorpion(t);
+        else if (id === "stone_golem") drawStoneGolem(t);
+        else if (id === "ratio_phantom") drawRatioPhantom(t);
+        else if (id === "mecha_knight") drawMechaKnight(t);
+        else if (id === "crystal_witch") drawCrystalWitch(t);
+        else if (id === "shadow_dragon") drawShadowDragon(t);
+        else drawVoidOverlord(t);
+
+        // Hiệu ứng Thiêu Đốt quanh quái
+        if (m.burnTurns > 0) {
+          ctx.fillStyle = `rgba(251, 146, 60, ${0.45 + 0.25 * Math.sin(t * 11)})`;
+          ctx.beginPath();
+          ctx.arc(-28, -28 + Math.sin(t * 8) * 6, 8, 0, Math.PI * 2);
+          ctx.arc(28, -42 + Math.cos(t * 9) * 6, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Vòng sao Choáng trên đầu quái
+        if (m.stunned) {
+          ctx.fillStyle = "#fde047";
+          for (let i = 0; i < 3; i++) {
+            const ang = t * 5 + (i * Math.PI * 2) / 3;
+            ctx.beginPath();
+            ctx.arc(Math.cos(ang) * 30, -112 + Math.sin(ang) * 8, 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (m.hitFlash > 0) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${m.hitFlash * 0.75})`;
+          ctx.beginPath();
+          ctx.arc(0, -56, 62, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawIceSlime(t) {
+        const squish = 1 + Math.sin(t * 4.2) * 0.06;
+        ctx.save();
+        ctx.scale(squish, 2 - squish);
+        const grad = ctx.createRadialGradient(-12, -54, 8, 0, -34, 58);
+        grad.addColorStop(0, "#e0f2fe");
+        grad.addColorStop(0.45, "#38bdf8");
+        grad.addColorStop(1, "#0369a1");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(-48, 4);
+        ctx.quadraticCurveTo(-54, -76, 0, -82);
+        ctx.quadraticCurveTo(54, -76, 48, 4);
+        ctx.quadraticCurveTo(0, 16, -48, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#bae6fd";
+        ctx.beginPath();
+        ctx.moveTo(-16, -74); ctx.lineTo(-4, -104); ctx.lineTo(8, -76);
+        ctx.moveTo(8, -72); ctx.lineTo(26, -94); ctx.lineTo(28, -64);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.beginPath();
+        ctx.ellipse(-20, -48, 10, 18, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#082f49";
+        ctx.beginPath();
+        ctx.ellipse(-18, -36, 7, 9, 0, 0, Math.PI * 2);
+        ctx.ellipse(6, -36, 7, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#7dd3fc";
+        ctx.beginPath();
+        ctx.arc(-19, -38, 3, 0, Math.PI * 2);
+        ctx.arc(5, -38, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawRuneShroom(t) {
+        // Thân nấm mũm mĩm
+        ctx.fillStyle = "#fef3c7";
+        ctx.beginPath();
+        ctx.roundRect(-24, -48, 48, 54, 16);
+        ctx.fill();
+
+        // Mũ nấm tím ngọc phát sáng
+        const capGrad = ctx.createRadialGradient(-10, -84, 10, 0, -68, 60);
+        capGrad.addColorStop(0, "#4ade80");
+        capGrad.addColorStop(0.55, "#16a34a");
+        capGrad.addColorStop(1, "#14532d");
+        ctx.fillStyle = capGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, -56, 52, 34, 0, Math.PI, Math.PI * 2);
+        ctx.quadraticCurveTo(52, -46, 0, -46);
+        ctx.quadraticCurveTo(-52, -46, -52, -56);
+        ctx.fill();
+
+        // Đốm phát sáng
+        ctx.fillStyle = `rgba(187, 247, 208, ${0.65 + 0.3 * Math.sin(t * 4)})`;
+        ctx.beginPath();
+        ctx.arc(-24, -68, 8, 0, Math.PI * 2);
+        ctx.arc(16, -74, 10, 0, Math.PI * 2);
+        ctx.arc(-2, -82, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Mắt giận dữ dễ thương
+        ctx.fillStyle = "#14532d";
+        ctx.beginPath();
+        ctx.arc(-12, -26, 5, 0, Math.PI * 2);
+        ctx.arc(8, -26, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(-13, -27, 2, 0, Math.PI * 2);
+        ctx.arc(7, -27, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawFireImp(t) {
+        const wingFlap = Math.sin(t * 10) * 14;
+        ctx.fillStyle = "#7c2d12";
+        ctx.beginPath();
+        ctx.moveTo(14, -55);
+        ctx.quadraticCurveTo(68, -95 + wingFlap, 64, -35 + wingFlap * 0.5);
+        ctx.lineTo(24, -36);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-14, -55);
+        ctx.quadraticCurveTo(-62, -92 - wingFlap, -58, -38 - wingFlap * 0.5);
+        ctx.lineTo(-20, -36);
+        ctx.closePath();
+        ctx.fill();
+
+        const flameGrad = ctx.createRadialGradient(0, -68, 8, 0, -68, 56);
+        flameGrad.addColorStop(0, "#fef08a");
+        flameGrad.addColorStop(0.5, "#f97316");
+        flameGrad.addColorStop(1, "rgba(220, 38, 38, 0)");
+        ctx.fillStyle = flameGrad;
+        ctx.beginPath();
+        ctx.arc(0, -68, 52 + Math.sin(t * 9) * 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        const bodyGrad = ctx.createLinearGradient(0, -96, 0, 4);
+        bodyGrad.addColorStop(0, "#fb923c");
+        bodyGrad.addColorStop(0.6, "#dc2626");
+        bodyGrad.addColorStop(1, "#7f1d1d");
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, -44, 34, 42, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#450a0a";
+        ctx.beginPath();
+        ctx.moveTo(-20, -76); ctx.lineTo(-34, -108); ctx.lineTo(-6, -84);
+        ctx.moveTo(20, -76); ctx.lineTo(34, -108); ctx.lineTo(6, -84);
+        ctx.fill();
+
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.moveTo(-24, -56); ctx.lineTo(-6, -50); ctx.lineTo(-20, -44); ctx.closePath();
+        ctx.moveTo(12, -56); ctx.lineTo(-2, -50); ctx.lineTo(10, -44); ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawSandScorpion(t) {
+        const tailWave = Math.sin(t * 4) * 6;
+        // Đuôi cong có nọc độc
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 14;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(24, -22);
+        ctx.quadraticCurveTo(64, -58, 36, -98 + tailWave);
+        ctx.quadraticCurveTo(18, -112 + tailWave, 4, -96 + tailWave);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(2, -95 + tailWave, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Thân giáp vàng
+        const bodyGrad = ctx.createLinearGradient(-35, -60, 35, 0);
+        bodyGrad.addColorStop(0, "#fbbf24");
+        bodyGrad.addColorStop(1, "#92400e");
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, -28, 42, 26, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Càng lớn phía trước
+        ctx.fillStyle = "#d97706";
+        ctx.beginPath();
+        ctx.arc(-44, -40, 14, 0.5, Math.PI * 1.8);
+        ctx.arc(-34, -14, 12, 0.5, Math.PI * 1.8);
+        ctx.fill();
+
+        // Mắt đỏ rực
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.arc(-20, -34, 5, 0, Math.PI * 2);
+        ctx.arc(-6, -34, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawStoneGolem(t) {
+        const hover = Math.sin(t * 2.8) * 5;
+        ctx.fillStyle = "#475569";
+        ctx.beginPath();
+        ctx.roundRect(-66, -54 + hover, 26, 34, 8);
+        ctx.roundRect(40, -54 - hover, 26, 34, 8);
+        ctx.fill();
+
+        const bodyGrad = ctx.createLinearGradient(-35, -110, 35, 0);
+        bodyGrad.addColorStop(0, "#64748b");
+        bodyGrad.addColorStop(0.5, "#334155");
+        bodyGrad.addColorStop(1, "#1e293b");
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.moveTo(-40, -96); ctx.lineTo(40, -96); ctx.lineTo(48, -36);
+        ctx.lineTo(26, 4); ctx.lineTo(-26, 4); ctx.lineTo(-48, -36);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#c084fc";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -68); ctx.lineTo(-14, -44); ctx.lineTo(0, -24); ctx.lineTo(14, -44); ctx.closePath();
+        ctx.stroke();
+
+        ctx.fillStyle = "#e879f9";
+        ctx.fillRect(-24, -84, 14, 7);
+        ctx.fillRect(2, -84, 14, 7);
+      }
+
+      function drawRatioPhantom(t) {
+        const wave = Math.sin(t * 4) * 6;
+        const grad = ctx.createLinearGradient(0, -106, 0, 10);
+        grad.addColorStop(0, "#f472b6");
+        grad.addColorStop(0.5, "#9333ea");
+        grad.addColorStop(1, "rgba(88, 28, 135, 0.2)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(-36, -54);
+        ctx.quadraticCurveTo(-36, -108, 0, -108);
+        ctx.quadraticCurveTo(36, -108, 36, -54);
+        ctx.lineTo(40, 4 + wave);
+        ctx.quadraticCurveTo(20, -12, 0, 6 - wave);
+        ctx.quadraticCurveTo(-20, -12, -40, 4 + wave);
+        ctx.closePath();
+        ctx.fill();
+
+        // Ký hiệu % phát sáng trên ngực
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "900 22px Nunito, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("%", 0, -28);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.ellipse(-12, -68, 6, 8, 0, 0, Math.PI * 2);
+        ctx.ellipse(8, -68, 6, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawMechaKnight(t) {
+        // Thân thép cyber
+        const bodyGrad = ctx.createLinearGradient(-34, -100, 34, 0);
+        bodyGrad.addColorStop(0, "#38bdf8");
+        bodyGrad.addColorStop(0.4, "#334155");
+        bodyGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.roundRect(-34, -90, 68, 88, 14);
+        ctx.fill();
+
+        // Vai giáp lớn
+        ctx.fillStyle = "#0284c7";
+        ctx.beginPath();
+        ctx.roundRect(-52, -84, 22, 34, 8);
+        ctx.roundRect(30, -84, 22, 34, 8);
+        ctx.fill();
+
+        // Lõi năng lượng ngực
+        ctx.fillStyle = `rgba(34, 211, 238, ${0.7 + 0.3 * Math.sin(t * 7)})`;
+        ctx.beginPath();
+        ctx.arc(0, -40, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Khe kính visor phát sáng
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(-24, -78, 48, 14);
+        ctx.fillStyle = "#22d3ee";
+        ctx.fillRect(-20, -74, 34, 6);
+      }
+
+      function drawCrystalWitch(t) {
+        // Mảnh pha lê bay quanh
+        for (let i = 0; i < 3; i++) {
+          const ang = t * 2.2 + (i * Math.PI * 2) / 3;
+          const cx = Math.cos(ang) * 48;
+          const cy = -58 + Math.sin(ang) * 16;
+          ctx.fillStyle = "#67e8f9";
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 12); ctx.lineTo(cx + 8, cy); ctx.lineTo(cx, cy + 12); ctx.lineTo(cx - 8, cy);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Áo choàng tinh thể
+        const grad = ctx.createLinearGradient(0, -96, 0, 10);
+        grad.addColorStop(0, "#06b6d4");
+        grad.addColorStop(1, "#1e3a8a");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(-18, -68); ctx.lineTo(18, -68); ctx.lineTo(34, 8); ctx.lineTo(-34, 8);
+        ctx.closePath();
+        ctx.fill();
+
+        // Đầu & vương miện pha lê
+        ctx.fillStyle = "#e0f2fe";
+        ctx.beginPath();
+        ctx.arc(0, -82, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#22d3ee";
+        ctx.beginPath();
+        ctx.moveTo(-16, -96); ctx.lineTo(0, -124); ctx.lineTo(16, -96);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#1e3a8a";
+        ctx.beginPath();
+        ctx.arc(-8, -82, 4, 0, Math.PI * 2);
+        ctx.arc(4, -82, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawShadowDragon(t) {
+        const flap = Math.sin(t * 5.5) * 18;
+        const wingGrad = ctx.createLinearGradient(-70, -130, 70, -20);
+        wingGrad.addColorStop(0, "#581c87");
+        wingGrad.addColorStop(1, "#1e1b4b");
+        ctx.fillStyle = wingGrad;
+        ctx.beginPath();
+        ctx.moveTo(10, -66); ctx.lineTo(82, -124 + flap); ctx.lineTo(74, -56 + flap * 0.6);
+        ctx.lineTo(44, -64 + flap * 0.4); ctx.lineTo(22, -40);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-10, -66); ctx.lineTo(-76, -118 + flap); ctx.lineTo(-66, -54 + flap * 0.6); ctx.lineTo(-22, -40);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#3b0764";
+        ctx.beginPath();
+        ctx.ellipse(6, -34, 34, 42, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#581c87";
+        ctx.beginPath();
+        ctx.moveTo(-46, -86); ctx.lineTo(-4, -104); ctx.lineTo(18, -82); ctx.lineTo(-10, -64); ctx.lineTo(-42, -70);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#f472b6";
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(2, -98); ctx.lineTo(28, -124);
+        ctx.moveTo(-8, -96); ctx.lineTo(10, -122);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.ellipse(-22, -82, 6, 3.5, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawVoidOverlord(t) {
+        ctx.save();
+        ctx.translate(0, -62);
+        ctx.rotate(t * 1.4);
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.75)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 62, 22, 0.4, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(232, 121, 249, 0.75)";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 62, 22, -0.4, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        const capeGrad = ctx.createLinearGradient(0, -110, 0, 10);
+        capeGrad.addColorStop(0, "#1e1b4b");
+        capeGrad.addColorStop(0.6, "#3b0764");
+        capeGrad.addColorStop(1, "#020617");
+        ctx.fillStyle = capeGrad;
+        ctx.beginPath();
+        ctx.moveTo(-26, -98); ctx.lineTo(26, -98); ctx.lineTo(48, 8);
+        ctx.quadraticCurveTo(0, 20, -48, 8);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.moveTo(-24, -104); ctx.lineTo(-28, -130); ctx.lineTo(-10, -116);
+        ctx.lineTo(0, -138); ctx.lineTo(10, -116); ctx.lineTo(28, -130); ctx.lineTo(24, -104);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#020617";
+        ctx.beginPath();
+        ctx.arc(0, -82, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        const eyeGlow = ctx.createRadialGradient(-4, -82, 2, -4, -82, 18);
+        eyeGlow.addColorStop(0, "#ffffff");
+        eyeGlow.addColorStop(0.4, "#facc15");
+        eyeGlow.addColorStop(1, "rgba(232, 121, 249, 0)");
+        ctx.fillStyle = eyeGlow;
+        ctx.beginPath();
+        ctx.arc(-4, -82, 18, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* --- VÒNG LẶP ANIMATION 60FPS --- */
+      let lastFrameTime = performance.now();
+
+      function gameLoop(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+        elapsedTime += dt;
+        updateEffects(dt);
+        renderFrame();
+        requestAnimationFrame(gameLoop);
+      }
+
+      function updateEffects(dt) {
+        const p = state.player;
+        const m = state.monster;
+        p.lungeX += (0 - p.lungeX) * Math.min(1, dt * 9);
+        p.recoilX += (0 - p.recoilX) * Math.min(1, dt * 8);
+        p.hitFlash = Math.max(0, p.hitFlash - dt * 3.5);
+        p.healGlow = Math.max(0, p.healGlow - dt * 1.4);
+
+        m.lungeX += (0 - m.lungeX) * Math.min(1, dt * 9);
+        m.recoilX += (0 - m.recoilX) * Math.min(1, dt * 8);
+        m.hitFlash = Math.max(0, m.hitFlash - dt * 3.5);
+
+        if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 36);
+        if (screenFlashAlpha > 0) screenFlashAlpha = Math.max(0, screenFlashAlpha - dt * 2.4);
+
+        for (let i = projectiles.length - 1; i >= 0; i--) {
+          const pr = projectiles[i];
+          pr.progress += dt / pr.duration;
+          const t = Math.min(1, pr.progress);
+          const arc = Math.sin(t * Math.PI) * pr.arcHeight;
+          pr.x = pr.x1 + (pr.x2 - pr.x1) * t;
+          pr.y = pr.y1 + (pr.y2 - pr.y1) * t - arc;
+          spawnParticles(pr.x, pr.y, pr.trailCount || 3, {
+            minSpeed: 10, maxSpeed: 65, minR: 3, maxR: pr.radius * 0.65,
+            colors: pr.trailColors, minDecay: 2.2, maxDecay: 3.4
+          });
+          if (pr.progress >= 1) {
+            if (pr.onHit) pr.onHit(pr.x2, pr.y2);
+            projectiles.splice(i, 1);
+          }
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.vy += pt.gravity * dt;
+          pt.life -= pt.decay * dt;
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+
+        for (let i = lightningBolts.length - 1; i >= 0; i--) {
+          lightningBolts[i].life -= dt;
+          if (lightningBolts[i].life <= 0) lightningBolts.splice(i, 1);
+        }
+
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += (sw.maxR - sw.r) * Math.min(1, dt * 8);
+          sw.alpha -= dt * 2.1;
+          if (sw.alpha <= 0) shockwaves.splice(i, 1);
+        }
+
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const ft = floatingTexts[i];
+          ft.y += ft.vy * dt;
+          ft.vy *= 0.94;
+          ft.life -= dt;
+          if (ft.life <= 0) floatingTexts.splice(i, 1);
+        }
+      }
+
+      function renderFrame() {
+        ctx.save();
+        if (screenShake > 0) {
+          ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+        }
+
+        drawArenaBackground(elapsedTime);
+        const { groundY, unitScale, playerX, monsterX } = getPositions();
+        drawPlayerWizard(playerX, groundY, unitScale, elapsedTime);
+        drawMonster(monsterX, groundY, unitScale, elapsedTime);
+
+        for (const sw of shockwaves) {
+          ctx.save();
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = Math.max(0, sw.alpha);
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        for (const pr of projectiles) {
+          const grad = ctx.createRadialGradient(pr.x, pr.y, 2, pr.x, pr.y, pr.radius * 1.9);
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.45, pr.coreColor);
+          grad.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(pr.x, pr.y, pr.radius * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (const lb of lightningBolts) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, lb.life * 3);
+          ctx.strokeStyle = lb.color;
+          ctx.shadowColor = lb.color;
+          ctx.shadowBlur = 18;
+          ctx.lineWidth = 6;
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+          lb.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+          ctx.stroke();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        for (const pt of particles) {
+          ctx.globalAlpha = Math.max(0, pt.life);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.r * pt.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (screenFlashAlpha > 0) {
+          ctx.fillStyle = screenFlashColor;
+          ctx.globalAlpha = screenFlashAlpha;
+          ctx.fillRect(-30, -30, viewW + 60, viewH + 60);
+          ctx.globalAlpha = 1;
+        }
+
+        for (const ft of floatingTexts) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, ft.life * 1.6);
+          ctx.textAlign = "center";
+          ctx.font = `900 ${Math.round(28 * ft.scale)}px Nunito, sans-serif`;
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = "rgba(10, 14, 30, 0.9)";
+          ctx.strokeText(ft.text, ft.x, ft.y);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+          if (ft.subtext) {
+            ctx.font = "900 13px Nunito, sans-serif";
+            ctx.lineWidth = 3.5;
+            ctx.strokeText(ft.subtext, ft.x, ft.y - 26 * ft.scale);
+            ctx.fillStyle = "#fef08a";
+            ctx.fillText(ft.subtext, ft.x, ft.y - 26 * ft.scale);
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      /* ===================================================================
+         7. LOGIC CHIẾN ĐẤU, THÀNH TỰU & CẬP NHẬT UI
+         =================================================================== */
+      let bannerTimeout = null;
+      function showBanner(text, duration = 2400) {
+        dom.battleBannerInner.textContent = text;
+        dom.battleBanner.style.opacity = "1";
+        dom.battleBanner.style.transform = "translate(-50%, 0)";
+        clearTimeout(bannerTimeout);
+        bannerTimeout = setTimeout(() => {
+          dom.battleBanner.style.opacity = "0";
+          dom.battleBanner.style.transform = "translate(-50%, -8px)";
+        }, duration);
+      }
+
+      function unlockAchievement(id) {
+        if (state.unlockedAchievements.includes(id)) return;
+        const ach = ACHIEVEMENTS.find((a) => a.id === id);
+        if (!ach) return;
+        state.unlockedAchievements.push(id);
+        state.player.gold += ach.reward;
+        sound.achievement();
+        showBanner(`🏆 Thành tựu: ${ach.name} (+${ach.reward} G)!`, 3200);
+        saveProgress();
+        updateUI();
+      }
+
+      function checkAchievements() {
+        if (state.totalSolved >= 1) unlockAchievement("first_solve");
+        if (state.player.combo >= 5 || state.maxCombo >= 5) unlockAchievement("combo_5");
+        if (state.fastBonusCount >= 5) unlockAchievement("fast_5");
+        if (state.totalSolved >= 25) unlockAchievement("solved_25");
+        if (state.shopPurchaseCount >= 3) unlockAchievement("shop_3");
+        if (state.player.level >= 5) unlockAchievement("level_5");
+      }
+
+      function getComboMultiplier() {
+        return +(1 + Math.min(state.player.combo, 8) * 0.12).toFixed(2);
+      }
+
+      function getPlayerAttackPower() {
+        return state.player.baseAtk + (state.player.staffLevel - 1) * 8;
+      }
+
+      function getPlayerDefense() {
+        return (state.player.robeLevel - 1) * 2;
+      }
+
+      function getCritChance(baseChance) {
+        return Math.min(0.85, baseChance + (state.player.ringLevel - 1) * 0.06);
+      }
+
+      function getCritMultiplier(baseMult) {
+        return baseMult + (state.player.ringLevel - 1) * 0.1;
+      }
+
+      function spawnStageMonster(stageNum) {
+        const idx = (stageNum - 1) % MONSTER_ROSTER.length;
+        const cycle = Math.floor((stageNum - 1) / MONSTER_ROSTER.length);
+        const tpl = MONSTER_ROSTER[idx];
+        const scaleMult = Math.pow(1.42, cycle);
+
+        state.monster = {
+          template: tpl,
+          name: cycle > 0 ? `${tpl.name} Tinh Anh +${cycle}` : tpl.name,
+          subtitle: tpl.subtitle,
+          hp: Math.round(tpl.baseHp * scaleMult),
+          maxHp: Math.round(tpl.baseHp * scaleMult),
+          atk: Math.round(tpl.baseAtk * Math.pow(1.3, cycle)),
+          goldReward: Math.round(tpl.gold * (1 + cycle * 0.5) * (state.difficulty === "hard" ? 1.3 : 1)),
+          expReward: Math.round(tpl.exp * (1 + cycle * 0.45)),
+          burnTurns: 0,
+          burnDmg: 0,
+          stunned: false,
+          weakened: false,
+          turnCount: 0,
+          charging: false,
+          lungeX: 0,
+          hitFlash: 0,
+          recoilX: 0,
+          dissolve: 0
+        };
+
+        if (tpl.isBoss) {
+          sound.bossAppear();
+          showBanner(`👑 CẢNH BÁO BOSS Ải ${stageNum}: ${state.monster.name}!`, 3000);
+        } else {
+          showBanner(`⚔️ Ải ${stageNum}: ${state.monster.name} xuất hiện!`);
+        }
+        updateUI();
+        saveProgress();
+      }
+
+      function updateUI() {
+        const p = state.player;
+        const m = state.monster;
+        const skin = getEquippedSkinObj();
+
+        dom.stageBadge.textContent = m.template.isBoss ? `👑 BOSS ${state.stage}` : `Ải ${state.stage}`;
+        dom.playerLevelText.textContent = `Cấp ${p.level}`;
+        dom.expBarFill.style.width = `${Math.min(100, (p.exp / p.expToNext) * 100)}%`;
+        dom.goldText.textContent = p.gold;
+        dom.comboText.textContent = `Chuỗi ${p.combo}`;
+        dom.comboTextMobile.textContent = p.combo;
+        dom.achCountBadge.textContent = `${state.unlockedAchievements.length}/${ACHIEVEMENTS.length}`;
+
+        const diffNames = { easy: "Dễ", medium: "Trung bình", hard: "Khó" };
+        dom.diffLabel.textContent = diffNames[state.difficulty];
+
+        let chipText = TOPIC_META_12[m.template.topicId]?.name || "Toán 5";
+        if (state.topicChoice === "hk1") chipText = "Học kì 1 (CĐ 1–6)";
+        else if (state.topicChoice === "hk2") chipText = "Học kì 2 (CĐ 7–12)";
+        else if (String(state.topicChoice).startsWith("cd")) {
+          const cid = parseInt(String(state.topicChoice).slice(2), 10);
+          chipText = TOPIC_META_12[cid]?.name || chipText;
+        }
+        dom.stageTopicChip.textContent = chipText;
+
+        // Thanh máu Pháp Sư
+        dom.playerNameText.textContent = skin.name;
+        const pPct = Math.max(0, (p.hp / p.maxHp) * 100);
+        dom.playerHpText.textContent = `${Math.max(0, Math.ceil(p.hp))} / ${p.maxHp}`;
+        dom.playerHpFill.style.width = `${pPct}%`;
+        dom.playerHpTrail.style.width = `${pPct}%`;
+        dom.statAtk.textContent = `ST: ${getPlayerAttackPower()} • Giáp: ${getPlayerDefense()}`;
+        dom.comboMultText.textContent = `x${getComboMultiplier().toFixed(2)}`;
+        dom.playerStatusRow.classList.toggle("hidden", !p.shieldActive);
+
+        // Thanh máu Quái Vật
+        const mPct = Math.max(0, (m.hp / m.maxHp) * 100);
+        dom.monsterNameText.textContent = m.name;
+        dom.monsterSubtitle.textContent = m.subtitle;
+        dom.monsterHpText.textContent = `${Math.max(0, Math.ceil(m.hp))} / ${m.maxHp}`;
+        dom.monsterHpFill.style.width = `${mPct}%`;
+        dom.monsterHpTrail.style.width = `${mPct}%`;
+
+        if (m.stunned) {
+          dom.monsterIntentText.textContent = "💫 Bị choáng";
+          dom.monsterIntentText.className = "text-yellow-300 shrink-0";
+        } else if (m.charging) {
+          dom.monsterIntentText.textContent = `🔥 Tụ lực ${Math.round(m.atk * 1.5)}!`;
+          dom.monsterIntentText.className = "text-amber-300 font-black shrink-0";
+        } else {
+          const effAtk = m.weakened ? Math.round(m.atk * 0.65) : m.atk;
+          dom.monsterIntentText.textContent = m.weakened ? `⚡ Yếu (${effAtk})` : `⚔️ Đánh ${effAtk}`;
+          dom.monsterIntentText.className = "text-rose-300 shrink-0";
+        }
+
+        // Badge trạng thái quái
+        const statusTags = [];
+        if (m.burnTurns > 0) statusTags.push(`<span class="px-1.5 py-0.5 rounded-md bg-orange-500/25 border border-orange-400/50 text-[10px] font-black text-orange-200">🔥 Thiêu đốt (${m.burnTurns})</span>`);
+        if (m.weakened) statusTags.push(`<span class="px-1.5 py-0.5 rounded-md bg-sky-500/25 border border-sky-400/50 text-[10px] font-black text-sky-200">⚡ Giảm công</span>`);
+        if (m.stunned) statusTags.push(`<span class="px-1.5 py-0.5 rounded-md bg-yellow-500/25 border border-yellow-400/50 text-[10px] font-black text-yellow-200">💫 Choáng</span>`);
+        if (statusTags.length > 0) {
+          dom.monsterStatusRow.innerHTML = statusTags.join("");
+          dom.monsterStatusRow.classList.remove("hidden");
+        } else {
+          dom.monsterStatusRow.classList.add("hidden");
+        }
+
+        // Bình máu
+        dom.potionCountText.textContent = `Còn: ${p.potions}`;
+        dom.btnUsePotion.disabled = state.turnLocked || p.potions <= 0 || p.hp >= p.maxHp;
+
+        // 4 kỹ năng
+        const healAmt = Math.round(28 + p.level * 9);
+        dom.descHeal.textContent = `Hồi +${healAmt} HP • Khiên -40%`;
+        const ultReady = p.combo >= 3;
+        dom.ultChargeBadge.textContent = ultReady ? "SẴN SÀNG!" : `🔥 ${p.combo}/3`;
+        dom.skillFire.disabled = state.turnLocked;
+        dom.skillLightning.disabled = state.turnLocked;
+        dom.skillHeal.disabled = state.turnLocked;
+        dom.skillUltimate.disabled = state.turnLocked || !ultReady;
+        dom.skillUltimate.classList.toggle("ultimate-ready", ultReady && !state.turnLocked);
+      }
+
+      /* ===================================================================
+         8. LUỒNG GIẢI TOÁN 5, GỢI Ý 50/50, BẢNG NHÁP & GIẢI THÍCH TỨC THÌ
+         =================================================================== */
+      const SKILL_META = {
+        fire: {
+          name: "🔥 Cầu Lửa",
+          harder: false,
+          tagClass: "bg-orange-500/30 border-orange-300/50 text-orange-200"
+        },
+        lightning: {
+          name: "⚡ Bão Sấm Sét",
+          harder: true,
+          tagClass: "bg-sky-500/30 border-sky-300/50 text-sky-200"
+        },
+        heal: {
+          name: "🛡️ Ánh Sáng Hộ Mệnh",
+          harder: false,
+          tagClass: "bg-emerald-500/30 border-emerald-300/50 text-emerald-200"
+        },
+        ultimate: {
+          name: "🌟 Siêu Tân Tinh",
+          harder: true,
+          tagClass: "bg-fuchsia-500/35 border-yellow-300/70 text-yellow-200"
+        }
+      };
+
+      function openSkillQuiz(skillKey) {
+        if (state.turnLocked || state.quizActive || state.waitingExplainContinue) return;
+        if (skillKey === "ultimate" && state.player.combo < 3) return;
+
+        sound.click();
+        const meta = SKILL_META[skillKey];
+        const q = buildToan5Question(
+          state.difficulty,
+          meta.harder,
+          state.topicChoice,
+          state.monster.template.topicId,
+          state.monster.template.isBoss
+        );
+
+        state.currentSkill = skillKey;
+        state.currentQuestion = q;
+        state.quizActive = true;
+        state.waitingExplainContinue = false;
+        state.hintUsedInCurrentQuiz = false;
+        state.quizMaxTime = q.timeLimit;
+        state.quizTimer = q.timeLimit;
+
+        dom.quizSkillTag.textContent = meta.name;
+        dom.quizSkillTag.className = `px-2.5 py-1 rounded-xl border text-xs sm:text-sm font-black ${meta.tagClass}`;
+        dom.quizTopicBadge.textContent = q.sourceLabel || "Toán 5 GDPT 2018";
+        dom.quizPromptLabel.textContent = `${q.topicName} • ${q.difficultyLabel}`;
+        dom.quizQuestionText.innerHTML = formatMathHTML(q.question);
+
+        if (q.svg) {
+          dom.quizSvgBox.innerHTML = q.svgLightBg
+            ? `<div class="bg-white/95 rounded-2xl p-2 shadow-inner inline-block">${q.svg}</div>`
+            : q.svg;
+          dom.quizSvgBox.classList.remove("hidden");
+        } else {
+          dom.quizSvgBox.innerHTML = "";
+          dom.quizSvgBox.classList.add("hidden");
+        }
+
+        dom.quizFeedback.textContent = "";
+        dom.quizExplainBox.classList.add("hidden");
+        dom.scratchpadOverlay.classList.add("hidden");
+        dom.quizSpeedHint.classList.remove("opacity-40");
+
+        dom.quizHintCount.textContent = state.player.hints;
+        dom.btnQuizHint.disabled = state.player.hints <= 0;
+
+        // Render đáp án (3 cột cho câu so sánh, 2x2 cho câu 4 đáp án)
+        dom.quizOptionsGrid.className = q.choices.length === 3 ? "grid grid-cols-3 gap-2.5 sm:gap-3" : "grid grid-cols-2 gap-2.5 sm:gap-3";
+        dom.quizOptionsGrid.innerHTML = "";
+        q.choices.forEach((choiceObj, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-3d rounded-2xl py-3 sm:py-3.5 px-3 bg-gradient-to-b from-slate-700/95 to-slate-800/95 hover:from-indigo-600 hover:to-indigo-700 border-2 border-white/20 shadow-[0_5px_0_#0f172a] flex items-center justify-between gap-2 text-left";
+          btn.dataset.index = idx;
+          btn.dataset.correct = choiceObj.isCorrect ? "1" : "0";
+          btn.innerHTML = `
+            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-black/35 text-xs font-black text-cyan-300 shrink-0">${idx + 1}</span>
+            <span class="flex-1 text-center text-base sm:text-xl font-black text-white leading-snug pr-2">${formatMathHTML(choiceObj.text)}</span>
+          `;
+          btn.addEventListener("click", () => handleQuizAnswer(idx, btn));
+          dom.quizOptionsGrid.appendChild(btn);
+        });
+
+        dom.modalQuiz.classList.remove("hidden");
+        startQuizTimer();
+      }
+
+      function startQuizTimer() {
+        clearInterval(state.quizIntervalId);
+        const fastThreshold = state.quizMaxTime * 0.55;
+        dom.quizTimerBar.style.width = "100%";
+        dom.quizTimerBar.style.background = "linear-gradient(90deg, #34d399, #fde047, #38bdf8)";
+        dom.quizTimerSec.textContent = `${Math.ceil(state.quizTimer)}s`;
+
+        state.quizIntervalId = setInterval(() => {
+          state.quizTimer -= 0.1;
+          const pct = Math.max(0, (state.quizTimer / state.quizMaxTime) * 100);
+          dom.quizTimerBar.style.width = `${pct}%`;
+          dom.quizTimerSec.textContent = `${Math.max(0, Math.ceil(state.quizTimer))}s`;
+
+          if (state.quizTimer < fastThreshold) {
+            dom.quizSpeedHint.classList.add("opacity-40");
+          }
+          if (pct < 30) {
+            dom.quizTimerBar.style.background = "linear-gradient(90deg, #ef4444, #f97316)";
+          }
+          if (state.quizTimer <= 0) {
+            clearInterval(state.quizIntervalId);
+            handleQuizAnswer(-1, null, true);
+          }
+        }, 100);
+      }
+
+      function handleQuizAnswer(selectedIndex, clickedBtn, isTimeout = false) {
+        if (!state.quizActive) return;
+        state.quizActive = false;
+        clearInterval(state.quizIntervalId);
+
+        const q = state.currentQuestion;
+        const selectedChoice = !isTimeout && selectedIndex >= 0 ? q.choices[selectedIndex] : null;
+        const isCorrect = !!(selectedChoice && selectedChoice.isCorrect);
+        const isFastBonus = isCorrect && state.quizTimer >= state.quizMaxTime * 0.55;
+
+        state.totalAttempted++;
+        dom.btnQuizHint.disabled = true;
+
+        const allBtns = dom.quizOptionsGrid.querySelectorAll("button");
+        allBtns.forEach((b) => {
+          b.disabled = true;
+          const btnCorrect = b.dataset.correct === "1";
+          if (btnCorrect) {
+            b.className = "rounded-2xl py-3 sm:py-3.5 px-3 bg-gradient-to-b from-emerald-500 to-emerald-700 border-2 border-emerald-200 flex items-center justify-between gap-2";
+          } else if (b === clickedBtn && !isCorrect) {
+            b.className = "rounded-2xl py-3 sm:py-3.5 px-3 bg-gradient-to-b from-rose-500 to-rose-700 border-2 border-rose-200 flex items-center justify-between gap-2";
+          }
+        });
+
+        if (isCorrect) {
+          sound.correct();
+          state.totalSolved++;
+          state.player.combo++;
+          if (isFastBonus) state.fastBonusCount++;
+          if (state.player.combo > state.maxCombo) state.maxCombo = state.player.combo;
+          checkAchievements();
+          saveProgress();
+
+          dom.quizFeedback.className = "mt-3 min-h-[22px] text-center text-sm font-black text-emerald-300";
+          dom.quizFeedback.textContent = isFastBonus
+            ? "⚡ CHÍNH XÁC! THƯỞNG TỐC ĐỘ +25% SÁT THƯƠNG!"
+            : "✨ CHÍNH XÁC! Đang niệm phép thuật...";
+          updateUI();
+
+          setTimeout(() => {
+            dom.modalQuiz.classList.add("hidden");
+            executePlayerSpell(state.currentSkill, isFastBonus);
+          }, 620);
+        } else {
+          sound.wrong();
+          state.player.combo = 0;
+          saveProgress();
+          updateUI();
+
+          dom.quizCard.classList.remove("animate-shake");
+          void dom.quizCard.offsetWidth;
+          dom.quizCard.classList.add("animate-shake");
+
+          dom.quizFeedback.className = "mt-3 min-h-[22px] text-center text-sm font-black text-rose-300";
+          dom.quizFeedback.innerHTML = isTimeout
+            ? `⏰ Hết giờ! Đáp án đúng là <span class="text-emerald-300">${formatMathHTML(q.correctText)}</span>`
+            : `❌ Chưa đúng! Đáp án đúng là <span class="text-emerald-300">${formatMathHTML(q.correctText)}</span>`;
+
+          // Hiển thị lời giải chi tiết để học sinh hiểu bài trước khi tiếp tục
+          dom.quizExplainFormula.innerHTML = formatMathHTML(q.formula);
+          dom.quizExplainSteps.innerHTML = formatMathHTML(q.explanation);
+          dom.quizExplainBox.classList.remove("hidden");
+          state.waitingExplainContinue = true;
+        }
+      }
+
+      function resumeAfterExplain() {
+        if (!state.waitingExplainContinue) return;
+        state.waitingExplainContinue = false;
+        sound.click();
+        dom.modalQuiz.classList.add("hidden");
+        state.turnLocked = true;
+        updateUI();
+        showBanner("Phép thuật bị xịt! Quái vật phản công!");
+        setTimeout(() => executeMonsterAttack(), 520);
+      }
+
+      function useQuizHint() {
+        if (!state.quizActive || state.hintUsedInCurrentQuiz || state.player.hints <= 0) return;
+        const wrongBtns = Array.from(dom.quizOptionsGrid.querySelectorAll("button"))
+          .filter((b) => b.dataset.correct !== "1" && !b.disabled);
+        if (wrongBtns.length === 0) return;
+
+        state.hintUsedInCurrentQuiz = true;
+        state.player.hints--;
+        sound.hint();
+        dom.quizHintCount.textContent = state.player.hints;
+        dom.btnQuizHint.disabled = true;
+
+        const removeCount = wrongBtns.length >= 3 ? 2 : 1;
+        shuffleArray(wrongBtns).slice(0, removeCount).forEach((btn) => {
+          btn.disabled = true;
+          btn.classList.add("opacity-25", "line-through");
+        });
+        saveProgress();
+      }
+
+      /* --- THỰC THI PHÉP THUẬT PHÁP SƯ --- */
+      function executePlayerSpell(skillKey, isFastBonus) {
+        state.turnLocked = true;
+        updateUI();
+
+        const { groundY, playerX, monsterX } = getPositions();
+        const startX = playerX + 46;
+        const startY = groundY - 58;
+        const targetX = monsterX;
+        const targetY = groundY - 54;
+
+        const p = state.player;
+        const m = state.monster;
+        const comboMult = getComboMultiplier();
+        const speedMult = isFastBonus ? 1.25 : 1;
+        const atk = getPlayerAttackPower();
+        const skinBonusFire = state.equippedSkin === "flame" ? 1.1 : 1;
+
+        p.lungeX = 34;
+
+        if (skillKey === "heal") {
+          sound.castHeal();
+          const healAmt = Math.round((28 + p.level * 9) * (isFastBonus ? 1.25 : 1));
+          p.hp = Math.min(p.maxHp, p.hp + healAmt);
+          p.shieldActive = true;
+          p.healGlow = 1.2;
+          spawnParticles(playerX, groundY - 40, 34, {
+            minSpeed: 30, maxSpeed: 150, vyBias: -80,
+            colors: ["#34d399", "#a7f3d0", "#fef08a", "#ffffff"]
+          });
+          spawnShockwave(playerX, groundY - 40, 90, "#34d399");
+          spawnFloatingText(playerX, groundY - 108, `+${healAmt} HP`, "#34d399", 1.15, "🛡️ BẬT LÁ CHẮN!");
+          updateUI();
+          setTimeout(() => processBurnAndMonsterTurn(), 820);
+          return;
+        }
+
+        if (skillKey === "fire") {
+          sound.castFire();
+          const isCrit = Math.random() < getCritChance(0.18);
+          const critMult = isCrit ? getCritMultiplier(1.5) : 1;
+          const dmg = Math.round(atk * 1.05 * skinBonusFire * comboMult * speedMult * critMult);
+          const causeBurn = Math.random() < 0.6;
+
+          projectiles.push({
+            x1: startX, y1: startY, x2: targetX, y2: targetY,
+            x: startX, y: startY,
+            progress: 0, duration: 0.42, arcHeight: 44,
+            radius: 15, coreColor: "#f97316",
+            trailColors: ["#fde047", "#fb923c", "#ef4444"], trailCount: 4,
+            onHit: (hx, hy) => {
+              if (causeBurn) {
+                m.burnTurns = 2;
+                m.burnDmg = Math.max(5, Math.round(atk * 0.2));
+              }
+              applyMonsterDamage(dmg, hx, hy, isCrit, isFastBonus, ["#fde047", "#fb923c", "#ef4444"], causeBurn ? "🔥 THIÊU ĐỐT!" : "");
+            }
+          });
+          return;
+        }
+
+        if (skillKey === "lightning") {
+          sound.castLightning();
+          const isCrit = Math.random() < getCritChance(0.38);
+          const critMult = isCrit ? getCritMultiplier(1.55) : 1;
+          const dmg = Math.round(atk * 1.48 * comboMult * speedMult * critMult);
+
+          spawnLightningBolt(startX, startY - 20, targetX, targetY, "#38bdf8");
+          spawnLightningBolt(targetX + 10, 0, targetX, targetY, "#e0f2fe");
+          screenFlashColor = "#bae6fd";
+          screenFlashAlpha = 0.25;
+          setTimeout(() => {
+            m.weakened = true;
+            applyMonsterDamage(dmg, targetX, targetY, isCrit, isFastBonus, ["#38bdf8", "#818cf8", "#ffffff"], "⚡ LÀM YẾU QUÁI!");
+          }, 180);
+          return;
+        }
+
+        if (skillKey === "ultimate") {
+          sound.castUltimate();
+          const dmg = Math.round(atk * 2.7 * comboMult * speedMult * getCritMultiplier(1));
+          const ultHeal = Math.round(p.maxHp * 0.15);
+          p.hp = Math.min(p.maxHp, p.hp + ultHeal);
+          p.combo = 0;
+          updateUI();
+
+          projectiles.push({
+            x1: startX, y1: startY - 24, x2: targetX, y2: targetY,
+            x: startX, y: startY - 24,
+            progress: 0, duration: 0.56, arcHeight: 95,
+            radius: 26, coreColor: "#e879f9",
+            trailColors: ["#fef08a", "#e879f9", "#38bdf8", "#ffffff"], trailCount: 7,
+            onHit: (hx, hy) => {
+              screenFlashColor = "#f5d0fe";
+              screenFlashAlpha = 0.55;
+              screenShake = 26;
+              m.stunned = true;
+              spawnShockwave(hx, hy, 180, "#facc15");
+              spawnShockwave(hx, hy, 130, "#e879f9");
+              spawnParticles(hx, hy, 85, {
+                minSpeed: 80, maxSpeed: 380, minR: 4, maxR: 11,
+                colors: ["#fef08a", "#f472b6", "#c084fc", "#38bdf8", "#ffffff"]
+              });
+              spawnFloatingText(playerX, groundY - 105, `+${ultHeal} HP`, "#34d399", 1.0);
+              applyMonsterDamage(dmg, hx, hy, true, isFastBonus, ["#fef08a", "#e879f9", "#38bdf8"], "🌟 SIÊU TÂN TINH • CHOÁNG!");
+            }
+          });
+        }
+      }
+
+      function triggerMonsterDissolve() {
+        const m = state.monster;
+        let dissolveStep = 0;
+        const dInterval = setInterval(() => {
+          dissolveStep += 0.08;
+          m.dissolve = dissolveStep;
+          if (dissolveStep >= 1) {
+            clearInterval(dInterval);
+            handleVictory();
+          }
+        }, 30);
+      }
+
+      function applyMonsterDamage(dmg, hx, hy, isCrit, isFastBonus, colors, customTag = "") {
+        const m = state.monster;
+        sound.hit(isCrit);
+
+        m.hp = Math.max(0, m.hp - dmg);
+        m.hitFlash = 1;
+        m.recoilX = isCrit ? 34 : 20;
+        screenShake = Math.max(screenShake, isCrit ? 18 : 9);
+
+        spawnParticles(hx, hy, isCrit ? 42 : 24, { minSpeed: 60, maxSpeed: 260, colors });
+        spawnShockwave(hx, hy, isCrit ? 105 : 70, colors[0]);
+
+        let tag = customTag;
+        if (!tag) {
+          if (isCrit && isFastBonus) tag = "⚡ CHÍ MẠNG + TỐC ĐỘ!";
+          else if (isCrit) tag = "💥 CHÍ MẠNG!";
+          else if (isFastBonus) tag = "⚡ TỐC ĐỘ +25%!";
+        }
+
+        spawnFloatingText(hx, hy - 45, `-${dmg}`, isCrit ? "#fde047" : "#ffffff", isCrit ? 1.38 : 1.05, tag);
+        updateUI();
+
+        if (m.hp <= 0) {
+          triggerMonsterDissolve();
+        } else {
+          setTimeout(() => processBurnAndMonsterTurn(), 700);
+        }
+      }
+
+      function processBurnAndMonsterTurn() {
+        const m = state.monster;
+        if (m.hp <= 0) return;
+
+        if (m.burnTurns > 0) {
+          const { groundY, monsterX } = getPositions();
+          m.burnTurns--;
+          m.hp = Math.max(0, m.hp - m.burnDmg);
+          m.hitFlash = 0.6;
+          spawnParticles(monsterX, groundY - 48, 14, { minSpeed: 20, maxSpeed: 100, colors: ["#fb923c", "#fde047"] });
+          spawnFloatingText(monsterX, groundY - 82, `-${m.burnDmg}`, "#fb923c", 0.95, "🔥 THIÊU ĐỐT");
+          updateUI();
+          if (m.hp <= 0) {
+            setTimeout(() => triggerMonsterDissolve(), 350);
+            return;
+          }
+          setTimeout(() => executeMonsterAttack(), 420);
+        } else {
+          executeMonsterAttack();
+        }
+      }
+
+      function executeMonsterAttack() {
+        const p = state.player;
+        const m = state.monster;
+        if (m.hp <= 0) return;
+
+        if (m.stunned) {
+          m.stunned = false;
+          m.weakened = false;
+          showBanner("💫 Quái vật bị choáng, mất lượt phản công!");
+          setTimeout(() => {
+            state.turnLocked = false;
+            updateUI();
+          }, 650);
+          return;
+        }
+
+        const { groundY, playerX, monsterX } = getPositions();
+        m.lungeX = 36;
+        sound.castFire();
+
+        const isChargedHit = m.charging;
+        m.charging = false;
+
+        projectiles.push({
+          x1: monsterX - 40, y1: groundY - 56,
+          x2: playerX, y2: groundY - 52,
+          x: monsterX - 40, y: groundY - 56,
+          progress: 0, duration: 0.44, arcHeight: 28,
+          radius: isChargedHit ? 19 : 13, coreColor: m.template.accent,
+          trailColors: [m.template.accent, "#f43f5e", "#ffffff"], trailCount: isChargedHit ? 5 : 3,
+          onHit: (hx, hy) => {
+            const variance = randInt(-2, 3);
+            let rawDmg = Math.max(4, Math.round((m.atk + variance) * (isChargedHit ? 1.5 : 1)));
+            if (m.weakened) {
+              rawDmg = Math.max(3, Math.round(rawDmg * 0.65));
+              m.weakened = false;
+            }
+            rawDmg = Math.max(2, rawDmg - getPlayerDefense());
+
+            let blockedTag = "";
+            if (p.shieldActive) {
+              p.shieldActive = false;
+              rawDmg = Math.max(1, Math.round(rawDmg * 0.6));
+              blockedTag = "🛡️ LÁ CHẮN GIẢM 40%!";
+              sound.shieldBlock();
+            } else {
+              sound.hit(isChargedHit);
+            }
+
+            p.hp = Math.max(0, p.hp - rawDmg);
+            p.hitFlash = 1;
+            p.recoilX = 22;
+            screenShake = isChargedHit ? 16 : 11;
+
+            spawnParticles(hx, hy, 24, {
+              minSpeed: 50, maxSpeed: 210,
+              colors: ["#f43f5e", "#fb7185", m.template.accent]
+            });
+            spawnFloatingText(hx, hy - 55, `-${rawDmg}`, "#fb7185", isChargedHit ? 1.25 : 1.08, blockedTag);
+
+            // Boss tụ lực mỗi 3 lượt
+            m.turnCount++;
+            if (m.template.isBoss && m.turnCount % 3 === 2) {
+              m.charging = true;
+              showBanner("⚠️ Boss đang tụ lực cho đòn đánh mạnh lượt sau!");
+            }
+
+            updateUI();
+            saveProgress();
+
+            if (p.hp <= 0) {
+              setTimeout(() => handleDefeat(), 550);
+            } else {
+              setTimeout(() => {
+                state.turnLocked = false;
+                updateUI();
+              }, 360);
+            }
+          }
+        });
+      }
+
+      function usePotionInBattle() {
+        const p = state.player;
+        if (state.turnLocked || p.potions <= 0 || p.hp >= p.maxHp) return;
+        sound.castHeal();
+        p.potions--;
+        const healAmt = Math.round(p.maxHp * 0.45);
+        p.hp = Math.min(p.maxHp, p.hp + healAmt);
+        p.healGlow = 1.2;
+        const { groundY, playerX } = getPositions();
+        spawnParticles(playerX, groundY - 40, 28, {
+          minSpeed: 30, maxSpeed: 150, vyBias: -80,
+          colors: ["#34d399", "#6ee7b7", "#ffffff"]
+        });
+        spawnFloatingText(playerX, groundY - 105, `+${healAmt} HP`, "#34d399", 1.15, "BÌNH MÁU");
+        saveProgress();
+        updateUI();
+      }
+
+      /* ===================================================================
+         9. CHIẾN THẮNG, THẤT BẠI, CỬA HÀNG & HỒ SƠ THÀNH TỰU
+         =================================================================== */
+      function handleVictory() {
+        const p = state.player;
+        const m = state.monster;
+        sound.levelUp();
+
+        const skinMult = state.equippedSkin === "galaxy" ? 1.15 : 1;
+        const goldGain = Math.round(m.goldReward * skinMult);
+        const expGain = Math.round(m.expReward * skinMult);
+
+        p.gold += goldGain;
+        p.exp += expGain;
+        p.shieldActive = false;
+
+        if (m.template.id === "stone_golem") unlockAchievement("boss_golem");
+        if (m.template.id === "void_overlord") unlockAchievement("boss_overlord");
+
+        let leveledUp = false;
+        while (p.exp >= p.expToNext) {
+          p.exp -= p.expToNext;
+          p.level++;
+          p.expToNext = Math.round(p.expToNext * 1.35);
+          p.maxHp += 22;
+          p.hp = p.maxHp;
+          p.baseAtk += 5;
+          leveledUp = true;
+        }
+        if (!leveledUp) {
+          p.hp = Math.min(p.maxHp, p.hp + Math.round(p.maxHp * 0.25));
+        }
+        state.highestStage = Math.max(state.highestStage, state.stage + 1);
+        checkAchievements();
+        saveProgress();
+        updateUI();
+
+        dom.resultIcon.textContent = m.template.isBoss ? "👑" : "🏆";
+        dom.resultIcon.className = "mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center text-3xl shadow-lg mb-3";
+        dom.resultTitle.textContent = `Chiến Thắng Ải ${state.stage}!`;
+        dom.resultTitle.className = "text-2xl sm:text-3xl font-black text-amber-300";
+        dom.resultSubtitle.textContent = `Bạn đã đánh bại ${m.name}!`;
+
+        dom.resultRewards.innerHTML = `
+          <div class="glass-light rounded-2xl p-3">
+            <div class="text-xs font-bold text-slate-300">Vàng nhận được</div>
+            <div class="text-xl font-black text-yellow-300">+${goldGain} G</div>
+          </div>
+          <div class="glass-light rounded-2xl p-3">
+            <div class="text-xs font-bold text-slate-300">Kinh nghiệm</div>
+            <div class="text-xl font-black text-sky-300">+${expGain} EXP</div>
+          </div>
+        `;
+
+        if (leveledUp) {
+          dom.levelUpBanner.classList.remove("hidden");
+          dom.levelUpBanner.textContent = `🌟 LÊN CẤP ${p.level}! HP tối đa ${p.maxHp}, hồi đầy máu!`;
+        } else {
+          dom.levelUpBanner.classList.add("hidden");
+        }
+
+        dom.btnResultAction.textContent = `Sang Ải ${state.stage + 1} →`;
+        dom.btnResultAction.className = "btn-3d mt-5 w-full py-3 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-emerald-950 font-black text-base shadow-[0_5px_0_#065f46]";
+        dom.btnResultAction.onclick = () => {
+          sound.click();
+          dom.modalResult.classList.add("hidden");
+          state.stage++;
+          state.turnLocked = false;
+          spawnStageMonster(state.stage);
+        };
+        dom.modalResult.classList.remove("hidden");
+      }
+
+      function handleDefeat() {
+        sound.wrong();
+        dom.resultIcon.textContent = "💫";
+        dom.resultIcon.className = "mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-purple-700 flex items-center justify-center text-3xl shadow-lg mb-3";
+        dom.resultTitle.textContent = "Hết Năng Lượng!";
+        dom.resultTitle.className = "text-2xl sm:text-3xl font-black text-rose-300";
+        dom.resultSubtitle.textContent = `Pháp sư đã dừng chân tại Ải ${state.stage}. Đừng bỏ cuộc nhé!`;
+
+        dom.resultRewards.innerHTML = `
+          <div class="glass-light rounded-2xl p-3">
+            <div class="text-xs font-bold text-slate-300">Số câu Toán 5 đúng</div>
+            <div class="text-xl font-black text-emerald-300">${state.totalSolved} câu</div>
+          </div>
+          <div class="glass-light rounded-2xl p-3">
+            <div class="text-xs font-bold text-slate-300">Chuỗi cao nhất</div>
+            <div class="text-xl font-black text-orange-300">🔥 ${state.maxCombo}</div>
+          </div>
+        `;
+        dom.levelUpBanner.classList.add("hidden");
+        dom.btnResultAction.textContent = "🔄 Thử lại Ải này (Hồi đầy máu)";
+        dom.btnResultAction.className = "btn-3d mt-5 w-full py-3 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-500 text-amber-950 font-black text-base shadow-[0_5px_0_#9a3412]";
+        dom.btnResultAction.onclick = () => {
+          sound.click();
+          dom.modalResult.classList.add("hidden");
+          state.player.hp = state.player.maxHp;
+          state.player.combo = 0;
+          state.player.shieldActive = false;
+          state.turnLocked = false;
+          spawnStageMonster(state.stage);
+        };
+        dom.modalResult.classList.remove("hidden");
+      }
+
+      /* --- CỬA HÀNG --- */
+      function getStaffCost() { return 40 + (state.player.staffLevel - 1) * 30; }
+      function getRobeCost() { return 40 + (state.player.robeLevel - 1) * 30; }
+      function getRingCost() { return 50 + (state.player.ringLevel - 1) * 40; }
+      const POTION_COST = 25;
+      const HINT_COST = 30;
+
+      function switchShopTab(tab) {
+        const isUpgrades = tab === "upgrades";
+        dom.shopPanelUpgrades.classList.toggle("hidden", !isUpgrades);
+        dom.shopPanelSkins.classList.toggle("hidden", isUpgrades);
+        dom.tabShopUpgrades.className = isUpgrades
+          ? "py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm"
+          : "py-2 rounded-xl bg-white/10 text-slate-200 font-black text-xs sm:text-sm";
+        dom.tabShopSkins.className = !isUpgrades
+          ? "py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm"
+          : "py-2 rounded-xl bg-white/10 text-slate-200 font-black text-xs sm:text-sm";
+      }
+
+      function renderSkinsShop() {
+        dom.shopPanelSkins.innerHTML = "";
+        SKINS.forEach((skin) => {
+          const owned = state.ownedSkins.includes(skin.id);
+          const equipped = state.equippedSkin === skin.id;
+
+          const card = document.createElement("div");
+          card.className = "glass-light rounded-2xl p-3 flex items-center justify-between gap-3";
+          card.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-xl shrink-0 border border-white/30" style="background: linear-gradient(135deg, ${skin.robeTop}, ${skin.robeBot});"></span>
+              <div class="min-w-0">
+                <div class="font-black text-sm text-white truncate">${skin.name}</div>
+                <div class="text-xs text-slate-300 font-semibold">${skin.desc}</div>
+              </div>
+            </div>
+          `;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          if (equipped) {
+            btn.className = "shrink-0 px-3 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400 text-emerald-200 font-black text-xs";
+            btn.textContent = "✓ Đang mặc";
+            btn.disabled = true;
+          } else if (owned) {
+            btn.className = "btn-3d shrink-0 px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 font-black text-xs";
+            btn.textContent = "Mặc ngay";
+            btn.addEventListener("click", () => {
+              state.equippedSkin = skin.id;
+              sound.buy();
+              dom.shopMessage.textContent = `✨ Đã mặc trang phục ${skin.name}!`;
+              saveProgress();
+              refreshShopUI();
+              updateUI();
+            });
+          } else {
+            btn.className = "btn-3d shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 text-amber-950 font-black text-xs shadow-[0_4px_0_#92400e]";
+            btn.textContent = `${skin.cost} G`;
+            btn.disabled = state.player.gold < skin.cost;
+            btn.addEventListener("click", () => {
+              if (state.player.gold < skin.cost) return;
+              state.player.gold -= skin.cost;
+              state.ownedSkins.push(skin.id);
+              state.equippedSkin = skin.id;
+              state.shopPurchaseCount++;
+              sound.buy();
+              dom.shopMessage.textContent = `🎉 Đã mở khóa & mặc ${skin.name}!`;
+              checkAchievements();
+              saveProgress();
+              refreshShopUI();
+              updateUI();
+            });
+          }
+
+          card.appendChild(btn);
+          dom.shopPanelSkins.appendChild(card);
+        });
+      }
+
+      function refreshShopUI() {
+        const p = state.player;
+        const staffCost = getStaffCost();
+        const robeCost = getRobeCost();
+        const ringCost = getRingCost();
+        const ringMaxed = p.ringLevel >= 6;
+
+        dom.shopGoldText.textContent = p.gold;
+        dom.shopStaffLv.textContent = `Cấp ${p.staffLevel}`;
+        dom.shopRobeLv.textContent = `Cấp ${p.robeLevel}`;
+        dom.shopRingLv.textContent = ringMaxed ? "Tối đa" : `Cấp ${p.ringLevel}`;
+        dom.shopPotionOwned.textContent = `(Có: ${p.potions})`;
+        dom.shopHintOwned.textContent = `(Có: ${p.hints})`;
+
+        dom.buyStaff.textContent = `${staffCost} G`;
+        dom.buyStaff.disabled = p.gold < staffCost;
+        dom.buyRobe.textContent = `${robeCost} G`;
+        dom.buyRobe.disabled = p.gold < robeCost;
+        dom.buyRing.textContent = ringMaxed ? "MAX" : `${ringCost} G`;
+        dom.buyRing.disabled = ringMaxed || p.gold < ringCost;
+        dom.buyPotion.textContent = `${POTION_COST} G`;
+        dom.buyPotion.disabled = p.gold < POTION_COST;
+        dom.buyHint.textContent = `${HINT_COST} G`;
+        dom.buyHint.disabled = p.gold < HINT_COST;
+
+        renderSkinsShop();
+      }
+
+      function openShop() {
+        if (state.quizActive || state.waitingExplainContinue) return;
+        sound.click();
+        dom.shopMessage.textContent = "";
+        switchShopTab("upgrades");
+        refreshShopUI();
+        dom.modalShop.classList.remove("hidden");
+      }
+
+      /* --- HỒ SƠ & THÀNH TỰU --- */
+      let confirmResetArmed = false;
+      function openProfile() {
+        if (state.quizActive || state.waitingExplainContinue) return;
+        sound.click();
+        confirmResetArmed = false;
+        dom.btnResetProgress.textContent = "🗑️ Đặt lại tiến trình";
+
+        const accuracy = state.totalAttempted > 0
+          ? Math.round((state.totalSolved / state.totalAttempted) * 100)
+          : 100;
+
+        dom.profileStatsGrid.innerHTML = `
+          <div class="glass-light rounded-2xl p-2.5">
+            <div class="text-[11px] font-bold text-slate-300">Câu đúng</div>
+            <div class="text-lg font-black text-emerald-300">${state.totalSolved}</div>
+          </div>
+          <div class="glass-light rounded-2xl p-2.5">
+            <div class="text-[11px] font-bold text-slate-300">Chính xác</div>
+            <div class="text-lg font-black text-sky-300">${accuracy}%</div>
+          </div>
+          <div class="glass-light rounded-2xl p-2.5">
+            <div class="text-[11px] font-bold text-slate-300">Ải cao nhất</div>
+            <div class="text-lg font-black text-amber-300">Ải ${state.highestStage}</div>
+          </div>
+        `;
+
+        dom.achievementsList.innerHTML = "";
+        ACHIEVEMENTS.forEach((ach) => {
+          const unlocked = state.unlockedAchievements.includes(ach.id);
+          const item = document.createElement("div");
+          item.className = `rounded-2xl p-2.5 flex items-center justify-between gap-2 border ${
+            unlocked ? "bg-amber-500/15 border-amber-400/50" : "bg-white/5 border-white/10 opacity-65"
+          }`;
+          item.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xl shrink-0">${ach.icon}</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-black ${unlocked ? "text-amber-200" : "text-slate-300"}">${ach.name}</div>
+                <div class="text-[11px] text-slate-300 font-semibold">${ach.desc}</div>
+              </div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black ${unlocked ? "bg-emerald-500/30 text-emerald-200" : "bg-black/30 text-amber-300"}">
+              ${unlocked ? "✓ Đạt" : `+${ach.reward} G`}
+            </span>
+          `;
+          dom.achievementsList.appendChild(item);
+        });
+
+        dom.modalProfile.classList.remove("hidden");
+      }
+
+      /* ===================================================================
+         10. BẢNG NHÁP MINI TRONG MODAL QUIZ (CHUỘT + CẢM ỨNG + RETINA DPR)
+         =================================================================== */
+      const scratchpad = {
+        ctx: dom.scratchpadCanvas.getContext("2d"),
+        drawing: false,
+        color: "#38bdf8",
+        eraser: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      function resizeScratchpad() {
+        const rect = dom.scratchpadCanvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dom.scratchpadCanvas.width = Math.floor(rect.width * dpr);
+        dom.scratchpadCanvas.height = Math.floor(rect.height * dpr);
+        scratchpad.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        scratchpad.ctx.lineCap = "round";
+        scratchpad.ctx.lineJoin = "round";
+      }
+
+      function getSpPoint(e) {
+        const rect = dom.scratchpadCanvas.getBoundingClientRect();
+        const src = e.touches && e.touches.length > 0 ? e.touches[0] : e;
+        return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+      }
+
+      function initScratchpadEvents() {
+        const c = dom.scratchpadCanvas;
+        const sctx = scratchpad.ctx;
+
+        const start = (e) => {
+          e.preventDefault();
+          scratchpad.drawing = true;
+          const pt = getSpPoint(e);
+          scratchpad.lastX = pt.x;
+          scratchpad.lastY = pt.y;
+          sctx.globalCompositeOperation = scratchpad.eraser ? "destination-out" : "source-over";
+          sctx.strokeStyle = scratchpad.color;
+          sctx.fillStyle = scratchpad.color;
+          sctx.lineWidth = scratchpad.eraser ? 18 : 3;
+          sctx.beginPath();
+          sctx.arc(pt.x, pt.y, (scratchpad.eraser ? 18 : 3) / 2, 0, Math.PI * 2);
+          sctx.fill();
+        };
+        const move = (e) => {
+          if (!scratchpad.drawing) return;
+          e.preventDefault();
+          const pt = getSpPoint(e);
+          sctx.beginPath();
+          sctx.moveTo(scratchpad.lastX, scratchpad.lastY);
+          sctx.lineTo(pt.x, pt.y);
+          sctx.stroke();
+          scratchpad.lastX = pt.x;
+          scratchpad.lastY = pt.y;
+        };
+        const stop = () => { scratchpad.drawing = false; };
+
+        c.addEventListener("mousedown", start);
+        c.addEventListener("mousemove", move);
+        window.addEventListener("mouseup", stop);
+        c.addEventListener("touchstart", start, { passive: false });
+        c.addEventListener("touchmove", move, { passive: false });
+        c.addEventListener("touchend", stop);
+
+        document.querySelectorAll(".sp-color-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            scratchpad.color = btn.dataset.spColor;
+            scratchpad.eraser = false;
+            dom.btnSpEraser.classList.remove("bg-amber-500", "text-slate-950");
+          });
+        });
+
+        dom.btnSpEraser.addEventListener("click", () => {
+          scratchpad.eraser = !scratchpad.eraser;
+          dom.btnSpEraser.classList.toggle("bg-amber-500", scratchpad.eraser);
+          dom.btnSpEraser.classList.toggle("text-slate-950", scratchpad.eraser);
+        });
+
+        dom.btnSpClear.addEventListener("click", () => {
+          sctx.clearRect(0, 0, c.width, c.height);
+        });
+
+        dom.btnSpClose.addEventListener("click", () => {
+          dom.scratchpadOverlay.classList.add("hidden");
+        });
+      }
+
+      /* ===================================================================
+         11. GẮN SỰ KIỆN & KHỞI CHẠY GAME
+         =================================================================== */
+      function refreshTopicControls() {
+        const srcCount = UnifiedToan5Bank.getAvailableSources().length;
+        dom.bankStatusPill.textContent = `✅ Đã nạp ${srcCount}/4 kho đề GDPT 2018 • 12 Chủ đề`;
+
+        if (dom.topicSelect) {
+          dom.topicSelect.value = state.topicChoice;
+        }
+        document.querySelectorAll(".topic-quick-btn").forEach((pill) => {
+          const active = pill.dataset.topic === state.topicChoice;
+          pill.className = active
+            ? "topic-quick-btn px-2 py-1.5 rounded-xl text-xs font-extrabold border border-cyan-300 bg-cyan-500/30 text-white"
+            : "topic-quick-btn px-2 py-1.5 rounded-xl text-xs font-extrabold border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10";
+        });
+      }
+
+      dom.skillFire.addEventListener("click", () => openSkillQuiz("fire"));
+      dom.skillLightning.addEventListener("click", () => openSkillQuiz("lightning"));
+      dom.skillHeal.addEventListener("click", () => openSkillQuiz("heal"));
+      dom.skillUltimate.addEventListener("click", () => openSkillQuiz("ultimate"));
+      dom.btnUsePotion.addEventListener("click", usePotionInBattle);
+
+      dom.btnQuizHint.addEventListener("click", useQuizHint);
+      dom.btnExplainContinue.addEventListener("click", resumeAfterExplain);
+      dom.btnQuizScratchpad.addEventListener("click", () => {
+        const opening = dom.scratchpadOverlay.classList.contains("hidden");
+        dom.scratchpadOverlay.classList.toggle("hidden", !opening);
+        if (opening) setTimeout(resizeScratchpad, 20);
+      });
+
+      document.querySelectorAll(".topic-quick-btn").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          sound.click();
+          state.topicChoice = pill.dataset.topic;
+          refreshTopicControls();
+          saveProgress();
+          updateUI();
+        });
+      });
+
+      dom.topicSelect.addEventListener("change", () => {
+        sound.click();
+        state.topicChoice = dom.topicSelect.value;
+        refreshTopicControls();
+        saveProgress();
+        updateUI();
+      });
+
+      document.querySelectorAll(".diff-choice").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sound.click();
+          state.difficulty = btn.dataset.diff;
+          state.hasSelectedDifficulty = true;
+          dom.modalDifficulty.classList.add("hidden");
+          dom.btnCloseDiff.classList.remove("hidden");
+          saveProgress();
+          updateUI();
+          showBanner(`Đã chọn cấp độ: ${dom.diffLabel.textContent}! Hãy tung phép thuật!`);
+        });
+      });
+
+      dom.btnDifficulty.addEventListener("click", () => {
+        if (state.quizActive || state.waitingExplainContinue) return;
+        sound.click();
+        refreshTopicControls();
+        dom.modalDifficulty.classList.remove("hidden");
+      });
+
+      dom.btnCloseDiff.addEventListener("click", () => {
+        sound.click();
+        dom.modalDifficulty.classList.add("hidden");
+      });
+
+      // Cửa hàng
+      dom.btnShop.addEventListener("click", openShop);
+      dom.tabShopUpgrades.addEventListener("click", () => switchShopTab("upgrades"));
+      dom.tabShopSkins.addEventListener("click", () => switchShopTab("skins"));
+      dom.btnCloseShop.addEventListener("click", () => {
+        sound.click();
+        dom.modalShop.classList.add("hidden");
+      });
+
+      dom.buyStaff.addEventListener("click", () => {
+        const cost = getStaffCost();
+        if (state.player.gold < cost) return;
+        state.player.gold -= cost;
+        state.player.staffLevel++;
+        state.shopPurchaseCount++;
+        sound.buy();
+        dom.shopMessage.textContent = "✨ Đã nâng cấp Gậy Phép! Sát thương tăng mạnh!";
+        checkAchievements();
+        saveProgress();
+        refreshShopUI();
+        updateUI();
+      });
+
+      dom.buyRobe.addEventListener("click", () => {
+        const cost = getRobeCost();
+        if (state.player.gold < cost) return;
+        state.player.gold -= cost;
+        state.player.robeLevel++;
+        state.player.maxHp += 25;
+        state.player.hp = Math.min(state.player.maxHp, state.player.hp + 25);
+        state.shopPurchaseCount++;
+        sound.buy();
+        dom.shopMessage.textContent = "✨ Đã nâng cấp Áo Choàng! +25 HP & +2 Giáp!";
+        checkAchievements();
+        saveProgress();
+        refreshShopUI();
+        updateUI();
+      });
+
+      dom.buyRing.addEventListener("click", () => {
+        const cost = getRingCost();
+        if (state.player.ringLevel >= 6 || state.player.gold < cost) return;
+        state.player.gold -= cost;
+        state.player.ringLevel++;
+        state.shopPurchaseCount++;
+        sound.buy();
+        dom.shopMessage.textContent = "💍 Đã nâng cấp Nhẫn Chí Mạng!";
+        checkAchievements();
+        saveProgress();
+        refreshShopUI();
+        updateUI();
+      });
+
+      dom.buyPotion.addEventListener("click", () => {
+        if (state.player.gold < POTION_COST) return;
+        state.player.gold -= POTION_COST;
+        state.player.potions++;
+        state.shopPurchaseCount++;
+        sound.buy();
+        dom.shopMessage.textContent = "💚 Đã mua 1 Bình Máu Phép Thuật!";
+        checkAchievements();
+        saveProgress();
+        refreshShopUI();
+        updateUI();
+      });
+
+      dom.buyHint.addEventListener("click", () => {
+        if (state.player.gold < HINT_COST) return;
+        state.player.gold -= HINT_COST;
+        state.player.hints++;
+        state.shopPurchaseCount++;
+        sound.buy();
+        dom.shopMessage.textContent = "🔮 Đã mua 1 Ngọc Soi Sáng 50/50!";
+        checkAchievements();
+        saveProgress();
+        refreshShopUI();
+        updateUI();
+      });
+
+      // Hồ sơ & Thành tựu
+      dom.btnProfile.addEventListener("click", openProfile);
+      dom.btnCloseProfile.addEventListener("click", () => dom.modalProfile.classList.add("hidden"));
+      dom.btnProfileDone.addEventListener("click", () => dom.modalProfile.classList.add("hidden"));
+      dom.btnResetProgress.addEventListener("click", () => {
+        if (!confirmResetArmed) {
+          confirmResetArmed = true;
+          dom.btnResetProgress.textContent = "⚠️ Bấm lại lần nữa để XÓA!";
+          return;
+        }
+        localStorage.removeItem(SAVE_KEY);
+        window.location.reload();
+      });
+
+      // Âm thanh & Nhạc nền
+      dom.btnSound.addEventListener("click", () => {
+        sound.enabled = !sound.enabled;
+        dom.iconSoundOn.classList.toggle("hidden", !sound.enabled);
+        dom.iconSoundOff.classList.toggle("hidden", sound.enabled);
+        if (sound.enabled) sound.click();
+      });
+
+      dom.btnMusic.addEventListener("click", () => {
+        const nextState = !sound.musicEnabled;
+        sound.toggleMusic(nextState);
+        dom.iconMusic.classList.toggle("opacity-55", !nextState);
+        dom.iconMusic.classList.toggle("text-amber-300", nextState);
+        if (nextState) sound.click();
+      });
+
+      // Phím tắt bàn phím
+      window.addEventListener("keydown", (e) => {
+        if (state.waitingExplainContinue && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          resumeAfterExplain();
+          return;
+        }
+        if (state.quizActive && ["1", "2", "3", "4"].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          const btn = dom.quizOptionsGrid.querySelector(`button[data-index="${idx}"]`);
+          if (btn && !btn.disabled) btn.click();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        if (!dom.scratchpadOverlay.classList.contains("hidden")) resizeScratchpad();
+      });
+
+      window.onload = function () {
+        const hadSave = loadProgress();
+        initBackgroundElements();
+        initScratchpadEvents();
+        resizeCanvas();
+        refreshTopicControls();
+        if (hadSave) {
+          dom.btnCloseDiff.classList.remove("hidden");
+        }
+        spawnStageMonster(state.stage);
+        lastFrameTime = performance.now();
+        requestAnimationFrame(gameLoop);
+      };
+    })();
+  </script>
+</body>
+</html>
