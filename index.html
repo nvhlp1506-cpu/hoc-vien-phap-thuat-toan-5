@@ -361,9 +361,9 @@
         <div class="glass-panel rounded-2xl px-2.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2 sm:gap-3 pointer-events-auto min-w-0">
           <div class="flex flex-col min-w-0">
             <div class="flex items-center gap-1.5 sm:gap-2">
-              <span id="stageBadge" class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-[10px] sm:text-xs font-black tracking-wide uppercase shadow whitespace-nowrap">
-                Ải 1
-              </span>
+              <button id="stageBadge" type="button" class="btn-3d px-2 py-0.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-[10px] sm:text-xs font-black tracking-wide uppercase shadow whitespace-nowrap cursor-pointer" title="Bấm để chọn màn hoặc thoát màn">
+                Ải 1 ▾
+              </button>
               <span id="playerLevelText" class="text-xs sm:text-sm font-extrabold text-amber-300 whitespace-nowrap">
                 Cấp 1
               </span>
@@ -659,8 +659,11 @@
         </button>
       </div>
 
-      <div class="mt-4 flex items-center justify-center text-xs font-bold">
-        <button id="btnCloseDiff" class="hidden text-amber-300 hover:text-white underline">
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs font-bold">
+        <button id="btnOpenStagesFromMenu" type="button" class="text-cyan-300 hover:text-white underline">
+          🗺️ Chọn Màn (Đã mở: Ải 1)
+        </button>
+        <button id="btnCloseDiff" type="button" class="hidden text-amber-300 hover:text-white underline">
           Quay lại trận đấu hiện tại →
         </button>
       </div>
@@ -858,10 +861,36 @@
   </div>
 
   <!-- =====================================================================
+       MODAL CHỌN MÀN / BẢN ĐỒ HÀNH TRÌNH (CHUYỂN ẢI HOẶC THOÁT MÀN)
+       ===================================================================== -->
+  <div id="modalStages" class="hidden modal-scroll fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+    <div class="animate-pop glass-panel w-full max-w-2xl rounded-3xl p-4 sm:p-6 border-cyan-300/35 my-auto max-h-[92dvh] overflow-y-auto modal-scroll">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-black text-cyan-300">🗺️ Bản Đồ Chọn Màn (Ải)</h2>
+          <p class="text-xs text-slate-300 font-semibold">Chọn màn đã mở để luyện tập lại hoặc tiếp tục hành trình</p>
+        </div>
+        <button id="btnStagesCloseX" type="button" class="w-8 h-8 rounded-full glass-light font-black text-sm text-slate-200 hover:text-white shrink-0">✕</button>
+      </div>
+
+      <div id="stagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[56dvh] overflow-y-auto pr-1 modal-scroll"></div>
+
+      <div class="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 gap-2.5">
+        <button id="btnStagesToMenu" type="button" class="btn-3d py-2.5 px-3 rounded-2xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 font-black text-xs sm:text-sm text-rose-200">
+          🚪 Thoát về Menu chính
+        </button>
+        <button id="btnStagesClose" type="button" class="btn-3d py-2.5 px-3 rounded-2xl bg-slate-700 hover:bg-slate-600 font-black text-xs sm:text-sm text-white">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        MODAL CHIẾN THẮNG / THẤT BẠI
        ===================================================================== -->
-  <div id="modalResult" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
-    <div class="animate-pop glass-panel w-full max-w-md rounded-3xl p-6 text-center border-2 border-amber-300/40">
+  <div id="modalResult" class="hidden modal-scroll fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-md overflow-y-auto">
+    <div class="animate-pop glass-panel w-full max-w-md rounded-3xl p-5 sm:p-6 text-center border-2 border-amber-300/40 my-auto max-h-[92dvh] overflow-y-auto modal-scroll">
       <div id="resultIcon" class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center text-3xl shadow-lg mb-3">
         🏆
       </div>
@@ -876,8 +905,21 @@
         🌟 LÊN CẤP! Tăng HP tối đa & Sát thương!
       </div>
 
-      <button id="btnResultAction" class="btn-3d mt-5 w-full py-3 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-emerald-950 font-black text-base shadow-[0_5px_0_#065f46]">
+      <button id="btnResultAction" type="button" class="btn-3d mt-5 w-full py-3 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-emerald-950 font-black text-base shadow-[0_5px_0_#065f46]">
         Sang Ải tiếp theo →
+      </button>
+
+      <div class="mt-2.5 grid grid-cols-2 gap-2.5">
+        <button id="btnResultStages" type="button" class="btn-3d py-2.5 px-3 rounded-2xl glass-light border border-cyan-400/40 hover:bg-cyan-500/20 font-black text-xs sm:text-sm text-cyan-200">
+          🗺️ Chọn màn
+        </button>
+        <button id="btnResultExit" type="button" class="btn-3d py-2.5 px-3 rounded-2xl glass-light border border-rose-400/45 hover:bg-rose-500/25 font-black text-xs sm:text-sm text-rose-200">
+          🚪 Thoát màn
+        </button>
+      </div>
+
+      <button id="btnResultShop" type="button" class="btn-3d mt-2.5 w-full py-2.5 px-3 rounded-2xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 font-black text-xs sm:text-sm text-amber-200">
+        🛒 Ghé Cửa Hàng nâng cấp
       </button>
     </div>
   </div>
@@ -1711,7 +1753,8 @@
         quizTimer: 0,
         quizMaxTime: 30,
         quizIntervalId: null,
-        hintUsedInCurrentQuiz: false
+        hintUsedInCurrentQuiz: false,
+        returnToResultAfterShop: false
       };
 
       function saveProgress() {
@@ -1855,6 +1898,7 @@
         bankStatusPill: document.getElementById("bankStatusPill"),
         topicSelectorGrid: document.getElementById("topicSelectorGrid"),
         topicSelect: document.getElementById("topicSelect"),
+        btnOpenStagesFromMenu: document.getElementById("btnOpenStagesFromMenu"),
         btnCloseDiff: document.getElementById("btnCloseDiff"),
 
         modalQuiz: document.getElementById("modalQuiz"),
@@ -1909,13 +1953,22 @@
         btnResetProgress: document.getElementById("btnResetProgress"),
         btnProfileDone: document.getElementById("btnProfileDone"),
 
+        modalStages: document.getElementById("modalStages"),
+        stagesGrid: document.getElementById("stagesGrid"),
+        btnStagesCloseX: document.getElementById("btnStagesCloseX"),
+        btnStagesToMenu: document.getElementById("btnStagesToMenu"),
+        btnStagesClose: document.getElementById("btnStagesClose"),
+
         modalResult: document.getElementById("modalResult"),
         resultIcon: document.getElementById("resultIcon"),
         resultTitle: document.getElementById("resultTitle"),
         resultSubtitle: document.getElementById("resultSubtitle"),
         resultRewards: document.getElementById("resultRewards"),
         levelUpBanner: document.getElementById("levelUpBanner"),
-        btnResultAction: document.getElementById("btnResultAction")
+        btnResultAction: document.getElementById("btnResultAction"),
+        btnResultStages: document.getElementById("btnResultStages"),
+        btnResultExit: document.getElementById("btnResultExit"),
+        btnResultShop: document.getElementById("btnResultShop")
       };
 
       /* ===================================================================
@@ -3056,7 +3109,7 @@
         const m = state.monster;
         const skin = getEquippedSkinObj();
 
-        dom.stageBadge.textContent = m.template.isBoss ? `👑 BOSS ${state.stage}` : `Ải ${state.stage}`;
+        dom.stageBadge.textContent = m.template.isBoss ? `👑 BOSS ${state.stage} ▾` : `Ải ${state.stage} ▾`;
         dom.playerLevelText.textContent = `Cấp ${p.level}`;
         dom.expBarFill.style.width = `${Math.min(100, (p.exp / p.expToNext) * 100)}%`;
         dom.goldText.textContent = p.gold;
@@ -3637,6 +3690,93 @@
       /* ===================================================================
          9. CHIẾN THẮNG, THẤT BẠI, CỬA HÀNG & HỒ SƠ THÀNH TỰU
          =================================================================== */
+      function exitStageToMenu(advanceIfVictory) {
+        sound.click();
+        dom.modalResult.classList.add("hidden");
+        dom.modalStages.classList.add("hidden");
+        state.returnToResultAfterShop = false;
+        if (advanceIfVictory) {
+          state.stage++;
+        }
+        if (state.player.hp <= 0) {
+          state.player.hp = state.player.maxHp;
+          state.player.combo = 0;
+        }
+        state.player.shieldActive = false;
+        state.turnLocked = false;
+        spawnStageMonster(state.stage);
+        saveProgress();
+        refreshTopicControls();
+        dom.btnCloseDiff.classList.remove("hidden");
+        dom.modalDifficulty.classList.remove("hidden");
+      }
+
+      function enterStage(targetStage) {
+        sound.click();
+        dom.modalStages.classList.add("hidden");
+        dom.modalDifficulty.classList.add("hidden");
+        dom.modalResult.classList.add("hidden");
+        state.returnToResultAfterShop = false;
+        state.stage = targetStage;
+        state.player.hp = state.player.maxHp;
+        state.player.shieldActive = false;
+        state.turnLocked = false;
+        dom.btnCloseDiff.classList.remove("hidden");
+        spawnStageMonster(targetStage);
+      }
+
+      function openStagesModal() {
+        if (state.quizActive || state.waitingExplainContinue) return;
+        sound.click();
+        const totalShow = Math.max(10, state.highestStage);
+        dom.stagesGrid.innerHTML = "";
+
+        for (let s = 1; s <= totalShow; s++) {
+          const tpl = MONSTER_ROSTER[(s - 1) % MONSTER_ROSTER.length];
+          const cycle = Math.floor((s - 1) / MONSTER_ROSTER.length);
+          const mName = cycle > 0 ? `${tpl.name} +${cycle}` : tpl.name;
+          const topicName = TOPIC_META_12[tpl.topicId]?.name || "Toán 5";
+          const unlocked = s <= state.highestStage;
+          const isCurrent = s === state.stage;
+          const cleared = s < state.highestStage;
+
+          let badgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-slate-800 text-[10px] font-black text-slate-400">🔒 Khóa</span>`;
+          if (isCurrent) {
+            badgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-cyan-500/30 border border-cyan-300/60 text-[10px] font-black text-cyan-200">⚔️ Đang chơi</span>`;
+          } else if (cleared) {
+            badgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-[10px] font-black text-emerald-200">✓ Đã qua</span>`;
+          } else if (unlocked) {
+            badgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-amber-500/25 border border-amber-300/50 text-[10px] font-black text-amber-200">🔓 Đã mở</span>`;
+          }
+
+          const card = document.createElement("button");
+          card.type = "button";
+          card.disabled = !unlocked;
+          card.className = `btn-3d rounded-2xl p-3 text-left border flex items-center justify-between gap-2.5 ${
+            isCurrent
+              ? "bg-cyan-500/20 border-cyan-300/60"
+              : unlocked
+                ? "glass-light border-white/20 hover:bg-white/15"
+                : "bg-slate-900/50 border-white/10 opacity-50"
+          }`;
+          card.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-black text-sm text-white">${tpl.isBoss ? "👑 " : ""}Ải ${s}: ${mName}</span>
+              </div>
+              <div class="text-[11px] text-slate-300 font-semibold truncate mt-0.5">${topicName}</div>
+            </div>
+            <div class="shrink-0">${badgeHtml}</div>
+          `;
+          if (unlocked) {
+            card.addEventListener("click", () => enterStage(s));
+          }
+          dom.stagesGrid.appendChild(card);
+        }
+
+        dom.modalStages.classList.remove("hidden");
+      }
+
       function handleVictory() {
         const p = state.player;
         const m = state.monster;
@@ -3700,9 +3840,24 @@
         dom.btnResultAction.onclick = () => {
           sound.click();
           dom.modalResult.classList.add("hidden");
+          state.returnToResultAfterShop = false;
           state.stage++;
           state.turnLocked = false;
           spawnStageMonster(state.stage);
+        };
+        dom.btnResultExit.onclick = () => exitStageToMenu(true);
+        dom.btnResultStages.onclick = () => {
+          dom.modalResult.classList.add("hidden");
+          state.returnToResultAfterShop = false;
+          state.stage++;
+          state.turnLocked = false;
+          spawnStageMonster(state.stage);
+          openStagesModal();
+        };
+        dom.btnResultShop.onclick = () => {
+          state.returnToResultAfterShop = true;
+          dom.modalResult.classList.add("hidden");
+          openShop();
         };
         dom.modalResult.classList.remove("hidden");
       }
@@ -3731,11 +3886,28 @@
         dom.btnResultAction.onclick = () => {
           sound.click();
           dom.modalResult.classList.add("hidden");
+          state.returnToResultAfterShop = false;
           state.player.hp = state.player.maxHp;
           state.player.combo = 0;
           state.player.shieldActive = false;
           state.turnLocked = false;
           spawnStageMonster(state.stage);
+        };
+        dom.btnResultExit.onclick = () => exitStageToMenu(false);
+        dom.btnResultStages.onclick = () => {
+          dom.modalResult.classList.add("hidden");
+          state.returnToResultAfterShop = false;
+          state.player.hp = state.player.maxHp;
+          state.player.combo = 0;
+          state.player.shieldActive = false;
+          state.turnLocked = false;
+          spawnStageMonster(state.stage);
+          openStagesModal();
+        };
+        dom.btnResultShop.onclick = () => {
+          state.returnToResultAfterShop = true;
+          dom.modalResult.classList.add("hidden");
+          openShop();
         };
         dom.modalResult.classList.remove("hidden");
       }
@@ -4029,6 +4201,9 @@
       function refreshTopicControls() {
         const srcCount = UnifiedToan5Bank.getAvailableSources().length;
         dom.bankStatusPill.textContent = `✅ Đã nạp ${srcCount}/4 kho đề GDPT 2018 • 12 Chủ đề`;
+        if (dom.btnOpenStagesFromMenu) {
+          dom.btnOpenStagesFromMenu.textContent = `🗺️ Chọn Màn (Đã mở: Ải ${state.highestStage})`;
+        }
 
         if (dom.topicSelect) {
           dom.topicSelect.value = state.topicChoice;
@@ -4098,6 +4273,21 @@
         dom.modalDifficulty.classList.add("hidden");
       });
 
+      dom.stageBadge.addEventListener("click", openStagesModal);
+      dom.btnOpenStagesFromMenu.addEventListener("click", () => {
+        dom.modalDifficulty.classList.add("hidden");
+        openStagesModal();
+      });
+      dom.btnStagesClose.addEventListener("click", () => {
+        sound.click();
+        dom.modalStages.classList.add("hidden");
+      });
+      dom.btnStagesCloseX.addEventListener("click", () => {
+        sound.click();
+        dom.modalStages.classList.add("hidden");
+      });
+      dom.btnStagesToMenu.addEventListener("click", () => exitStageToMenu(false));
+
       // Cửa hàng
       dom.btnShop.addEventListener("click", openShop);
       dom.tabShopUpgrades.addEventListener("click", () => switchShopTab("upgrades"));
@@ -4105,6 +4295,10 @@
       dom.btnCloseShop.addEventListener("click", () => {
         sound.click();
         dom.modalShop.classList.add("hidden");
+        if (state.returnToResultAfterShop) {
+          state.returnToResultAfterShop = false;
+          dom.modalResult.classList.remove("hidden");
+        }
       });
 
       dom.buyStaff.addEventListener("click", () => {
