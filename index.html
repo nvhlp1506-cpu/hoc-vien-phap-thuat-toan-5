@@ -328,6 +328,25 @@
       border-radius: 99px;
     }
 
+    /* Chống sập chiều rộng SVG hình học trên iOS Safari / WebView */
+    #quizSvgBox .quiz-svg-card {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    #quizSvgBox .quiz-svg-card > div {
+      margin: 0 !important;
+      width: 100%;
+    }
+    #quizSvgBox svg {
+      display: block;
+      width: 100% !important;
+      max-width: 310px;
+      height: auto !important;
+      max-height: 175px;
+      margin: 0 auto;
+    }
+
     /* Cuộn mượt cho modal trên iOS/Android & tránh giật hover trên thiết bị chạm */
     .modal-scroll {
       -webkit-overflow-scrolling: touch;
@@ -836,7 +855,7 @@
           <div id="quizExplainSteps" class="text-xs sm:text-sm font-semibold text-slate-200 mt-0.5 leading-relaxed"></div>
         </div>
         <button id="btnExplainContinue" type="button" class="btn-3d w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black text-sm shadow-[0_4px_0_#9f1239]">
-          Đã hiểu! Tiếp tục trận đấu (Enter) →
+          Đã hiểu! Tiếp tục trận đấu <span class="hidden sm:inline">(Enter) </span>→
         </button>
       </div>
 
@@ -5691,8 +5710,17 @@
 
         if (q.svg) {
           dom.quizSvgBox.innerHTML = q.svgLightBg
-            ? `<div class="bg-white/95 rounded-2xl p-2 shadow-inner inline-block">${q.svg}</div>`
-            : q.svg;
+            ? `<div class="quiz-svg-card bg-white/95 rounded-2xl p-2.5 shadow-inner">${q.svg}</div>`
+            : `<div class="quiz-svg-card bg-slate-950/60 border border-white/10 rounded-2xl p-2">${q.svg}</div>`;
+          dom.quizSvgBox.querySelectorAll("svg").forEach((svgEl) => {
+            const vb = (svgEl.getAttribute("viewBox") || "").trim().split(/[\s,]+/);
+            const vw = parseFloat(vb[2]) || 280;
+            const vh = parseFloat(vb[3]) || 160;
+            svgEl.setAttribute("width", String(vw));
+            svgEl.setAttribute("height", String(vh));
+            svgEl.setAttribute("preserveAspectRatio", "xMidYMid meet");
+            svgEl.style.aspectRatio = `${vw} / ${vh}`;
+          });
           dom.quizSvgBox.classList.remove("hidden");
         } else {
           dom.quizSvgBox.innerHTML = "";

@@ -149,7 +149,7 @@
   const SVG = {
     triangle(base, height, unit = 'cm') {
       return `
-      <svg viewBox="0 0 200 110" class="h-20 w-auto drop-shadow">
+      <svg viewBox="0 0 200 110" width="200" height="110" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[220px] h-auto mx-auto drop-shadow">
         <polygon points="25,90 175,90 135,20" fill="rgba(14, 165, 233, 0.25)" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
         <line x1="135" y1="20" x2="135" y2="90" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,3"/>
         <polyline points="135,80 145,80 145,90" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
@@ -160,7 +160,7 @@
 
     trapezoid(topB, botB, height, unit = 'cm') {
       return `
-      <svg viewBox="0 0 220 110" class="h-20 w-auto drop-shadow">
+      <svg viewBox="0 0 220 110" width="220" height="110" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[240px] h-auto mx-auto drop-shadow">
         <polygon points="55,25 155,25 195,90 25,90" fill="rgba(245, 158, 11, 0.25)" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>
         <line x1="55" y1="25" x2="55" y2="90" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,3"/>
         <polyline points="55,80 65,80 65,90" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
@@ -172,7 +172,7 @@
 
     circle(r, isDiameter = false, unit = 'cm') {
       return `
-      <svg viewBox="0 0 160 110" class="h-20 w-auto drop-shadow">
+      <svg viewBox="0 0 160 110" width="160" height="110" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[180px] h-auto mx-auto drop-shadow">
         <circle cx="80" cy="55" r="42" fill="rgba(168, 85, 247, 0.25)" stroke="#c084fc" stroke-width="2.5"/>
         <circle cx="80" cy="55" r="3" fill="#e9d5ff"/>
         ${isDiameter ? `
@@ -187,7 +187,7 @@
 
     box(l, w, h, unit = 'cm') {
       return `
-      <svg viewBox="0 0 200 120" class="h-20 w-auto drop-shadow">
+      <svg viewBox="0 0 200 120" width="200" height="120" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[220px] h-auto mx-auto drop-shadow">
         <polygon points="35,45 125,45 125,95 35,95" fill="rgba(16, 185, 129, 0.25)" stroke="#34d399" stroke-width="2"/>
         <polygon points="35,45 80,18 170,18 125,45" fill="rgba(52, 211, 153, 0.35)" stroke="#34d399" stroke-width="2"/>
         <polygon points="125,45 170,18 170,68 125,95" fill="rgba(5, 150, 105, 0.35)" stroke="#34d399" stroke-width="2"/>
@@ -199,7 +199,7 @@
 
     cube(a, unit = 'cm') {
       return `
-      <svg viewBox="0 0 180 120" class="h-20 w-auto drop-shadow">
+      <svg viewBox="0 0 180 120" width="180" height="120" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[200px] h-auto mx-auto drop-shadow">
         <polygon points="45,42 105,42 105,102 45,102" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="2"/>
         <polygon points="45,42 75,18 135,18 105,42" fill="rgba(125, 211, 252, 0.35)" stroke="#38bdf8" stroke-width="2"/>
         <polygon points="105,42 135,18 135,78 105,102" fill="rgba(2, 132, 199, 0.35)" stroke="#38bdf8" stroke-width="2"/>

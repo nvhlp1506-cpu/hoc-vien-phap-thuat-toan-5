@@ -125,7 +125,7 @@ const MathGenerator = (function () {
   function createTriangleSVG(base, height, unit = 'cm') {
     return `
     <div class="my-3 flex justify-center">
-      <svg viewBox="0 0 280 160" class="w-64 max-w-full h-auto drop-shadow-md">
+      <svg viewBox="0 0 280 160" width="280" height="160" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[280px] h-auto drop-shadow-md">
         <!-- Nền tam giác -->
         <polygon points="40,130 240,130 180,30" fill="#bae6fd" stroke="#0284c7" stroke-width="3" stroke-linejoin="round"/>
         <!-- Đường cao nét đứt -->
@@ -143,7 +143,7 @@ const MathGenerator = (function () {
   function createTrapezoidSVG(topBase, bottomBase, height, unit = 'cm') {
     return `
     <div class="my-3 flex justify-center">
-      <svg viewBox="0 0 300 170" class="w-68 max-w-full h-auto drop-shadow-md">
+      <svg viewBox="0 0 300 170" width="300" height="170" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[300px] h-auto drop-shadow-md">
         <!-- Nền hình thang -->
         <polygon points="80,40 200,40 260,130 40,130" fill="#fef08a" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
         <!-- Chiều cao nét đứt -->
@@ -166,7 +166,7 @@ const MathGenerator = (function () {
     
     return `
     <div class="my-3 flex justify-center">
-      <svg viewBox="0 0 240 180" class="w-56 max-w-full h-auto drop-shadow-md">
+      <svg viewBox="0 0 240 180" width="240" height="180" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[240px] h-auto drop-shadow-md">
         <circle cx="120" cy="90" r="65" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
         <circle cx="120" cy="90" r="4" fill="#c2410c"/>
         <text x="110" y="85" fill="#7c2d12" font-size="13" font-weight="bold" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', serif"><tspan font-style="italic">O</tspan></text>
@@ -187,7 +187,7 @@ const MathGenerator = (function () {
     
     return `
     <div class="my-3 flex justify-center">
-      <svg viewBox="0 0 280 180" class="w-64 max-w-full h-auto drop-shadow-md font-sans">
+      <svg viewBox="0 0 280 180" width="280" height="180" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[280px] h-auto drop-shadow-md font-sans">
         <!-- Mặt trước -->
         <polygon points="50,70 170,70 170,140 50,140" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5"/>
         <!-- Mặt trên -->
@@ -211,7 +211,7 @@ const MathGenerator = (function () {
     if (isOpposite) {
       return `
       <div class="my-3 flex justify-center">
-        <svg viewBox="0 0 340 120" class="w-72 max-w-full h-auto drop-shadow-md">
+        <svg viewBox="0 0 340 120" width="340" height="120" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[320px] h-auto drop-shadow-md">
           <!-- Đường đi -->
           <line x1="30" y1="80" x2="310" y2="80" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
           <!-- Cột mốc A và B -->
@@ -235,7 +235,7 @@ const MathGenerator = (function () {
     } else {
       return `
       <div class="my-3 flex justify-center">
-        <svg viewBox="0 0 340 120" class="w-72 max-w-full h-auto drop-shadow-md">
+        <svg viewBox="0 0 340 120" width="340" height="120" preserveAspectRatio="xMidYMid meet" class="block w-full max-w-[320px] h-auto drop-shadow-md">
           <line x1="30" y1="80" x2="310" y2="80" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
           <circle cx="30" cy="80" r="5" fill="#0284c7"/>
           <text x="30" y="100" fill="#0369a1" font-size="13" font-weight="bold" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', serif"><tspan font-style="italic">A</tspan></text>
