@@ -416,7 +416,7 @@
 
           <button id="btnProfile" class="btn-3d glass-panel rounded-xl px-2 py-1.5 sm:px-3 sm:py-2 min-h-[34px] sm:min-h-[38px] text-amber-300 flex items-center gap-1 text-xs sm:text-sm font-black" title="Thành Tựu & Thống Kê">
             <span>🏆</span>
-            <span id="achCountBadge" class="text-[11px] font-black text-amber-200">0/12</span>
+            <span id="achCountBadge" class="text-[11px] font-black text-amber-200">0/16</span>
           </button>
 
           <button id="btnMusic" class="btn-3d glass-panel rounded-xl p-1.5 sm:p-2 min-w-[34px] min-h-[34px] sm:min-w-[38px] sm:min-h-[38px] flex items-center justify-center text-white" title="Bật / Tắt nhạc nền" aria-label="Bật tắt nhạc nền">
@@ -782,7 +782,7 @@
         <div class="glass-light rounded-2xl p-3 flex items-center justify-between gap-3">
           <div>
             <div class="font-black text-sm text-orange-200">Gậy Phép Cổ Đại <span id="shopStaffLv" class="text-xs text-amber-300">Cấp 1</span></div>
-            <div class="text-xs text-slate-300 font-semibold">+8 Sát thương cho mọi phép tấn công</div>
+            <div class="text-xs text-slate-300 font-semibold">+10 Sát thương cho mọi phép tấn công</div>
           </div>
           <button id="buyStaff" class="btn-3d shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 text-amber-950 font-black text-xs sm:text-sm shadow-[0_4px_0_#92400e]">40 G</button>
         </div>
@@ -790,7 +790,7 @@
         <div class="glass-light rounded-2xl p-3 flex items-center justify-between gap-3">
           <div>
             <div class="font-black text-sm text-sky-200">Áo Choàng Tinh Tú <span id="shopRobeLv" class="text-xs text-amber-300">Cấp 1</span></div>
-            <div class="text-xs text-slate-300 font-semibold">+25 HP tối đa & +2 Giáp giảm sát thương</div>
+            <div class="text-xs text-slate-300 font-semibold">+30 HP tối đa & +3 Giáp giảm sát thương</div>
           </div>
           <button id="buyRobe" class="btn-3d shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 text-amber-950 font-black text-xs sm:text-sm shadow-[0_4px_0_#92400e]">40 G</button>
         </div>
@@ -867,8 +867,8 @@
     <div class="animate-pop glass-panel w-full max-w-2xl rounded-3xl p-4 sm:p-6 border-cyan-300/35 my-auto max-h-[92dvh] overflow-y-auto modal-scroll">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div>
-          <h2 class="text-lg sm:text-2xl font-black text-cyan-300">🗺️ Bản Đồ 30 Cửa Ải (6 Chương)</h2>
-          <p id="stagesProgressSummary" class="text-xs text-slate-300 font-semibold">Đã mở: 1 / 30 Ải • Chọn màn đã mở để luyện tập</p>
+          <h2 class="text-lg sm:text-2xl font-black text-cyan-300">🗺️ Bản Đồ 100 Cửa Ải (10 Chương)</h2>
+          <p id="stagesProgressSummary" class="text-xs text-slate-300 font-semibold">Đã mở: 1 / 100 Ải • Chọn màn đã mở để luyện tập</p>
         </div>
         <button id="btnStagesCloseX" type="button" class="w-8 h-8 rounded-full glass-light font-black text-sm text-slate-200 hover:text-white shrink-0">✕</button>
       </div>
@@ -1120,57 +1120,111 @@
       };
 
       const CHAPTERS = [
-        { id: 1, name: "Ch.1: Rừng Cổ Ngữ Phân Số", range: [1, 5], badge: "CĐ 1–2" },
-        { id: 2, name: "Ch.2: Sa Mạc Thập Phân", range: [6, 10], badge: "CĐ 3–4" },
-        { id: 3, name: "Ch.3: Thung Lũng Hình Phẳng", range: [11, 15], badge: "CĐ 5–6" },
-        { id: 4, name: "Ch.4: Thành Phố Phần Trăm", range: [16, 20], badge: "CĐ 7" },
-        { id: 5, name: "Ch.5: Pháo Đài Hình Khối", range: [21, 25], badge: "CĐ 8–9" },
-        { id: 6, name: "Ch.6: Ngân Hà Chuyển Động", range: [26, 30], badge: "CĐ 10–12" }
+        { id: 1, name: "Ch.1: Rừng Cổ Ngữ Phân Số", range: [1, 10], badge: "CĐ 1 • Ôn tập & Phân số", sky: ["#07182e", "#123b5d", "#15803d"], accent: "#4ade80" },
+        { id: 2, name: "Ch.2: Thảo Nguyên Thập Phân", range: [11, 20], badge: "CĐ 2 • Số thập phân", sky: ["#0a192f", "#1e3a8a", "#0284c7"], accent: "#38bdf8" },
+        { id: 3, name: "Ch.3: Sa Mạc Diện Tích", range: [21, 30], badge: "CĐ 3 • Đơn vị đo diện tích", sky: ["#2b1705", "#6b3410", "#b45309"], accent: "#fbbf24" },
+        { id: 4, name: "Ch.4: Lò Rèn Dấu Phẩy", range: [31, 40], badge: "CĐ 4 • Phép tính thập phân", sky: ["#2a0815", "#7c2d12", "#ea580c"], accent: "#fb923c" },
+        { id: 5, name: "Ch.5: Thung Lũng Hình Phẳng", range: [41, 50], badge: "CĐ 5–6 • Hình phẳng & Ôn HK1", sky: ["#082f49", "#0e7490", "#4338ca"], accent: "#22d3ee" },
+        { id: 6, name: "Ch.6: Thành Phố Phần Trăm", range: [51, 60], badge: "CĐ 7 • Tỉ số & Phần trăm", sky: ["#090d24", "#3b0764", "#be185d"], accent: "#f472b6" },
+        { id: 7, name: "Ch.7: Vực Sâu Thể Tích", range: [61, 70], badge: "CĐ 8 • Đơn vị đo thể tích", sky: ["#06221c", "#0e7490", "#1e3a8a"], accent: "#2dd4bf" },
+        { id: 8, name: "Ch.8: Pháo Đài Hình Khối", range: [71, 80], badge: "CĐ 9 • Hình hộp, Lập phương, Trụ", sky: ["#0f172a", "#312e81", "#0284c7"], accent: "#60a5fa" },
+        { id: 9, name: "Ch.9: Tinh Vân Chuyển Động", range: [81, 90], badge: "CĐ 10 • Thời gian & Vận tốc", sky: ["#140826", "#4c1d95", "#be123c"], accent: "#c084fc" },
+        { id: 10, name: "Ch.10: Đỉnh Vinh Quang Toán 5", range: [91, 100], badge: "CĐ 11–12 • Xác suất & Tổng ôn", sky: ["#050614", "#1e1b4b", "#581c87"], accent: "#facc15" }
       ];
 
-      const MONSTER_ROSTER = [
-        // CHƯƠNG 1: RỪNG CỔ NGỮ PHÂN SỐ (Ải 1 - 5)
-        { id: "ice_slime", name: "Slime Băng", subtitle: "Hộ Vệ Tinh Thể Băng", chapter: 1, topicId: 1, isBoss: false, baseHp: 95, baseAtk: 13, gold: 28, exp: 42, sky: ["#0b1338", "#18306e", "#2b6cb0"], accent: "#38bdf8" },
-        { id: "rune_shroom", name: "Nấm Độc Cổ Ngữ", subtitle: "Tinh Linh Phân Số", chapter: 1, topicId: 1, isBoss: false, baseHp: 115, baseAtk: 14, gold: 32, exp: 48, sky: ["#06221c", "#0f4c3a", "#15803d"], accent: "#4ade80" },
-        { id: "star_wolf", name: "Sói Tinh Tú", subtitle: "Sát Thủ Hỗn Số", chapter: 1, topicId: 1, isBoss: false, baseHp: 135, baseAtk: 16, gold: 36, exp: 54, sky: ["#0a192f", "#1e3a5f", "#1d4ed8"], accent: "#60a5fa" },
-        { id: "arcane_owl", name: "Cú Ma Thuật", subtitle: "Người Gác Hàng Thập Phân", chapter: 1, topicId: 2, isBoss: false, baseHp: 155, baseAtk: 17, gold: 40, exp: 60, sky: ["#101935", "#283593", "#0284c7"], accent: "#7dd3fc" },
-        { id: "forest_treant", name: "Thần Rừng Cổ Thụ", subtitle: "BOSS Ch.1 • Hộ Vệ Rừng Thiêng", chapter: 1, topicId: 2, isBoss: true, baseHp: 215, baseAtk: 20, gold: 65, exp: 92, sky: ["#052e16", "#14532d", "#065f46"], accent: "#34d399" },
+      const CHAPTER_MONSTER_SPECS = {
+        1: {
+          topics: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          visuals: ["ice_slime", "rune_shroom", "star_wolf", "arcane_owl", "forest_treant", "ice_slime", "rune_shroom", "star_wolf", "mirror_witch", "forest_treant"],
+          names: ["Slime Băng Sương", "Nấm Độc Cổ Ngữ", "Sói Tinh Tú", "Cú Hỗn Số", "Tinh Linh Rừng Cổ", "Báo Tỉ Số", "Cây Ăn Thịt Rút Gọn", "Kỳ Lân Phân Số", "Phù Thủy Quy Đồng", "Thần Rừng Cổ Thụ"],
+          subtitles: ["Hộ Vệ Cổng Rừng", "Tinh Linh Rút Gọn", "Sát Thủ Hỗn Số", "Người Gác Phép Cộng", "TINH ANH • Hộ Vệ Giữa Rừng", "Kẻ Săn Tỉ Số", "Bẫy Phân Số Thập Phân", "Thử Thách Chia Phân Số", "Cận Vệ Rừng Thiêng", "ĐẠI BOSS Ch.1 • Chúa Rừng Phân Số"]
+        },
+        2: {
+          topics: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+          visuals: ["arcane_owl", "crystal_witch", "star_wolf", "prism_crab", "arcane_owl", "living_cube", "mirror_witch", "sphinx_guardian", "frost_wyrm", "crystal_witch"],
+          names: ["Cú Hàng Thập Phân", "Bướm Bạc Phần Mười", "Cáo Bão Cát Xanh", "Cua Pha Lê Làm Tròn", "Ưng Vương Phần Trăm", "Khối Tinh Thể Nghìn", "Kỵ Sĩ So Sánh Số", "Nhân Sư Dấu Phẩy", "Rồng Bạc Thảo Nguyên", "Nữ Hoàng Số Thập Phân"],
+          subtitles: ["Đọc & Viết Số Thập Phân", "Hàng Phần Mười", "So Sánh Hai Số Thập Phân", "Làm Tròn Số Thập Phân", "TINH ANH • Thủ Lĩnh Cơn Gió", "Hàng Phần Nghìn", "Thử Thách Viết Số Đo", "Bí Ẩn Số Bằng Nhau", "Cận Vệ Thảo Nguyên", "ĐẠI BOSS Ch.2 • Nữ Hoàng Thập Phân"]
+        },
+        3: {
+          topics: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+          visuals: ["sand_mummy", "sand_scorpion", "stone_golem", "sphinx_guardian", "sand_mummy", "tower_turtle", "prism_crab", "sand_scorpion", "shadow_dragon", "stone_golem"],
+          names: ["Xác Ướp Héc-ta", "Bọ Cạp Ki-lô-mét Vuông", "Người Đá Đề-xi-mét", "Tượng Nhân Sư Cát", "Pháp Sư Bão Cát Héc-ta", "Rùa Cát Sa Mạc", "Bò Cạp Đổi Đơn Vị", "Thần Rắn Kim Tự Tháp", "Rồng Cát Ngàn Năm", "Golem Đá Cổ Đại"],
+          subtitles: ["Đổi Đơn Vị Diện Tích", "Kí-lô-mét Vuông", "So Sánh Số Đo Diện Tích", "Bài Toán Ruộng Vườn", "TINH ANH • Người Gác Ốc Đảo", "Mét Vuông & Xăng-ti-mét", "Chuyển Đổi Số Thập Phân", "Bí Ẩn Héc-ta Đất", "Cận Vệ Kim Tự Tháp", "ĐẠI BOSS Ch.3 • Đại Hộ Vệ Cổ Ngữ"]
+        },
+        4: {
+          topics: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+          visuals: ["fire_imp", "sand_scorpion", "mecha_knight", "fire_imp", "omega_titan", "crystal_witch", "discount_pirate", "chrono_wraith", "shadow_dragon", "fire_imp"],
+          names: ["Yêu Tinh Cộng Phẩy", "Bọ Cạp Trừ Nhẩm", "Kỵ Sĩ Nhân Nhẩm 10", "Tiểu Quỷ Dung Nham", "Thủ Lĩnh Lò Rèn 0,01", "Phù Thủy Chia Thập Phân", "Cướp Biển Tiền Lẻ", "Bóng Ma Dấu Phẩy", "Hỏa Long Bất Tận", "Chúa Lửa Dung Nham"],
+          subtitles: ["Cộng Số Thập Phân", "Trừ Số Thập Phân", "Nhân Nhẩm 10, 100, 1000", "Nhân Hai Số Thập Phân", "TINH ANH • Lò Lửa Luyện Kim", "Chia Số Thập Phân", "Bài Toán Mua Sắm", "Chia Nhẩm 0,1 & 0,01", "Cận Vệ Nham Thạch", "ĐẠI BOSS Ch.4 • Chúa Tể Lò Rèn"]
+        },
+        5: {
+          topics: [5, 5, 5, 5, 5, 5, 6, 6, 6, 6],
+          visuals: ["prism_crab", "trapezoid_knight", "circle_octopus", "mirror_witch", "solar_phoenix", "circle_octopus", "arcane_owl", "rune_shroom", "frost_wyrm", "solar_phoenix"],
+          names: ["Cua Giáp Tam Giác", "Kỵ Sĩ Hình Thang", "Bạch Tuộc Số Pi 3,14", "Gương Bạc Chu Vi", "Chim Lửa Diện Tích", "Quái Thú Hình Tròn", "Sứ Giả Tổng Ôn HK1", "Nấm Cổ Ngữ HK1", "Hộ Pháp Mùa Đông", "Phượng Hoàng Lửa HK1"],
+          subtitles: ["Diện Tích Tam Giác", "Diện Tích Hình Thang", "Chu Vi Hình Tròn", "Diện Tích Hình Tròn", "TINH ANH • Thung Lũng Hình Học", "Hình Phẳng Tổng Hợp", "Ôn Tập Phân Số & Thập Phân", "Ôn Tập Phép Tính HK1", "Thử Thách Cuối Học Kì 1", "ĐẠI BOSS Ch.5 • Trùm Học Kì 1"]
+        },
+        6: {
+          topics: [7, 7, 7, 7, 7, 7, 7, 7, 7, 7],
+          visuals: ["ratio_phantom", "percent_drone", "discount_pirate", "mecha_knight", "omega_titan", "percent_drone", "ratio_phantom", "dice_jester", "mecha_knight", "omega_titan"],
+          names: ["Bóng Ma Tỉ Số", "Drone Tỉ Lệ %", "Hải Tặc Giảm Giá", "Hiệp Sĩ Bản Đồ", "Robot Giám Sát Tỉ Lệ", "Máy Quét Phần Trăm", "U Linh Tỉ Số Tổng Hiệu", "Hề May Mắn Khuyến Mãi", "Vệ Binh Thành Phố Số", "Titan Cơ Khí Phần Trăm"],
+          subtitles: ["Tìm Tỉ Số Phần Trăm", "Tìm % Của Một Số", "Bài Toán Giảm Giá", "Tỉ Lệ Bản Đồ", "TINH ANH • Trung Tâm Dữ Liệu", "Tìm Giá Trị Gốc 100%", "Tổng - Tỉ & Hiệu - Tỉ", "Phần Trăm Hai Lần Đổi", "Cận Vệ Thành Phố Neon", "ĐẠI BOSS Ch.6 • Chúa Tể Phần Trăm"]
+        },
+        7: {
+          topics: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+          visuals: ["living_cube", "tower_turtle", "sea_creature", "living_cube", "tower_turtle", "frost_wyrm", "ice_slime", "cylinder_bot", "crystal_witch", "frost_wyrm"],
+          names: ["Khối Xăng-ti Khối", "Rùa Bể Nước Ngầm", "Cá Voi Đề-xi-mét Khối", "Lập Phương Pha Lê", "Thủy Quái Nghìn Lít", "Rắn Biển Mét Khối", "Slime Dung Tích Lít", "Ống Dẫn Áp Suất", "Phù Thủy Bể Ngầm", "Thủy Long Vực Sâu"],
+          subtitles: ["Xăng-ti-mét Khối", "Đề-xi-mét Khối & Lít", "Mét Khối & Quy Đổi", "So Sánh Số Đo Thể Tích", "TINH ANH • Người Gác Bể Nước", "Đo Lượng Nước Đầy Bể", "Số Thập Phân Thể Tích", "Đổi Đơn Vị Nhanh", "Cận Vệ Đại Dương", "ĐẠI BOSS Ch.7 • Thủy Long Thể Tích"]
+        },
+        8: {
+          topics: [9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
+          visuals: ["living_cube", "cylinder_bot", "crystal_witch", "trapezoid_knight", "crystal_witch", "living_cube", "cylinder_bot", "stone_golem", "mecha_knight", "frost_wyrm"],
+          names: ["Chiến Binh Hình Hộp", "Người Máy Hình Trụ", "Phù Thủy Xung Quanh", "Hộ Vệ Toàn Phần", "Bậc Thầy Khai Triển", "Khối Vuông Nhân Đôi", "Trụ Thép Cổ Đại", "Tượng Đá Thể Tích", "Giáp Sĩ Bể Cá", "Băng Long Pháo Đài"],
+          subtitles: ["S Xung Quanh Hình Hộp", "Hình Khai Triển Khối", "S Toàn Phần Lập Phương", "Thể Tích Hình Hộp", "TINH ANH • Tháp Lập Phương", "Tỉ Lệ Tăng Cạnh Khối", "Bể Kính Nuôi Cá", "Tính Chiều Cao Bể", "Cận Vệ Pháo Đài Khối", "ĐẠI BOSS Ch.8 • Băng Long Vĩnh Cửu"]
+        },
+        9: {
+          topics: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+          visuals: ["chrono_wraith", "velocity_meteor", "star_wolf", "chrono_wraith", "velocity_meteor", "arcane_owl", "solar_phoenix", "star_wolf", "chrono_wraith", "velocity_meteor"],
+          names: ["Đồng Hồ Tinh Không", "Thiên Thạch Quãng Đường", "Sói Vận Tốc Ánh Sáng", "Bóng Ma Cộng Giờ", "Sao Chổi Ngược Chiều", "Cú Thiên Hà Thời Gian", "Hỏa Điểu Cùng Chiều", "Tinh Tú Thuyền Xuôi Dòng", "Kẻ Bẻ Cong Thời Gian", "Thiên Vương Chuyển Động"],
+          subtitles: ["Đổi Giờ Phút Thập Phân", "Cộng Trừ Số Đo Thời Gian", "Nhân Chia Thời Gian", "Tính Vận Tốc v = s : t", "TINH ANH • Vành Đai Thiên Thạch", "Tính Quãng Đường s = v × t", "Hai Xe Ngược Chiều", "Hai Xe Cùng Chiều Đuổi Kịp", "Thuyền Xuôi Ngược Dòng", "ĐẠI BOSS Ch.9 • Tinh Quân Tốc Độ"]
+        },
+        10: {
+          topics: [11, 11, 11, 11, 11, 12, 12, 12, 12, 12],
+          visuals: ["dice_jester", "ratio_phantom", "dice_jester", "mirror_witch", "dice_jester", "shadow_dragon", "arcane_owl", "omega_titan", "shadow_dragon", "void_overlord"],
+          names: ["Xúc Xắc Hư Ảo", "Ảo Ảnh Biểu Đồ Quạt", "Hề Trung Bình Cộng", "Phù Thủy Bảng Số Liệu", "Đại Sư Xác Suất", "Rồng Bóng Đêm Tối Cao", "Hiền Giả Đề Tổng Hợp", "Chiến Giáp Chung Kết", "Hắc Long Vũ Trụ", "Chúa Tể Hư Không"],
+          subtitles: ["Xác Suất Tung Xu & Xúc Xắc", "Biểu Đồ Hình Quạt Tròn", "Thống Kê Số Liệu Lớp 5", "Đọc Biểu Đồ Phần Trăm", "TINH ANH • Vòng Quay Định Mệnh", "Tổng Ôn Hình Học Lớp 5", "Tổng Ôn Chuyển Động", "Thử Thách Học Bá Toán 5", "Cận Vệ Đỉnh Vinh Quang", "TRÙM CUỐI Ải 100 • Chúa Tể Toán 5"]
+        }
+      };
 
-        // CHƯƠNG 2: SA MẠC THẬP PHÂN & DIỆN TÍCH (Ải 6 - 10)
-        { id: "sand_mummy", name: "Xác Ướp Héc-ta", subtitle: "Cổ Mộ Đơn Vị Đo", chapter: 2, topicId: 3, isBoss: false, baseHp: 185, baseAtk: 20, gold: 48, exp: 72, sky: ["#2b1705", "#6b3410", "#b45309"], accent: "#fbbf24" },
-        { id: "fire_imp", name: "Yêu Tinh Lửa", subtitle: "Kẻ Tinh Nghịch Dung Nham", chapter: 2, topicId: 4, isBoss: false, baseHp: 210, baseAtk: 22, gold: 52, exp: 78, sky: ["#1a0b2e", "#5b1a3b", "#c2410c"], accent: "#fb923c" },
-        { id: "sand_scorpion", name: "Bọ Cạp Cát Vàng", subtitle: "Sát Thủ Dấu Phẩy", chapter: 2, topicId: 4, isBoss: false, baseHp: 235, baseAtk: 24, gold: 56, exp: 84, sky: ["#2c1506", "#78350f", "#d97706"], accent: "#f59e0b" },
-        { id: "sphinx_guardian", name: "Nhân Sư Dấu Phẩy", subtitle: "Bí Ẩn Kim Tự Tháp", chapter: 2, topicId: 3, isBoss: false, baseHp: 260, baseAtk: 25, gold: 62, exp: 92, sky: ["#1e1b4b", "#581c87", "#b45309"], accent: "#fde047" },
-        { id: "stone_golem", name: "Golem Đá Cổ", subtitle: "BOSS Ch.2 • Đại Hộ Vệ Cổ Ngữ", chapter: 2, topicId: 4, isBoss: true, baseHp: 340, baseAtk: 28, gold: 92, exp: 132, sky: ["#0f172a", "#312e81", "#4c1d95"], accent: "#a78bfa" },
-
-        // CHƯƠNG 3: THUNG LŨNG HÌNH PHẲNG & ÔN HK1 (Ải 11 - 15)
-        { id: "prism_crab", name: "Cua Pha Lê", subtitle: "Vỏ Giáp Tam Giác", chapter: 3, topicId: 5, isBoss: false, baseHp: 295, baseAtk: 28, gold: 68, exp: 100, sky: ["#082f49", "#0e7490", "#0284c7"], accent: "#22d3ee" },
-        { id: "trapezoid_knight", name: "Kỵ Sĩ Hình Thang", subtitle: "Chiến Binh Thung Lũng", chapter: 3, topicId: 5, isBoss: false, baseHp: 325, baseAtk: 30, gold: 74, exp: 108, sky: ["#0f172a", "#1e40af", "#06b6d4"], accent: "#38bdf8" },
-        { id: "circle_octopus", name: "Bạch Tuộc Chu Vi", subtitle: "Xoáy Nước Số Pi 3,14", chapter: 3, topicId: 5, isBoss: false, baseHp: 355, baseAtk: 32, gold: 80, exp: 116, sky: ["#0b1338", "#1e3a8a", "#0f766e"], accent: "#2dd4bf" },
-        { id: "mirror_witch", name: "Phù Thủy Gương Bạc", subtitle: "Thử Thách Tổng Hợp HK1", chapter: 3, topicId: 6, isBoss: false, baseHp: 385, baseAtk: 34, gold: 86, exp: 124, sky: ["#1e1b4b", "#4338ca", "#0ea5e9"], accent: "#93c5fd" },
-        { id: "solar_phoenix", name: "Phượng Hoàng Lửa", subtitle: "BOSS Ch.3 • Trùm Học Kì 1", chapter: 3, topicId: 6, isBoss: true, baseHp: 495, baseAtk: 38, gold: 120, exp: 170, sky: ["#2a0815", "#881337", "#ea580c"], accent: "#fb923c" },
-
-        // CHƯƠNG 4: THÀNH PHỐ PHẦN TRĂM & TỈ SỐ (Ải 16 - 20)
-        { id: "ratio_phantom", name: "Bóng Ma Tỉ Số", subtitle: "U Linh Thành Phố Neon", chapter: 4, topicId: 7, isBoss: false, baseHp: 430, baseAtk: 37, gold: 94, exp: 136, sky: ["#090d24", "#3b0764", "#831843"], accent: "#f472b6" },
-        { id: "percent_drone", name: "Drone Tỉ Lệ %", subtitle: "Robot Tính Phần Trăm", chapter: 4, topicId: 7, isBoss: false, baseHp: 465, baseAtk: 39, gold: 100, exp: 145, sky: ["#090d24", "#1e1b4b", "#701a75"], accent: "#e879f9" },
-        { id: "discount_pirate", name: "Hải Tặc Giảm Giá", subtitle: "Bẫy Khuyến Mãi Liên Tiếp", chapter: 4, topicId: 7, isBoss: false, baseHp: 500, baseAtk: 41, gold: 108, exp: 155, sky: ["#1f092d", "#581c87", "#be123c"], accent: "#fb7185" },
-        { id: "mecha_knight", name: "Hiệp Sĩ Cơ Khí", subtitle: "Hộ Vệ Tỉ Lệ Bản Đồ", chapter: 4, topicId: 7, isBoss: false, baseHp: 540, baseAtk: 43, gold: 116, exp: 165, sky: ["#0f172a", "#1e293b", "#0284c7"], accent: "#22d3ee" },
-        { id: "omega_titan", name: "Titan Cơ Khí", subtitle: "BOSS Ch.4 • Chúa Tể Phần Trăm", chapter: 4, topicId: 7, isBoss: true, baseHp: 680, baseAtk: 47, gold: 155, exp: 215, sky: ["#090d1f", "#1e1b4b", "#0369a1"], accent: "#38bdf8" },
-
-        // CHƯƠNG 5: PHÁO ĐÀI HÌNH KHỐI & THỂ TÍCH (Ải 21 - 25)
-        { id: "living_cube", name: "Khối Lập Phương Sống", subtitle: "Chiến Binh Xăng-ti-mét Khối", chapter: 5, topicId: 8, isBoss: false, baseHp: 590, baseAtk: 46, gold: 125, exp: 178, sky: ["#0a192f", "#1e3a8a", "#0891b2"], accent: "#67e8f9" },
-        { id: "tower_turtle", name: "Rùa Tháp Cổ", subtitle: "Bể Nước Nghìn Lít", chapter: 5, topicId: 8, isBoss: false, baseHp: 635, baseAtk: 48, gold: 132, exp: 188, sky: ["#06221c", "#0e7490", "#155e75"], accent: "#2dd4bf" },
-        { id: "cylinder_bot", name: "Người Máy Hình Trụ", subtitle: "Hình Khai Triển Bí Ẩn", chapter: 5, topicId: 9, isBoss: false, baseHp: 680, baseAtk: 51, gold: 140, exp: 200, sky: ["#0f172a", "#312e81", "#0284c7"], accent: "#60a5fa" },
-        { id: "crystal_witch", name: "Phù Thủy Tinh Thể", subtitle: "Bậc Thầy Hình Hộp Chữ Nhật", chapter: 5, topicId: 9, isBoss: false, baseHp: 730, baseAtk: 53, gold: 150, exp: 215, sky: ["#0b112e", "#1e3a8a", "#06b6d4"], accent: "#a5f3fc" },
-        { id: "frost_wyrm", name: "Băng Long Vĩnh Cửu", subtitle: "BOSS Ch.5 • Hộ Vệ Pháo Đài", chapter: 5, topicId: 9, isBoss: true, baseHp: 900, baseAtk: 58, gold: 195, exp: 270, sky: ["#082032", "#0e4d64", "#0284c7"], accent: "#bae6fd" },
-
-        // CHƯƠNG 6: NGÂN HÀ CHUYỂN ĐỘNG & XÁC SUẤT (Ải 26 - 30)
-        { id: "chrono_wraith", name: "Đồng Hồ Tinh Không", subtitle: "Ma Thuật Giờ Phút Thập Phân", chapter: 6, topicId: 10, isBoss: false, baseHp: 800, baseAtk: 56, gold: 165, exp: 235, sky: ["#09081b", "#312e81", "#6d28d9"], accent: "#c084fc" },
-        { id: "velocity_meteor", name: "Thiên Thạch Tốc Độ", subtitle: "Chuyển Động Ngược & Cùng Chiều", chapter: 6, topicId: 10, isBoss: false, baseHp: 860, baseAtk: 59, gold: 175, exp: 250, sky: ["#140826", "#581c87", "#be185d"], accent: "#f472b6" },
-        { id: "dice_jester", name: "Xúc Xắc Hư Ảo", subtitle: "Biểu Đồ Quạt & Xác Suất", chapter: 6, topicId: 11, isBoss: false, baseHp: 920, baseAtk: 62, gold: 188, exp: 268, sky: ["#0d0a26", "#4338ca", "#a21caf"], accent: "#f0abfc" },
-        { id: "shadow_dragon", name: "Rồng Bóng Đêm", subtitle: "Hộ Pháp Thiên Hà Toán 5", chapter: 6, topicId: 12, isBoss: false, baseHp: 990, baseAtk: 65, gold: 205, exp: 290, sky: ["#09081b", "#2e1065", "#86198f"], accent: "#e879f9" },
-        { id: "void_overlord", name: "Chúa Tể Hư Không", subtitle: "TRÙM CUỐI Ải 30 • Vũ Trụ Toán 5", chapter: 6, topicId: 12, isBoss: true, baseHp: 1260, baseAtk: 72, gold: 260, exp: 360, sky: ["#050614", "#1e1b4b", "#3b0764"], accent: "#facc15" }
-      ];
+      const MONSTER_ROSTER = [];
+      for (let ch = 1; ch <= 10; ch++) {
+        const spec = CHAPTER_MONSTER_SPECS[ch];
+        const chMeta = CHAPTERS[ch - 1];
+        for (let slot = 0; slot < 10; slot++) {
+          const s = (ch - 1) * 10 + slot + 1;
+          const isBoss = slot === 9;
+          const isMiniBoss = slot === 4;
+          const mult = isBoss ? 1.38 : isMiniBoss ? 1.18 : 1;
+          const atkMult = isBoss ? 1.15 : isMiniBoss ? 1.07 : 1;
+          const rewardMult = isBoss ? 1.55 : isMiniBoss ? 1.25 : 1;
+          MONSTER_ROSTER.push({
+            stage: s,
+            id: `stage_${s}`,
+            visualId: spec.visuals[slot],
+            name: spec.names[slot],
+            subtitle: spec.subtitles[slot],
+            chapter: ch,
+            topicId: spec.topics[slot],
+            isBoss,
+            isMiniBoss,
+            baseHp: Math.round((80 + s * 16 + Math.pow(s, 1.35) * 2.5) * mult),
+            baseAtk: Math.round((11 + s * 1.15) * atkMult),
+            gold: Math.round((26 + s * 2.4) * rewardMult),
+            exp: Math.round((40 + s * 3.8) * rewardMult),
+            sky: chMeta.sky,
+            accent: chMeta.accent
+          });
+        }
+      }
 
       const SKINS = [
         {
@@ -1206,15 +1260,19 @@
         { id: "first_solve", icon: "✨", name: "Khởi Đầu Chuẩn Xác", desc: "Giải đúng câu hỏi Toán 5 đầu tiên", reward: 20 },
         { id: "combo_5", icon: "🔥", name: "Chuỗi Lửa Bất Bại", desc: "Đạt chuỗi 5 câu đúng liên tiếp", reward: 35 },
         { id: "fast_5", icon: "⚡", name: "Tia Chớp Nhẩm Nhanh", desc: "Nhận thưởng tốc độ +25% đủ 5 lần", reward: 40 },
-        { id: "boss_treant", icon: "🌳", name: "Thu Phục Thần Rừng", desc: "Hạ gục Boss Ải 5 (Chương 1)", reward: 50 },
-        { id: "boss_golem", icon: "🗿", name: "Đánh Bại Golem Đá Cổ", desc: "Hạ gục Boss Ải 10 (Chương 2)", reward: 70 },
-        { id: "boss_phoenix", icon: "🦅", name: "Vượt Qua Học Kì 1", desc: "Hạ gục Boss Phượng Hoàng Lửa Ải 15", reward: 90 },
-        { id: "boss_titan", icon: "🤖", name: "Phá Giáp Titan Cơ Khí", desc: "Hạ gục Boss Ải 20 (Chương 4)", reward: 110 },
-        { id: "boss_wyrm", icon: "🐉", name: "Thuần Hóa Băng Long", desc: "Hạ gục Boss Ải 25 (Chương 5)", reward: 130 },
-        { id: "boss_overlord", icon: "👑", name: "Chinh Phục Chúa Tể", desc: "Hạ gục Trùm Cuối Ải 30 (Chương 6)", reward: 200 },
-        { id: "solved_25", icon: "📘", name: "Học Bá Toán 5", desc: "Giải đúng tổng cộng 25 câu Toán 5", reward: 55 },
         { id: "shop_3", icon: "🛒", name: "Thương Gia Pháp Thuật", desc: "Mua hoặc nâng cấp 3 lần trong Cửa Hàng", reward: 30 },
-        { id: "level_5", icon: "🌟", name: "Pháp Sư Cấp 5", desc: "Đạt tới Cấp 5", reward: 50 }
+        { id: "boss_ch1", icon: "🌳", name: "Chinh Phục Chương 1", desc: "Hạ gục Đại Boss Ải 10 (Phân Số)", reward: 65 },
+        { id: "boss_ch2", icon: "🦋", name: "Chinh Phục Chương 2", desc: "Hạ gục Đại Boss Ải 20 (Thập Phân)", reward: 85 },
+        { id: "boss_ch3", icon: "🗿", name: "Chinh Phục Chương 3", desc: "Hạ gục Đại Boss Ải 30 (Diện Tích)", reward: 110 },
+        { id: "boss_ch4", icon: "🌋", name: "Chinh Phục Chương 4", desc: "Hạ gục Đại Boss Ải 40 (Lò Rèn)", reward: 135 },
+        { id: "boss_ch5", icon: "🦅", name: "Vượt Qua Học Kì 1", desc: "Hạ gục Đại Boss Ải 50 (Nửa Chặng Đường)", reward: 165 },
+        { id: "boss_ch6", icon: "🤖", name: "Chinh Phục Chương 6", desc: "Hạ gục Đại Boss Ải 60 (Phần Trăm)", reward: 195 },
+        { id: "boss_ch7", icon: "🌊", name: "Chinh Phục Chương 7", desc: "Hạ gục Đại Boss Ải 70 (Thể Tích)", reward: 225 },
+        { id: "boss_ch8", icon: "🧊", name: "Chinh Phục Chương 8", desc: "Hạ gục Đại Boss Ải 80 (Hình Khối)", reward: 260 },
+        { id: "boss_ch9", icon: "☄️", name: "Chinh Phục Chương 9", desc: "Hạ gục Đại Boss Ải 90 (Chuyển Động)", reward: 300 },
+        { id: "boss_ch10", icon: "👑", name: "Huyền Thoại 100 Ải", desc: "Hạ gục Trùm Cuối Ải 100 (Chúa Tể Toán 5)", reward: 500 },
+        { id: "solved_100", icon: "📘", name: "Đại Học Bá Toán 5", desc: "Giải đúng tổng cộng 100 câu Toán 5", reward: 150 },
+        { id: "level_10", icon: "🌟", name: "Pháp Sư Tinh Anh", desc: "Đạt tới Cấp 10 trở lên", reward: 100 }
       ];
 
       /* ===================================================================
@@ -1366,7 +1424,7 @@
             cand = isHtmlFrac
               ? `<span class="math-fraction"><span class="num">${nn}</span><span class="den">${nd}</span></span>`
               : `${nn}/${nd}`;
-            candPlain = `${nn}/${nd}`;
+            candPlain = stripHtml(cand);
           } else if (moneyM) {
             const base = parseInt(moneyM[1], 10);
             const deltas = [10, -10, 20, -20, 50, -50, 30, 40, 60];
@@ -1409,6 +1467,7 @@
             candPlain = cand;
           }
 
+          if (cand) candPlain = stripHtml(cand);
           if (cand && candPlain && !seenPlain.has(candPlain) && !result.some((r) => stripHtml(r.text) === candPlain)) {
             seenPlain.add(candPlain);
             result.push({ text: cand, isCorrect: false });
@@ -1821,15 +1880,318 @@
                   explanation: `Tỉ số = ${hits}/${total}, rút gọn cho ${g} được ${ans}.`
                 };
               }
+            },
+            // 15. Toán có lời văn hai bước với phân số (CĐ 1 / 6 / 12)
+            {
+              topicIds: [1, 6, 12], level: 2,
+              fn: () => {
+                const cfg = randPick([
+                  { total: 60, f1n: 1, f1d: 3, f2n: 1, f2d: 4 },
+                  { total: 48, f1n: 1, f1d: 4, f2n: 1, f2d: 3 },
+                  { total: 72, f1n: 1, f1d: 6, f2n: 3, f2d: 8 },
+                  { total: 80, f1n: 1, f1d: 5, f2n: 3, f2d: 8 },
+                  { total: 90, f1n: 2, f1d: 5, f2n: 1, f2d: 3 }
+                ]);
+                const used1 = (cfg.total * cfg.f1n) / cfg.f1d;
+                const used2 = (cfg.total * cfg.f2n) / cfg.f2d;
+                const rem = cfg.total - used1 - used2;
+                const unit = randPick(["m vải", "kg gạo", "lít nước", "trang sách"]);
+                return {
+                  topicId: 1,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Một cửa hàng có ${cfg.total} ${unit}. Ngày thứ nhất bán ${cfg.f1n}/${cfg.f1d} số đó, ngày thứ hai bán ${cfg.f2n}/${cfg.f2d} số ban đầu. Hỏi còn lại bao nhiêu ${unit}?`,
+                  choices: mkOpts(`${rem} ${unit}`, [`${used1 + used2} ${unit}`, `${rem + 6} ${unit}`, `${Math.max(2, rem - 4)} ${unit}`]),
+                  formula: "Số còn lại = Ban đầu − (Ngày 1 + Ngày 2)",
+                  explanation: `Ngày 1: ${used1}, Ngày 2: ${used2}. Còn lại: ${cfg.total} − (${used1} + ${used2}) = ${rem} ${unit}.`
+                };
+              }
+            },
+            // 16. Tìm thành phần phân số / hỗn số (CĐ 1 / 6 / 12)
+            {
+              topicIds: [1, 6, 12], level: 3,
+              fn: () => {
+                const whole = randInt(2, 5);
+                const den = randPick([4, 5, 6, 8]);
+                const num = randInt(1, den - 1);
+                const addN = randInt(1, den - 1);
+                const sumNum = (whole * den + num) + addN;
+                const gcd = (function _g(x, y) { return y ? _g(y, x % y) : x; })(sumNum, den);
+                const ans = `${sumNum / gcd}/${den / gcd}`;
+                const targetDen = den / gcd;
+                return {
+                  topicId: 1,
+                  difficultyLabel: "Mức 3 (Vận dụng)",
+                  question: `Tìm phân số tối giản x biết: x − ${addN}/${den} = ${whole} ${num}/${den}`,
+                  choices: mkOpts(ans, [`${(whole * den + num - addN)}/${den}`, `${sumNum / gcd + 1}/${targetDen}`, `${den}/${sumNum / gcd}`]),
+                  formula: "Số bị trừ = Hiệu + Số trừ; chuyển hỗn số thành phân số rồi cộng cùng mẫu",
+                  explanation: `${whole} ${num}/${den} = ${whole * den + num}/${den}. Khi đó x = ${whole * den + num}/${den} + ${addN}/${den} = ${sumNum}/${den} = ${ans}.`
+                };
+              }
+            },
+            // 17. Cấu tạo thập phân nhiều hàng (CĐ 2 / 6 / 12)
+            {
+              topicIds: [2, 6, 12], level: 1,
+              fn: () => {
+                const tens = randInt(1, 7);
+                const ones = randInt(0, 9);
+                const tenths = randInt(0, 9);
+                const hundredths = randInt(1, 9);
+                const thousandths = randInt(1, 9);
+                const val = +(tens * 10 + ones + tenths * 0.1 + hundredths * 0.01 + thousandths * 0.001).toFixed(3);
+                const ans = formatVnNum(val, 3);
+                const w1 = formatVnNum(+(tens * 10 + ones + thousandths * 0.1 + hundredths * 0.01 + tenths * 0.001).toFixed(3), 3);
+                const w2 = formatVnNum(+(tens + ones * 0.1 + tenths * 0.01 + hundredths * 0.001).toFixed(3), 3);
+                const w3 = formatVnNum(+(tens * 10 + ones + tenths * 0.1 + thousandths * 0.01).toFixed(2), 2);
+                return {
+                  topicId: 2,
+                  difficultyLabel: "Mức 1 (Nhận biết)",
+                  question: `Số thập phân gồm ${tens} chục, ${ones} đơn vị, ${tenths} phần mười, ${hundredths} phần trăm và ${thousandths} phần nghìn là:`,
+                  choices: mkOpts(ans, [w1, w2, w3]),
+                  formula: "Phần nguyên đứng trước dấu phẩy; phần thập phân theo thứ tự: phần mười, phần trăm, phần nghìn",
+                  explanation: `${tens * 10 + ones} + ${tenths}/10 + ${hundredths}/100 + ${thousandths}/1000 = ${ans}.`
+                };
+              }
+            },
+            // 18. Tìm số tự nhiên nằm giữa hai số thập phân (CĐ 2 / 6 / 12)
+            {
+              topicIds: [2, 6, 12], level: 2,
+              fn: () => {
+                const k = randInt(7, 45);
+                const low = +(k - randPick([0.35, 0.42, 0.18, 0.65])).toFixed(2);
+                const high = +(k + randPick([0.25, 0.58, 0.74, 0.41])).toFixed(2);
+                return {
+                  topicId: 2,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Số tự nhiên x thỏa mãn ${formatVnNum(low, 2)} < x < ${formatVnNum(high, 2)} là:`,
+                  choices: mkOpts(`${k}`, [`${k - 1}`, `${k + 1}`, `${k + 2}`]),
+                  formula: "Chọn số nguyên (tự nhiên) lớn hơn số thập phân nhỏ và nhỏ hơn số thập phân lớn",
+                  explanation: `Vì ${formatVnNum(low, 2)} < ${k} < ${formatVnNum(high, 2)} nên x = ${k}.`
+                };
+              }
+            },
+            // 19. Bài toán diện tích đất & thu hoạch (CĐ 3 / 6 / 12)
+            {
+              topicIds: [3, 6, 12], level: 3,
+              fn: () => {
+                const len = randPick([150, 200, 250, 300]);
+                const wid = randPick([80, 100, 120, 160]);
+                const areaM2 = len * wid;
+                const areaHa = areaM2 / 10000;
+                const yieldPerHa = randPick([50, 60, 70, 80]); // tạ/ha
+                const totalTa = +(areaHa * yieldPerHa).toFixed(2);
+                const ans = `${formatVnNum(totalTa, 2)} tạ`;
+                return {
+                  topicId: 3,
+                  difficultyLabel: "Mức 3 (Vận dụng)",
+                  question: `Một cánh đồng hình chữ nhật dài ${len} m, rộng ${wid} m. Trung bình mỗi héc-ta thu hoạch được ${yieldPerHa} tạ thóc. Cả cánh đồng thu hoạch được:`,
+                  choices: mkOpts(ans, [`${formatVnNum(totalTa * 10, 1)} tạ`, `${formatVnNum(totalTa / 2, 2)} tạ`, `${formatVnNum(totalTa + 15, 2)} tạ`]),
+                  formula: "Đổi 1 ha = 10 000 m²; Sản lượng = Diện tích (ha) × Năng suất mỗi ha",
+                  explanation: `Diện tích = ${len} × ${wid} = ${areaM2} m² = ${formatVnNum(areaHa, 2)} ha. Sản lượng = ${formatVnNum(areaHa, 2)} × ${yieldPerHa} = ${ans}.`
+                };
+              }
+            },
+            // 20. Tính nhẩm với 0,5; 0,25; 0,125 (CĐ 4 / 6 / 12)
+            {
+              topicIds: [4, 6, 12], level: 2,
+              fn: () => {
+                const a = randInt(8, 36);
+                const variant = randPick([
+                  { div: 0.25, mult: 4, hint: "Chia cho 0,25 tức là nhân với 4" },
+                  { div: 0.5, mult: 2, hint: "Chia cho 0,5 tức là nhân với 2" },
+                  { div: 0.125, mult: 8, hint: "Chia cho 0,125 tức là nhân với 8" }
+                ]);
+                const b = randInt(6, 28);
+                const res = a * variant.mult + b;
+                return {
+                  topicId: 4,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Tính giá trị biểu thức bằng cách thuận tiện: ${a} : ${formatVnNum(variant.div, 3)} + ${b}`,
+                  choices: mkOpts(`${res}`, [`${Math.round(a / variant.mult) + b}`, `${res + 10}`, `${res - 6}`]),
+                  formula: `${variant.hint} rồi thực hiện phép cộng`,
+                  explanation: `${a} : ${formatVnNum(variant.div, 3)} + ${b} = ${a} × ${variant.mult} + ${b} = ${a * variant.mult} + ${b} = ${res}.`
+                };
+              }
+            },
+            // 21. Bài toán mua hàng & tiền thừa với số thập phân (CĐ 4 / 6 / 12)
+            {
+              topicIds: [4, 6, 12], level: 2,
+              fn: () => {
+                const qty1 = randInt(2, 4);
+                const price1 = randPick([12.5, 14.5, 15.5, 18.5]);
+                const price2 = randPick([22.5, 25.5, 28.5, 31.5]);
+                const spent = +(qty1 * price1 + price2).toFixed(1);
+                const paid = spent < 90 ? 100 : 150;
+                const change = +(paid - spent).toFixed(1);
+                const ans = `${formatVnNum(change, 1)} nghìn đồng`;
+                return {
+                  topicId: 4,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Minh mua ${qty1} quyển vở giá ${formatVnNum(price1, 1)} nghìn đồng/quyển và 1 hộp bút giá ${formatVnNum(price2, 1)} nghìn đồng. Minh đưa ${paid} nghìn đồng thì nhận lại tiền thừa là:`,
+                  choices: mkOpts(ans, [`${formatVnNum(spent, 1)} nghìn đồng`, `${formatVnNum(change + 10, 1)} nghìn đồng`, `${formatVnNum(Math.max(1, change - 5), 1)} nghìn đồng`]),
+                  formula: "Tiền thừa = Tiền đưa − (Giá vở × Số quyển + Giá hộp bút)",
+                  explanation: `Tổng tiền mua = ${qty1} × ${formatVnNum(price1, 1)} + ${formatVnNum(price2, 1)} = ${formatVnNum(spent, 1)} nghìn. Tiền thừa = ${paid} − ${formatVnNum(spent, 1)} = ${ans}.`
+                };
+              }
+            },
+            // 22. Quãng đường bánh xe lăn n vòng (CĐ 5 / 6 / 12)
+            {
+              topicIds: [5, 6, 12], level: 3,
+              fn: () => {
+                const dCm = randPick([40, 50, 60, 70]);
+                const turns = randPick([10, 20, 50, 100]);
+                const circM = (dCm / 100) * 3.14;
+                const dist = +(circM * turns).toFixed(2);
+                const ans = `${formatVnNum(dist, 2)} m`;
+                return {
+                  topicId: 5,
+                  difficultyLabel: "Mức 3 (Vận dụng)",
+                  question: `Bánh xe đạp có đường kính ${dCm} cm. Khi bánh xe lăn trên mặt đất đủ ${turns} vòng thì xe đi được quãng đường bao nhiêu mét?`,
+                  choices: mkOpts(ans, [`${formatVnNum(dist * 2, 2)} m`, `${formatVnNum(dist / 10, 2)} m`, `${formatVnNum(dist + 3.14, 2)} m`]),
+                  formula: "Chu vi C = d × 3,14 (đổi cm → m); Quãng đường = C × Số vòng",
+                  explanation: `Chu vi = ${formatVnNum(dCm / 100, 2)} × 3,14 = ${formatVnNum(circM, 3)} m. Sau ${turns} vòng đi được ${ans}.`
+                };
+              }
+            },
+            // 23. Diện tích hình thang biết mối liên hệ đáy & chiều cao (CĐ 5 / 6 / 12)
+            {
+              topicIds: [5, 6, 12], level: 2,
+              fn: () => {
+                const small = randInt(8, 18);
+                const diff = randPick([4, 6, 8, 10]);
+                const big = small + diff;
+                const h = (small + big) / 2;
+                const area = ((small + big) * h) / 2;
+                return {
+                  topicId: 5,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Một hình thang có đáy bé ${small} cm, đáy lớn dài hơn đáy bé ${diff} cm và chiều cao bằng trung bình cộng hai đáy. Diện tích hình thang là:`,
+                  choices: mkOpts(`${formatVnNum(area, 1)} cm²`, [`${formatVnNum(area * 2, 1)} cm²`, `${formatVnNum((small + big) * h / 4, 1)} cm²`, `${formatVnNum(area + 12, 1)} cm²`]),
+                  formula: "S = (a + b) × h : 2; Trung bình cộng hai đáy = (a + b) : 2",
+                  explanation: `Đáy lớn = ${small} + ${diff} = ${big} cm. Chiều cao = (${small} + ${big}) : 2 = ${h} cm. S = (${small} + ${big}) × ${h} : 2 = ${formatVnNum(area, 1)} cm².`
+                };
+              }
+            },
+            // 24. Tổng - Tỉ gắn với chu vi hình chữ nhật (CĐ 7 / 12)
+            {
+              topicIds: [7, 12], level: 3,
+              fn: () => {
+                const rw = randInt(2, 3);
+                const rl = rw + randInt(1, 2);
+                const part = randInt(4, 9);
+                const w = rw * part;
+                const l = rl * part;
+                const perim = 2 * (w + l);
+                const area = w * l;
+                return {
+                  topicId: 7,
+                  difficultyLabel: "Mức 3 (Vận dụng)",
+                  question: `Một khu vườn hình chữ nhật có chu vi ${perim} m, chiều rộng bằng ${rw}/${rl} chiều dài. Diện tích khu vườn đó là:`,
+                  choices: mkOpts(`${area} m²`, [`${area * 2} m²`, `${w + l} m²`, `${area + 24} m²`]),
+                  formula: "Nửa chu vi = Tổng chiều dài và rộng = P : 2; giải bài toán Tổng – Tỉ",
+                  explanation: `Nửa chu vi = ${perim} : 2 = ${w + l} m. Tổng số phần = ${rw + rl}, 1 phần = ${part} m → Rộng ${w} m, Dài ${l} m → S = ${area} m².`
+                };
+              }
+            },
+            // 25. Tìm giá trị gốc 100% khi biết p% (CĐ 7 / 12)
+            {
+              topicIds: [7, 12], level: 2,
+              fn: () => {
+                const pct = randPick([20, 25, 40, 60, 75, 80]);
+                const total = pct === 25 || pct === 75 ? randInt(3, 12) * 20 : randInt(4, 15) * 25;
+                const part = (total * pct) / 100;
+                return {
+                  topicId: 7,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Khối 5 có ${part} học sinh giỏi Toán, chiếm ${pct}% tổng số học sinh cả khối. Hỏi khối 5 có tất cả bao nhiêu học sinh?`,
+                  choices: mkOpts(`${total} học sinh`, [`${Math.round(part * pct / 100)} học sinh`, `${total + 20} học sinh`, `${Math.max(10, total - 15)} học sinh`]),
+                  formula: "Tìm một số biết p% của nó là A: Số đó = A : p × 100",
+                  explanation: `Số học sinh cả khối = ${part} : ${pct} × 100 = ${total} học sinh.`
+                };
+              }
+            },
+            // 26. Quy đổi tổng hợp đơn vị thể tích và Lít (CĐ 8 / 9 / 12)
+            {
+              topicIds: [8, 9, 12], level: 2,
+              fn: () => {
+                const m3 = randPick([0.5, 1.2, 1.5, 2.4, 0.75]);
+                const extraDm3 = randPick([150, 250, 300, 450]);
+                const totalL = Math.round(m3 * 1000 + extraDm3);
+                return {
+                  topicId: 8,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Đổi đơn vị đo: ${formatVnNum(m3, 2)} m³ + ${extraDm3} dm³ = ? lít`,
+                  choices: mkOpts(`${totalL} lít`, [`${Math.round(m3 * 100 + extraDm3)} lít`, `${totalL * 10} lít`, `${Math.max(50, totalL - 100)} lít`]),
+                  formula: "1 m³ = 1 000 dm³ và 1 dm³ = 1 lít",
+                  explanation: `${formatVnNum(m3, 2)} m³ = ${Math.round(m3 * 1000)} dm³. Cộng thêm ${extraDm3} dm³ được ${totalL} dm³ = ${totalL} lít.`
+                };
+              }
+            },
+            // 27. Gấp cạnh hình lập phương (CĐ 9 / 12)
+            {
+              topicIds: [9, 12], level: 3,
+              fn: () => {
+                const k = randPick([2, 3, 4]);
+                const askVol = Math.random() < 0.5;
+                const ans = askVol ? k * k * k : k * k;
+                const wrong1 = askVol ? k * k : k * k * k;
+                return {
+                  topicId: 9,
+                  difficultyLabel: "Mức 3 (Vận dụng)",
+                  question: `Nếu gấp cạnh của một hình lập phương lên ${k} lần thì ${askVol ? "thể tích" : "diện tích toàn phần"} của hình lập phương đó tăng lên bao nhiêu lần?`,
+                  choices: mkOpts(`${ans} lần`, [`${k} lần`, `${wrong1} lần`, `${k * 2 + 1} lần`]),
+                  formula: askVol ? "V = a × a × a → cạnh tăng k lần thì thể tích tăng k × k × k lần" : "Stp = a × a × 6 → cạnh tăng k lần thì diện tích tăng k × k lần",
+                  explanation: askVol
+                    ? `Khi cạnh là a × ${k}, thể tích mới = (${k}a) × (${k}a) × (${k}a) = ${ans} × a³ → tăng ${ans} lần.`
+                    : `Khi cạnh là a × ${k}, diện tích toàn phần mới = (${k}a) × (${k}a) × 6 = ${ans} × (a × a × 6) → tăng ${ans} lần.`
+                };
+              }
+            },
+            // 28. Quy đổi vận tốc & bài toán dòng nước (CĐ 10 / 12)
+            {
+              topicIds: [10, 12], level: 3,
+              fn: () => {
+                if (Math.random() < 0.5) {
+                  const vBoat = randPick([22, 24, 28, 30]);
+                  const vWater = randPick([3, 4, 5, 6]);
+                  const hours = randPick([2, 3]);
+                  const upstream = Math.random() < 0.5;
+                  const speed = upstream ? vBoat - vWater : vBoat + vWater;
+                  const dist = speed * hours;
+                  return {
+                    topicId: 10,
+                    difficultyLabel: "Mức 3 (Vận dụng)",
+                    question: `Vận tốc thực của ca nô là ${vBoat} km/giờ, vận tốc dòng nước là ${vWater} km/giờ. Ca nô đi ${upstream ? "ngược dòng" : "xuôi dòng"} trong ${hours} giờ được quãng đường là:`,
+                    choices: mkOpts(`${dist} km`, [`${(upstream ? vBoat + vWater : vBoat - vWater) * hours} km`, `${vBoat * hours} km`, `${dist + vWater * 2} km`]),
+                    formula: upstream ? "V ngược dòng = V thực − V dòng nước; s = V × t" : "V xuôi dòng = V thực + V dòng nước; s = V × t",
+                    explanation: `Vận tốc ${upstream ? "ngược dòng" : "xuôi dòng"} = ${vBoat} ${upstream ? "−" : "+"} ${vWater} = ${speed} km/giờ. Quãng đường = ${speed} × ${hours} = ${dist} km.`
+                  };
+                }
+                const kmh = randPick([18, 24, 36, 54, 72]);
+                const ms = +(kmh * 1000 / 3600).toFixed(1);
+                return {
+                  topicId: 10,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Một người đi xe máy với vận tốc ${kmh} km/giờ. Đổi vận tốc đó ra đơn vị mét/giây (m/s) ta được:`,
+                  choices: mkOpts(`${formatVnNum(ms, 1)} m/s`, [`${formatVnNum(ms * 2, 1)} m/s`, `${formatVnNum(kmh * 10, 1)} m/s`, `${formatVnNum(ms + 5, 1)} m/s`]),
+                  formula: "Đổi km/giờ → m/giây: Lấy số đo × 1000 : 3600 (tức chia cho 3,6)",
+                  explanation: `${kmh} km/giờ = ${kmh * 1000} m / 3600 giây = ${formatVnNum(ms, 1)} m/s.`
+                };
+              }
             }
           ];
 
+          const recentExtraIndices = [];
+
           function generate(topicId, level) {
-            let pool = GENS.filter((g) => g.topicIds.includes(topicId));
-            if (pool.length === 0) pool = GENS;
-            const lvPool = pool.filter((g) => Math.abs(g.level - Math.min(3, level)) <= 1);
-            const chosen = randPick(lvPool.length > 0 ? lvPool : pool);
-            const q = chosen.fn();
+            let indexedPool = GENS.map((g, idx) => ({ g, idx })).filter((item) => item.g.topicIds.includes(topicId));
+            if (indexedPool.length === 0) indexedPool = GENS.map((g, idx) => ({ g, idx }));
+            const lvPool = indexedPool.filter((item) => Math.abs(item.g.level - Math.min(3, level)) <= 1);
+            const activePool = lvPool.length > 0 ? lvPool : indexedPool;
+            const freshPool = activePool.filter((item) => !recentExtraIndices.includes(item.idx));
+            const chosen = randPick(freshPool.length > 0 ? freshPool : activePool);
+            recentExtraIndices.push(chosen.idx);
+            if (recentExtraIndices.length > 10) recentExtraIndices.shift();
+            const q = chosen.g.fn();
             const cObj = q.choices.find((c) => c.isCorrect);
             return {
               topicId: q.topicId || topicId,
@@ -1849,13 +2211,14 @@
           return { generate };
         })();
 
-        // Lưu lịch sử bền vững qua các lần tải trang (FIFO tối đa 1500 câu)
-        const MAX_HISTORY_SIGS = 1500;
+        // Lưu lịch sử bền vững qua các lần tải trang (FIFO tối đa 3000 câu)
+        const MAX_HISTORY_SIGS = 3000;
         const usedQuestionQueue = [];
         const usedQuestionSigs = new Set();
         const usedCuratedIds = new Set();
         const recentPatterns = [];
         const recentTopics = [];
+        const recentSmartKeys = [];
         let sourceCursor = 0;
 
         function loadHistory() {
@@ -1944,7 +2307,11 @@
           let candidates = SMART_GEN_META.filter((g) => g.topicId === topicId && gens[g.key]);
           if (candidates.length === 0) candidates = SMART_GEN_META.filter((g) => gens[g.key]);
           const matchedLevel = candidates.filter((g) => Math.abs(g.level - Math.min(3, targetLevel)) <= 1);
-          const pick = randPick(matchedLevel.length > 0 ? matchedLevel : candidates);
+          const pool = matchedLevel.length > 0 ? matchedLevel : candidates;
+          const freshPool = pool.filter((g) => !recentSmartKeys.includes(g.key));
+          const pick = randPick(freshPool.length > 0 ? freshPool : pool);
+          recentSmartKeys.push(pick.key);
+          if (recentSmartKeys.length > 10) recentSmartKeys.shift();
           const raw = gens[pick.key]();
           const choices = sanitizeAndEnsureFourOptions(raw.options);
           const correctObj = choices.find((c) => c.isCorrect);
@@ -2075,7 +2442,7 @@
           let fallbackUnique = null;
           let lastResort = null;
 
-          for (let attempt = 0; attempt < 40; attempt++) {
+          for (let attempt = 0; attempt < 48; attempt++) {
             const topicId = randPick(topicPool);
             const src = sources[(sourceCursor + attempt) % sources.length];
 
@@ -2087,7 +2454,7 @@
             const exactSig = normalizeQuestionSig(q.question, q.correctText);
             const patternSig = getPatternSig(q.question);
             const isExactNew = !usedQuestionSigs.has(exactSig);
-            const recentWindow = attempt < 24 ? recentPatterns : recentPatterns.slice(-2);
+            const recentWindow = attempt < 30 ? recentPatterns : recentPatterns.slice(-3);
             const isPatternNew = !recentWindow.includes(patternSig);
 
             if (isExactNew && !fallbackUnique) {
@@ -2117,9 +2484,9 @@
               usedCuratedIds.add(chosen.curatedId);
             }
             recentPatterns.push(patternSig);
-            if (recentPatterns.length > 7) recentPatterns.shift();
+            if (recentPatterns.length > 12) recentPatterns.shift();
             recentTopics.push(chosen.topicId);
-            if (recentTopics.length > 2) recentTopics.shift();
+            if (recentTopics.length > 3) recentTopics.shift();
 
             sourceCursor = (sourceCursor + 1) % Math.max(1, sources.length);
             saveHistory();
@@ -2891,7 +3258,7 @@
         ctx.ellipse(0, 14 - bob * 0.4, 46, 14, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        const id = m.template.id;
+        const id = m.template.visualId || m.template.id;
         const accent = m.template.accent || "#38bdf8";
         if (id === "ice_slime") drawIceSlime(t);
         else if (id === "rune_shroom") drawRuneShroom(t);
@@ -2902,7 +3269,7 @@
         else if (id === "fire_imp") drawFireImp(t);
         else if (id === "sand_scorpion") drawSandScorpion(t);
         else if (id === "stone_golem") drawStoneGolem(t);
-        else if (id === "prism_crab" || id === "circle_octopus" || id === "tower_turtle") drawSeaCreature(t, accent, id);
+        else if (id === "prism_crab" || id === "circle_octopus" || id === "tower_turtle" || id === "sea_creature") drawSeaCreature(t, accent, id);
         else if (id === "trapezoid_knight" || id === "living_cube" || id === "cylinder_bot") drawCubeAndPrism(t, accent, id);
         else if (id === "mirror_witch" || id === "crystal_witch") drawCrystalWitch(t);
         else if (id === "ratio_phantom") drawRatioPhantom(t);
@@ -3812,9 +4179,13 @@
         if (state.totalSolved >= 1) unlockAchievement("first_solve");
         if (state.player.combo >= 5 || state.maxCombo >= 5) unlockAchievement("combo_5");
         if (state.fastBonusCount >= 5) unlockAchievement("fast_5");
-        if (state.totalSolved >= 25) unlockAchievement("solved_25");
+        if (state.totalSolved >= 100) unlockAchievement("solved_100");
         if (state.shopPurchaseCount >= 3) unlockAchievement("shop_3");
-        if (state.player.level >= 5) unlockAchievement("level_5");
+        if (state.player.level >= 10) unlockAchievement("level_10");
+        const clearedStage = state.highestStage - 1;
+        for (let ch = 1; ch <= 10; ch++) {
+          if (clearedStage >= ch * 10) unlockAchievement(`boss_ch${ch}`);
+        }
       }
 
       function getComboMultiplier() {
@@ -3822,11 +4193,11 @@
       }
 
       function getPlayerAttackPower() {
-        return state.player.baseAtk + (state.player.staffLevel - 1) * 8;
+        return state.player.baseAtk + (state.player.staffLevel - 1) * 10;
       }
 
       function getPlayerDefense() {
-        return (state.player.robeLevel - 1) * 2;
+        return (state.player.robeLevel - 1) * 3;
       }
 
       function getCritChance(baseChance) {
@@ -3866,7 +4237,10 @@
 
         if (tpl.isBoss) {
           sound.bossAppear();
-          showBanner(`👑 CẢNH BÁO BOSS Ải ${stageNum}: ${state.monster.name}!`, 3000);
+          showBanner(`👑 CẢNH BÁO ĐẠI BOSS Ải ${stageNum}: ${state.monster.name}!`, 3000);
+        } else if (tpl.isMiniBoss) {
+          sound.bossAppear();
+          showBanner(`⚡ TINH ANH Ải ${stageNum}: ${state.monster.name} xuất hiện!`, 2600);
         } else {
           showBanner(`⚔️ Ải ${stageNum}: ${state.monster.name} xuất hiện!`);
         }
@@ -4511,7 +4885,7 @@
             ...CHAPTERS.map((c) => ({ id: c.id, label: `Ch.${c.id}` }))
           ];
           if (totalShow > MONSTER_ROSTER.length) {
-            tabs.push({ id: "elite", label: "Tinh Anh 31+" });
+            tabs.push({ id: "elite", label: "Tinh Anh 101+" });
           }
 
           tabs.forEach((tab) => {
@@ -4532,11 +4906,23 @@
         }
 
         dom.stagesGrid.innerHTML = "";
+        let lastHeaderKey = null;
         for (let s = 1; s <= totalShow; s++) {
           const tpl = MONSTER_ROSTER[(s - 1) % MONSTER_ROSTER.length];
           const cycle = Math.floor((s - 1) / MONSTER_ROSTER.length);
           const chId = cycle > 0 ? "elite" : tpl.chapter;
           if (selectedStageChapter !== "all" && selectedStageChapter !== chId) continue;
+
+          if (lastHeaderKey !== chId) {
+            lastHeaderKey = chId;
+            const chMeta = CHAPTERS[tpl.chapter - 1];
+            const headerEl = document.createElement("div");
+            headerEl.className = "sm:col-span-2 px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-between text-xs font-black text-cyan-200";
+            headerEl.innerHTML = cycle > 0
+              ? `<span>✨ Chế Độ Tinh Anh (${MONSTER_ROSTER.length + 1}+)</span><span class="text-cyan-300/80">Vô Tận</span>`
+              : `<span>📖 ${chMeta.name} (Ải ${chMeta.range[0]}–${chMeta.range[1]})</span><span class="text-cyan-300/80">${chMeta.badge}</span>`;
+            dom.stagesGrid.appendChild(headerEl);
+          }
 
           const mName = cycle > 0 ? `${tpl.name} +${cycle}` : tpl.name;
           const topicName = TOPIC_META_12[tpl.topicId]?.name || "Toán 5";
@@ -4553,6 +4939,7 @@
             badgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-amber-500/25 border border-amber-300/50 text-[10px] font-black text-amber-200">🔓 Đã mở</span>`;
           }
 
+          const stagePrefix = tpl.isBoss ? "👑 " : tpl.isMiniBoss ? "⚡ " : "";
           const card = document.createElement("button");
           card.type = "button";
           card.disabled = !unlocked;
@@ -4566,7 +4953,7 @@
           card.innerHTML = `
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <span class="font-black text-sm text-white">${tpl.isBoss ? "👑 " : ""}Ải ${s}: ${mName}</span>
+                <span class="font-black text-sm text-white">${stagePrefix}Ải ${s}: ${mName}</span>
               </div>
               <div class="text-[11px] text-slate-300 font-semibold truncate mt-0.5">${topicName}</div>
             </div>
@@ -4602,24 +4989,18 @@
         p.exp += expGain;
         p.shieldActive = false;
 
-        const bossAchMap = {
-          forest_treant: "boss_treant",
-          stone_golem: "boss_golem",
-          solar_phoenix: "boss_phoenix",
-          omega_titan: "boss_titan",
-          frost_wyrm: "boss_wyrm",
-          void_overlord: "boss_overlord"
-        };
-        if (bossAchMap[m.template.id]) unlockAchievement(bossAchMap[m.template.id]);
+        if (m.template.isBoss && m.template.chapter) {
+          unlockAchievement(`boss_ch${m.template.chapter}`);
+        }
 
         let leveledUp = false;
         while (p.exp >= p.expToNext) {
           p.exp -= p.expToNext;
           p.level++;
-          p.expToNext = Math.round(p.expToNext * 1.35);
-          p.maxHp += 22;
+          p.expToNext = Math.round(p.expToNext * 1.11 + 18);
+          p.maxHp += 26;
           p.hp = p.maxHp;
-          p.baseAtk += 5;
+          p.baseAtk += 7;
           leveledUp = true;
         }
         if (!leveledUp) {
@@ -4732,9 +5113,9 @@
       }
 
       /* --- CỬA HÀNG --- */
-      function getStaffCost() { return 40 + (state.player.staffLevel - 1) * 28; }
-      function getRobeCost() { return 40 + (state.player.robeLevel - 1) * 28; }
-      function getRingCost() { return 50 + (state.player.ringLevel - 1) * 35; }
+      function getStaffCost() { return 40 + (state.player.staffLevel - 1) * 32; }
+      function getRobeCost() { return 40 + (state.player.robeLevel - 1) * 32; }
+      function getRingCost() { return 50 + (state.player.ringLevel - 1) * 40; }
       const POTION_COST = 25;
       const HINT_COST = 30;
 
@@ -4814,7 +5195,7 @@
         const staffCost = getStaffCost();
         const robeCost = getRobeCost();
         const ringCost = getRingCost();
-        const ringMaxed = p.ringLevel >= 8;
+        const ringMaxed = p.ringLevel >= 12;
 
         dom.shopGoldText.textContent = p.gold;
         dom.shopStaffLv.textContent = `Cấp ${p.staffLevel}`;
@@ -5139,11 +5520,11 @@
         if (state.player.gold < cost) return;
         state.player.gold -= cost;
         state.player.robeLevel++;
-        state.player.maxHp += 25;
-        state.player.hp = Math.min(state.player.maxHp, state.player.hp + 25);
+        state.player.maxHp += 30;
+        state.player.hp = Math.min(state.player.maxHp, state.player.hp + 30);
         state.shopPurchaseCount++;
         sound.buy();
-        dom.shopMessage.textContent = "✨ Đã nâng cấp Áo Choàng! +25 HP & +2 Giáp!";
+        dom.shopMessage.textContent = "✨ Đã nâng cấp Áo Choàng! +30 HP & +3 Giáp!";
         checkAchievements();
         saveProgress();
         refreshShopUI();
@@ -5152,7 +5533,7 @@
 
       dom.buyRing.addEventListener("click", () => {
         const cost = getRingCost();
-        if (state.player.ringLevel >= 8 || state.player.gold < cost) return;
+        if (state.player.ringLevel >= 12 || state.player.gold < cost) return;
         state.player.gold -= cost;
         state.player.ringLevel++;
         state.shopPurchaseCount++;
