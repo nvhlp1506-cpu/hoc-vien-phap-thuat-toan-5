@@ -1516,6 +1516,42 @@
           evolutions: [
             { name: "Orange Piccolo", img: "./assets/characters/orange_piccolo.webp", flipX: false, cost: 420, reqLevel: 6, badge: "Dragon Ball • Orange" }
           ]
+        },
+        {
+          id: "conan", category: "cartoon", archetype: "wizard", badge: "Hoạt Hình • 3D",
+          name: "Thám Tử Conan",
+          desc: "Giày Siêu Tốc: +12% tỉ lệ chí mạng & +14% ST Cú Sút Sấm Sét",
+          cost: 210, img: "./assets/characters/conan_idle.png", attackImg: "./assets/characters/conan_attack.png",
+          flipX: false, spriteScale: 1.02,
+          robeTop: "#2563eb", robeMid: "#1e3a8a", robeBot: "#0f172a",
+          cape: "#1d4ed8", scarf: "#ef4444", hatTop: "#38bdf8", hatBot: "#1e3a8a", trim: "#ef4444"
+        },
+        {
+          id: "wukong", category: "cartoon", archetype: "wizard", badge: "Hoạt Hình • 3D",
+          name: "Tôn Ngộ Không",
+          desc: "Tề Thiên Đại Thánh: +14% ST mọi phép & +16% ST Tuyệt Chiêu",
+          cost: 240, img: "./assets/characters/wukong_idle.png", attackImg: "./assets/characters/wukong_attack.png",
+          flipX: false, spriteScale: 1.12,
+          robeTop: "#dc2626", robeMid: "#b91c1c", robeBot: "#450a0a",
+          cape: "#facc15", scarf: "#facc15", hatTop: "#facc15", hatBot: "#b45309", trim: "#fde047"
+        },
+        {
+          id: "ben10", category: "cartoon", archetype: "wizard", badge: "Hoạt Hình • 3D",
+          name: "Ben 10",
+          desc: "Đồng Hồ Omnitrix: +6 Giáp, +12% ST mọi phép & +15% ST Tuyệt Chiêu",
+          cost: 230, img: "./assets/characters/ben10_idle.png", attackImg: "./assets/characters/ben10_attack.png", transformImg: "./assets/characters/ben10_diamondhead.png",
+          flipX: false, spriteScale: 1.04,
+          robeTop: "#22c55e", robeMid: "#15803d", robeBot: "#052e16",
+          cape: "#16a34a", scarf: "#4ade80", hatTop: "#2dd4bf", hatBot: "#0f766e", trim: "#4ade80"
+        },
+        {
+          id: "tomjerry", category: "cartoon", archetype: "wizard", badge: "Hoạt Hình • 3D",
+          name: "Tom & Jerry",
+          desc: "Bộ Đôi Tinh Nghịch: +15% Vàng, +12% EXP & +10% chí mạng",
+          cost: 220, img: "./assets/characters/tomjerry_idle.png", attackImg: "./assets/characters/tomjerry_attack.png",
+          flipX: false, spriteScale: 1.12,
+          robeTop: "#64748b", robeMid: "#475569", robeBot: "#1e293b",
+          cape: "#ef4444", scarf: "#facc15", hatTop: "#d97706", hatBot: "#78350f", trim: "#ef4444"
         }
       ];
 
@@ -1528,6 +1564,20 @@
             img.decoding = "async";
             img.src = skin.img;
             CHARACTER_IMAGES[skin.id] = img;
+          }
+          if (skin.attackImg && !CHARACTER_IMAGES[`${skin.id}_attack`]) {
+            const aImg = new Image();
+            aImg.decoding = "async";
+            aImg.onerror = () => { aImg._failed = true; };
+            aImg.src = skin.attackImg;
+            CHARACTER_IMAGES[`${skin.id}_attack`] = aImg;
+          }
+          if (skin.transformImg && !CHARACTER_IMAGES[`${skin.id}_transform`]) {
+            const tImg = new Image();
+            tImg.decoding = "async";
+            tImg.onerror = () => { tImg._failed = true; };
+            tImg.src = skin.transformImg;
+            CHARACTER_IMAGES[`${skin.id}_transform`] = tImg;
           }
           if (Array.isArray(skin.evolutions)) {
             skin.evolutions.forEach((evo, idx) => {
@@ -2848,7 +2898,8 @@
           lungeX: 0,
           hitFlash: 0,
           recoilX: 0,
-          healGlow: 0
+          healGlow: 0,
+          action: null
         },
 
         monster: {
@@ -3142,6 +3193,7 @@
       const particles = [];
       const projectiles = [];
       const beams = [];
+      const specialEffects = [];
       const lightningBolts = [];
       const shockwaves = [];
       const floatingTexts = [];
@@ -3468,6 +3520,10 @@
         else if (skinId === "vegeta") { b.bonusCritChance = 0.1; b.bonusCritMult = 0.15; }
         else if (skinId === "gohan") { b.expMult = 1.15; b.lightningDmgMult = 1.12; }
         else if (skinId === "piccolo") { b.bonusDef = 6; b.healMult = 1.18; }
+        else if (skinId === "conan") { b.bonusCritChance = 0.12; b.lightningDmgMult = 1.14; }
+        else if (skinId === "wukong") { b.allDmgMult = 1.14; b.ultDmgMult = 1.16; }
+        else if (skinId === "ben10") { b.bonusDef = 6; b.allDmgMult = 1.12; b.ultDmgMult = 1.15; }
+        else if (skinId === "tomjerry") { b.goldMult = 1.15; b.expMult = 1.12; b.bonusCritChance = 0.1; }
 
         const evoLevel = getEffectiveSkin(skinId).evoStage;
         if (evoLevel > 0) {
@@ -4186,22 +4242,69 @@
         c.restore();
       }
 
+      function getCharacterAnchor(skin, scale, playerX, groundY, nx, ny) {
+        const act = state.player.action;
+        const offX = (state.player.lungeX || 0) - (state.player.recoilX || 0) + (act && act.offsetX ? act.offsetX : 0);
+        const offY = act && act.offsetY ? act.offsetY : 0;
+        const targetH = 148 * (skin.spriteScale || 1);
+        return {
+          x: playerX + offX + nx * targetH * scale,
+          y: groundY + offY + (14 + ny * targetH) * scale
+        };
+      }
+
+      function drawGoldenCloud(c, x, y, alpha = 1, t = 0) {
+        c.save();
+        c.globalAlpha = Math.max(0, Math.min(1, alpha));
+        c.translate(x, y);
+        const grad = c.createLinearGradient(0, -16, 0, 14);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.5, "#fef08a");
+        grad.addColorStop(1, "#f59e0b");
+        c.shadowColor = "#facc15";
+        c.shadowBlur = 18;
+        c.fillStyle = grad;
+        c.beginPath();
+        c.arc(-26, 2, 13, 0, Math.PI * 2);
+        c.arc(-10, -4, 17, 0, Math.PI * 2);
+        c.arc(10, -5, 18, 0, Math.PI * 2);
+        c.arc(28, 1, 14, 0, Math.PI * 2);
+        c.ellipse(0, 6, 38, 10, 0, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = "#fde047";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(-42 - Math.sin(t * 18) * 5, 5);
+        c.lineTo(-14, 5);
+        c.stroke();
+        c.restore();
+      }
+
       function drawPlayerWizard(x, groundY, scale, t) {
         const p = state.player;
         const skin = getEquippedSkinObj();
-        const bob = Math.sin(t * 3.4) * 5;
-        const drawX = x + p.lungeX - p.recoilX;
-        const drawY = groundY + bob;
+        const act = p.action;
+        const bob = act ? 0 : Math.sin(t * 3.4) * 5;
+        const actOffX = act && act.offsetX ? act.offsetX : 0;
+        const actOffY = act && act.offsetY ? act.offsetY : 0;
+        const drawX = x + p.lungeX - p.recoilX + actOffX;
+        const drawY = groundY + bob + actOffY;
 
         ctx.save();
         ctx.translate(drawX, drawY);
         ctx.scale(scale, scale);
 
-        // Bóng dưới chân
-        ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+        // Bóng dưới chân (cố định trên mặt đất ngay cả khi bay trên Cân Đẩu Vân)
+        const shadowRelY = 14 - bob * 0.4 - actOffY / Math.max(0.2, scale);
+        const airScale = Math.max(0.55, 1 - Math.abs(actOffY) / 190);
+        ctx.fillStyle = `rgba(0, 0, 0, ${(0.4 * airScale).toFixed(2)})`;
         ctx.beginPath();
-        ctx.ellipse(0, 14 - bob * 0.4, 38, 12, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, shadowRelY, 38 * airScale, 12 * airScale, 0, 0, Math.PI * 2);
         ctx.fill();
+
+        if (act && act.cloudAlpha > 0) {
+          drawGoldenCloud(ctx, 0, 8, act.cloudAlpha, t);
+        }
 
         // Hào quang hồi máu hoặc combo
         if (p.healGlow > 0 || p.combo >= 3) {
@@ -4245,21 +4348,69 @@
           ctx.restore();
         }
 
-        const evoImg = CHARACTER_IMAGES[skin.imgKey];
-        const usingPrimaryImg = !!(evoImg && !evoImg._failed && evoImg.complete && evoImg.naturalWidth > 0);
-        const img = usingPrimaryImg ? evoImg : CHARACTER_IMAGES[skin.id];
-        const drawFlipX = usingPrimaryImg ? !!skin.flipX : !!skin.baseFlipX;
+        // Chọn đúng từng tư thế (idle / attack / transform) — chỉ hiện 1 dạng tại mỗi thời điểm
+        let img = null;
+        let drawFlipX = !!skin.baseFlipX;
+        const tfImg = act && act.pose === "transform" ? CHARACTER_IMAGES[`${skin.id}_transform`] : null;
+        const atkImg = act && act.pose === "attack" ? CHARACTER_IMAGES[`${skin.id}_attack`] : null;
+        if (tfImg && !tfImg._failed && tfImg.complete && tfImg.naturalWidth > 0) {
+          img = tfImg;
+          drawFlipX = !!skin.flipX;
+        } else if (atkImg && !atkImg._failed && atkImg.complete && atkImg.naturalWidth > 0) {
+          img = atkImg;
+          drawFlipX = !!skin.flipX;
+        } else {
+          const evoImg = CHARACTER_IMAGES[skin.imgKey];
+          const usingPrimaryImg = !!(evoImg && !evoImg._failed && evoImg.complete && evoImg.naturalWidth > 0);
+          img = usingPrimaryImg ? evoImg : CHARACTER_IMAGES[skin.id];
+          drawFlipX = usingPrimaryImg ? !!skin.flipX : !!skin.baseFlipX;
+        }
+
+        const targetH = 148 * (skin.spriteScale || 1);
         if (img && img.complete && img.naturalWidth > 0) {
-          const breath = Math.sin(t * 3.2) * 0.024;
-          const targetH = 148 * (skin.spriteScale || 1);
+          const breath = act ? 0 : Math.sin(t * 3.2) * 0.024;
           const targetW = targetH * (img.naturalWidth / img.naturalHeight);
           ctx.save();
-          if (p.lungeX > 5) ctx.rotate(0.09);
+          if (!act && p.lungeX > 5) ctx.rotate(0.09);
           ctx.scale((drawFlipX ? -1 : 1) * (1 - breath * 0.45), 1 + breath);
           ctx.drawImage(img, -targetW / 2, 14 - targetH, targetW, targetH);
           ctx.restore();
         } else {
           drawCharacterSprite(ctx, skin, t, p);
+        }
+
+        // Lóe sáng đồng hồ Omnitrix trên cổ tay Ben 10
+        if (act && act.omniWristFlash > 0) {
+          const wx = targetH * 0.048;
+          const wy = 14 - targetH * 0.617;
+          const r = 24 + act.omniWristFlash * 22;
+          ctx.save();
+          const og = ctx.createRadialGradient(wx, wy, 2, wx, wy, r);
+          og.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+          og.addColorStop(0.35, `rgba(74, 222, 128, ${0.85 * act.omniWristFlash})`);
+          og.addColorStop(1, "rgba(34, 197, 94, 0)");
+          ctx.fillStyle = og;
+          ctx.beginPath();
+          ctx.arc(wx, wy, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Vầng sáng biến hình Omnitrix toàn thân khi chuyển Ben <-> Diamondhead
+        if (act && act.omniBodyFlash > 0) {
+          const cy = 14 - targetH * 0.48;
+          const r = 56 + (1 - act.omniBodyFlash) * 44;
+          ctx.save();
+          const bg = ctx.createRadialGradient(0, cy, 6, 0, cy, r);
+          bg.addColorStop(0, `rgba(255, 255, 255, ${0.9 * act.omniBodyFlash})`);
+          bg.addColorStop(0.45, `rgba(74, 222, 128, ${0.78 * act.omniBodyFlash})`);
+          bg.addColorStop(0.78, `rgba(45, 212, 191, ${0.42 * act.omniBodyFlash})`);
+          bg.addColorStop(1, "rgba(34, 197, 94, 0)");
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.arc(0, cy, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
 
         // Lá Chắn Phép (khi dùng Ánh Sáng Hộ Mệnh)
@@ -5065,6 +5216,75 @@
         p.hitFlash = Math.max(0, p.hitFlash - dt * 3.5);
         p.healGlow = Math.max(0, p.healGlow - dt * 1.4);
 
+        if (p.action) {
+          const act = p.action;
+          act.timer += dt;
+          if (act.omniWristFlash > 0) act.omniWristFlash = Math.max(0, act.omniWristFlash - dt * 1.8);
+          if (act.omniBodyFlash > 0) act.omniBodyFlash = Math.max(0, act.omniBodyFlash - dt * 3.2);
+          if (act.moveType === "wukong_cloud") {
+            const pRatio = Math.min(1, act.timer / act.duration);
+            if (pRatio < 0.34) {
+              const e = Math.sin((pRatio / 0.34) * (Math.PI / 2));
+              act.offsetX = act.flightDist * e;
+              act.offsetY = act.liftY * e;
+            } else if (pRatio < 0.64) {
+              act.offsetX = act.flightDist;
+              act.offsetY = act.liftY + Math.sin((pRatio - 0.34) * 24) * 4;
+            } else {
+              const e = Math.cos(((pRatio - 0.64) / 0.36) * (Math.PI / 2));
+              act.offsetX = act.flightDist * e;
+              act.offsetY = act.liftY * e;
+            }
+          } else if (act.moveType === "ben10_diamondhead") {
+            const tt = act.timer;
+            if (tt < 0.34) {
+              act.pose = "attack";
+              act.omniWristFlash = Math.min(1.2, 0.35 + (tt / 0.34) * 0.9);
+            } else if (tt < act.endTransformAt) {
+              if (!act.transformed) {
+                act.transformed = true;
+                act.omniWristFlash = 0;
+                act.omniBodyFlash = 1.0;
+                const posNow = getPositions();
+                spawnShockwave(posNow.playerX, posNow.groundY - 58 * posNow.unitScale, 98, "#4ade80");
+                spawnParticles(posNow.playerX, posNow.groundY - 58 * posNow.unitScale, 32, {
+                  minSpeed: 60, maxSpeed: 220, colors: ["#ffffff", "#4ade80", "#2dd4bf"]
+                });
+              }
+              act.pose = "transform";
+              if (!act.shardsFired && tt >= 0.48) {
+                act.shardsFired = true;
+                if (act.onFireShards) act.onFireShards();
+              }
+            } else {
+              if (!act.detransformed) {
+                act.detransformed = true;
+                act.omniBodyFlash = 0.85;
+              }
+              act.pose = "idle";
+            }
+          }
+          if (act.timer >= act.duration) {
+            p.action = null;
+          }
+        }
+
+        for (let i = specialEffects.length - 1; i >= 0; i--) {
+          const fx = specialEffects[i];
+          fx.age += dt;
+          if (!fx.hitFired && fx.age >= fx.hitAt) {
+            fx.hitFired = true;
+            if (fx.onHit) fx.onHit();
+          }
+          if (fx.secondHitAt && !fx.secondHitFired && fx.age >= fx.secondHitAt) {
+            fx.secondHitFired = true;
+            if (fx.onSecondHit) fx.onSecondHit();
+          }
+          if (fx.age >= fx.duration) {
+            specialEffects.splice(i, 1);
+          }
+        }
+
         m.lungeX += (0 - m.lungeX) * Math.min(1, dt * 9);
         m.recoilX += (0 - m.recoilX) * Math.min(1, dt * 8);
         m.hitFlash = Math.max(0, m.hitFlash - dt * 3.5);
@@ -5292,6 +5512,101 @@
           c.beginPath();
           c.ellipse(0, 0, spR * 1.25, spR * 0.42, -t * 5, 0, Math.PI * 2);
           c.stroke();
+        } else if (shape === "soccer_ball") {
+          const br = pr.isUlt ? r * 1.22 : r * 1.08;
+          // Hào quang điện xanh quanh quả bóng
+          const halo = c.createRadialGradient(0, 0, br * 0.4, 0, 0, br * 2.1);
+          halo.addColorStop(0, "rgba(224, 242, 254, 0.92)");
+          halo.addColorStop(0.5, pr.isUlt ? "rgba(56, 189, 248, 0.65)" : "rgba(56, 189, 248, 0.45)");
+          halo.addColorStop(1, "rgba(14, 165, 233, 0)");
+          c.fillStyle = halo;
+          c.beginPath();
+          c.arc(0, 0, br * 2.1, 0, Math.PI * 2);
+          c.fill();
+
+          // Vòng xoáy cho tuyệt chiêu
+          if (pr.isUlt) {
+            c.strokeStyle = "#7dd3fc";
+            c.lineWidth = 3;
+            c.beginPath();
+            c.ellipse(0, 0, br * 1.65, br * 0.52, t * 18, 0, Math.PI * 2);
+            c.stroke();
+            c.strokeStyle = "#ffffff";
+            c.lineWidth = 2.2;
+            c.beginPath();
+            c.ellipse(0, 0, br * 1.45, br * 0.42, -t * 16, 0, Math.PI * 2);
+            c.stroke();
+          }
+
+          // Bóng đá trắng-đen xoay tròn
+          c.save();
+          c.rotate(t * (pr.isUlt ? 24 : 16));
+          c.fillStyle = "#f8fafc";
+          c.beginPath();
+          c.arc(0, 0, br, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#0f172a";
+          c.lineWidth = 2;
+          c.stroke();
+
+          c.fillStyle = "#0f172a";
+          const drawPent = (px, py, prRad) => {
+            c.beginPath();
+            for (let k = 0; k < 5; k++) {
+              const a = (k * Math.PI * 2) / 5 - Math.PI / 2;
+              const vx = px + Math.cos(a) * prRad;
+              const vy = py + Math.sin(a) * prRad;
+              if (k === 0) c.moveTo(vx, vy);
+              else c.lineTo(vx, vy);
+            }
+            c.closePath();
+            c.fill();
+          };
+          drawPent(0, 0, br * 0.36);
+          for (let k = 0; k < 5; k++) {
+            const a = (k * Math.PI * 2) / 5 - Math.PI / 2;
+            drawPent(Math.cos(a) * br * 0.82, Math.sin(a) * br * 0.82, br * 0.24);
+          }
+          c.restore();
+
+          // Tia điện xanh nảy quanh bóng
+          c.strokeStyle = "#ffffff";
+          c.shadowColor = "#38bdf8";
+          c.shadowBlur = 12;
+          c.lineWidth = 2.2;
+          for (let s = 0; s < 3; s++) {
+            const sa = t * 14 + s * 2.1;
+            c.beginPath();
+            c.moveTo(Math.cos(sa) * br * 0.8, Math.sin(sa) * br * 0.8);
+            c.lineTo(Math.cos(sa + 0.35) * br * 1.45, Math.sin(sa + 0.35) * br * 1.45);
+            c.lineTo(Math.cos(sa + 0.1) * br * 1.85, Math.sin(sa + 0.1) * br * 1.85);
+            c.stroke();
+          }
+        } else if (shape === "crystal_shard") {
+          const ang = Math.atan2(pr.y2 - pr.y1, pr.x2 - pr.x1);
+          c.rotate(ang);
+          const len = r * 1.65;
+          const wid = r * 0.56;
+          c.shadowColor = "#2dd4bf";
+          c.shadowBlur = 16;
+          const cg = c.createLinearGradient(-len, 0, len, 0);
+          cg.addColorStop(0, "#0d9488");
+          cg.addColorStop(0.55, "#2dd4bf");
+          cg.addColorStop(1, "#ccfbf1");
+          c.fillStyle = cg;
+          c.beginPath();
+          c.moveTo(len, 0);
+          c.lineTo(-len * 0.2, -wid);
+          c.lineTo(-len, 0);
+          c.lineTo(-len * 0.2, wid);
+          c.closePath();
+          c.fill();
+          c.strokeStyle = "#ffffff";
+          c.lineWidth = 1.8;
+          c.beginPath();
+          c.moveTo(-len * 0.5, 0);
+          c.lineTo(len * 0.9, 0);
+          c.stroke();
         } else {
           const grad = c.createRadialGradient(0, 0, 2, 0, 0, r * 1.9);
           grad.addColorStop(0, "#ffffff");
@@ -5399,6 +5714,180 @@
         c.restore();
       }
 
+      function renderSpecialEffects(c, t) {
+        if (!specialEffects.length) return;
+        const { groundY, unitScale, playerX, monsterX } = getPositions();
+        const skin = getEquippedSkinObj();
+
+        for (const fx of specialEffects) {
+          c.save();
+          if (fx.type === "wukong_staff") {
+            const p = fx.age / fx.duration;
+            let ext = 0;
+            if (p < 0.34) ext = Math.sin((p / 0.34) * (Math.PI / 2));
+            else if (p < 0.56) ext = 1 + Math.sin(t * 75) * 0.025;
+            else ext = Math.max(0, 1 - (p - 0.56) / 0.44);
+
+            // Đầu gốc gậy luôn giữ chặt trong tay Ngộ Không
+            const hand = getCharacterAnchor(skin, unitScale, playerX, groundY, 0.22, -0.422);
+            const targetTipX = monsterX - 18 * unitScale;
+            const targetTipY = groundY - 56 * unitScale;
+            const curTipX = hand.x + (targetTipX - hand.x) * ext;
+            const curTipY = hand.y + (targetTipY - hand.y) * ext;
+            const ang = Math.atan2(curTipY - hand.y, curTipX - hand.x);
+            const len = Math.max(24 * unitScale, Math.hypot(curTipX - hand.x, curTipY - hand.y));
+            const thick = (fx.empowered ? 13 : 10) * unitScale;
+
+            c.translate(hand.x, hand.y);
+            c.rotate(ang);
+            c.shadowColor = "#facc15";
+            c.shadowBlur = fx.empowered ? 20 : 12;
+            c.fillStyle = "#dc2626";
+            c.fillRect(0, -thick * 0.5, len, thick);
+
+            // Hai đầu bịt vàng kim chuẩn Gậy Như Ý
+            const capLen = Math.min(len * 0.28, 28 * unitScale);
+            const goldGrad = c.createLinearGradient(0, -thick, 0, thick);
+            goldGrad.addColorStop(0, "#fef9c3");
+            goldGrad.addColorStop(0.5, "#facc15");
+            goldGrad.addColorStop(1, "#b45309");
+            c.fillStyle = goldGrad;
+            c.fillRect(-4 * unitScale, -thick * 0.62, capLen, thick * 1.24);
+            c.fillRect(len - capLen, -thick * 0.62, capLen, thick * 1.24);
+
+            c.strokeStyle = "rgba(254, 240, 138, 0.75)";
+            c.lineWidth = 2;
+            c.strokeRect(0, -thick * 0.5, len, thick);
+          } else if (fx.type === "wukong_cloud_sweep") {
+            const p = fx.age / fx.duration;
+            if (p >= 0.30 && p <= 0.72) {
+              const s = (p - 0.30) / 0.42;
+              const hand = getCharacterAnchor(skin, unitScale, playerX, groundY, 0.24, -0.44);
+              const sweepAng = -1.35 + s * 2.7;
+              const staffLen = 112 * unitScale;
+
+              // Vòng cung vàng chói rực rỡ
+              c.save();
+              c.translate(hand.x + 28 * unitScale, hand.y + 8 * unitScale);
+              c.shadowColor = "#facc15";
+              c.shadowBlur = 24;
+              c.strokeStyle = `rgba(250, 204, 21, ${Math.sin(s * Math.PI) * 0.92})`;
+              c.lineWidth = 20 * unitScale;
+              c.lineCap = "round";
+              c.beginPath();
+              c.arc(0, 0, staffLen * 0.92, -1.35, sweepAng);
+              c.stroke();
+
+              c.strokeStyle = `rgba(255, 255, 255, ${Math.sin(s * Math.PI) * 0.9})`;
+              c.lineWidth = 7 * unitScale;
+              c.beginPath();
+              c.arc(0, 0, staffLen * 0.95, Math.max(-1.35, sweepAng - 0.9), sweepAng);
+              c.stroke();
+              c.restore();
+
+              // Gậy Như Ý quét theo vòng cung từ tay Ngộ Không
+              c.translate(hand.x, hand.y);
+              c.rotate(sweepAng);
+              c.shadowColor = "#fde047";
+              c.shadowBlur = 16;
+              c.fillStyle = "#dc2626";
+              c.fillRect(-16 * unitScale, -5.5 * unitScale, staffLen, 11 * unitScale);
+              c.fillStyle = "#facc15";
+              c.fillRect(staffLen - 30 * unitScale, -6.5 * unitScale, 20 * unitScale, 13 * unitScale);
+            }
+          } else if (fx.type === "tomjerry_spring") {
+            const p = fx.age / fx.duration;
+            let ext = 0;
+            if (fx.isUlt) {
+              if (p < 0.22) ext = Math.sin((p / 0.22) * (Math.PI / 2));
+              else if (p < 0.36) ext = 1 - 0.52 * Math.sin(((p - 0.22) / 0.14) * (Math.PI / 2));
+              else if (p < 0.50) ext = 0.48 + 0.52 * Math.sin(((p - 0.36) / 0.14) * (Math.PI / 2));
+              else if (p < 0.62) ext = 1 + Math.sin(t * 60) * 0.03;
+              else ext = Math.max(0, 1 - (p - 0.62) / 0.38);
+            } else {
+              if (p < 0.28) ext = Math.sin((p / 0.28) * (Math.PI / 2));
+              else if (p < 0.46) ext = 1 + Math.sin(t * 50) * 0.03;
+              else ext = Math.max(0, 1 - (p - 0.46) / 0.54);
+            }
+
+            // Miệng hộp rỗng của Tom & Jerry (lò xo luôn nối liền miệng hộp)
+            const mouth = getCharacterAnchor(skin, unitScale, playerX, groundY, 0.345, -0.415);
+            const targetGloveX = monsterX - 24 * unitScale;
+            const targetGloveY = groundY - 56 * unitScale;
+            const gx = mouth.x + (targetGloveX - mouth.x) * ext;
+            const gy = mouth.y + (targetGloveY - mouth.y) * ext;
+
+            const dx = gx - mouth.x;
+            const dy = gy - mouth.y;
+            const dist = Math.max(8, Math.hypot(dx, dy));
+            const ang = Math.atan2(dy, dx);
+
+            c.translate(mouth.x, mouth.y);
+            c.rotate(ang);
+
+            // Vẽ lò xo xoắn thép nối chặt miệng hộp -> găng tay
+            const coils = 13;
+            const coilAmp = Math.max(5 * unitScale, (15 - ext * 5) * unitScale);
+            c.lineCap = "round";
+            c.lineJoin = "round";
+            c.strokeStyle = "#475569";
+            c.lineWidth = 6 * unitScale;
+            c.beginPath();
+            c.moveTo(0, 0);
+            for (let i = 1; i <= coils; i++) {
+              const px = (i / (coils + 1)) * dist;
+              const py = (i % 2 === 0 ? 1 : -1) * coilAmp;
+              c.lineTo(px, py);
+            }
+            c.lineTo(dist, 0);
+            c.stroke();
+
+            c.strokeStyle = "#e2e8f0";
+            c.lineWidth = 2.6 * unitScale;
+            c.stroke();
+
+            // Găng tay đấm bốc đỏ bóng 3D ở đầu lò xo
+            if (ext > 0.03) {
+              const gScale = (fx.isUlt ? 1.32 : fx.empowered ? 1.16 : 1.0) * unitScale;
+              c.save();
+              c.translate(dist, 0);
+              c.scale(gScale, gScale);
+              c.shadowColor = "rgba(239, 68, 68, 0.65)";
+              c.shadowBlur = 14;
+              // Cổ tay găng trắng/vàng
+              c.fillStyle = "#f8fafc";
+              c.beginPath();
+              c.roundRect(-14, -13, 12, 26, 4);
+              c.fill();
+              // Thân găng đỏ bóng
+              const gg = c.createRadialGradient(8, -6, 3, 6, 0, 24);
+              gg.addColorStop(0, "#fca5a5");
+              gg.addColorStop(0.4, "#ef4444");
+              gg.addColorStop(1, "#991b1b");
+              c.fillStyle = gg;
+              c.beginPath();
+              c.ellipse(10, 0, 21, 18, 0, 0, Math.PI * 2);
+              c.fill();
+              c.strokeStyle = "#7f1d1d";
+              c.lineWidth = 2;
+              c.stroke();
+              // Ngón cái găng tay
+              c.beginPath();
+              c.ellipse(2, -14, 9, 6, -0.3, 0, Math.PI * 2);
+              c.fill();
+              c.stroke();
+              // Điểm sáng bóng 3D
+              c.fillStyle = "rgba(255,255,255,0.45)";
+              c.beginPath();
+              c.ellipse(14, -7, 7, 3.5, -0.25, 0, Math.PI * 2);
+              c.fill();
+              c.restore();
+            }
+          }
+          c.restore();
+        }
+      }
+
       function renderFrame() {
         ctx.save();
         if (screenShake > 0) {
@@ -5424,6 +5913,8 @@
         for (const pr of projectiles) {
           renderProjectile(ctx, pr, elapsedTime);
         }
+
+        renderSpecialEffects(ctx, elapsedTime);
 
         for (const b of beams) {
           renderBeam(ctx, b, elapsedTime);
@@ -5545,6 +6036,8 @@
       }
 
       function spawnStageMonster(stageNum) {
+        state.player.action = null;
+        specialEffects.length = 0;
         const idx = (stageNum - 1) % MONSTER_ROSTER.length;
         const cycle = Math.floor((stageNum - 1) / MONSTER_ROSTER.length);
         const tpl = MONSTER_ROSTER[idx];
@@ -5814,6 +6307,30 @@
           lightning: { icon: "🌀", name: "Ma Quán Quang Sát Pháo", shout: "MA QUÁN QUANG SÁT PHÁO!!", vfx: "spiral_beam", coreColor: "#fef08a", outerColor: "#ca8a04", ringColor: "#c084fc", trailColors: ["#fef08a", "#c084fc", "#ffffff"], width: 26, spiral: true, electric: true },
           heal: { icon: "💚", name: "Tái Sinh Namek", shout: "TÁI SINH NAMEK!", vfx: "heal", coreColor: "#4ade80", outerColor: "#15803d", ringColor: "#bbf7d0", trailColors: ["#bbf7d0", "#4ade80", "#ffffff"] },
           ultimate: { icon: "☄️", name: "Lựu Đạn Địa Ngục!", shout: "LỰU ĐẠN ĐỊA NGỤC!!", vfx: "volley", shape: "orb", coreColor: "#facc15", outerColor: "#ea580c", ringColor: "#fef08a", trailColors: ["#fef08a", "#fb923c", "#4ade80", "#ffffff"], count: 8 }
+        },
+        conan: {
+          fire: { icon: "⚽", name: "Cú Sút Bóng Xoáy", shout: "CÚ SÚT BÓNG XOÁY!!", vfx: "conan_kick", coreColor: "#38bdf8", outerColor: "#0284c7", ringColor: "#e0f2fe", trailColors: ["#e0f2fe", "#38bdf8", "#0ea5e9", "#ffffff"] },
+          lightning: { icon: "⚡", name: "Cú Sút Sấm Sét", shout: "CÚ SÚT SẤM SÉT!!", vfx: "conan_kick", empowered: true, coreColor: "#38bdf8", outerColor: "#1d4ed8", ringColor: "#bae6fd", trailColors: ["#ffffff", "#7dd3fc", "#38bdf8", "#2563eb"] },
+          heal: { icon: "🕶️", name: "Suy Luận Phòng Thủ", shout: "SỰ THẬT CHỈ CÓ MỘT!", vfx: "heal", coreColor: "#38bdf8", outerColor: "#1d4ed8", ringColor: "#fde047", trailColors: ["#bae6fd", "#38bdf8", "#fde047", "#ffffff"] },
+          ultimate: { icon: "🌩️", name: "Siêu Sút Lôi Đình", shout: "SIÊU CÚ SÚT SẤM SÉT!!", vfx: "conan_kick_ult", coreColor: "#38bdf8", outerColor: "#1e40af", ringColor: "#ffffff", trailColors: ["#ffffff", "#e0f2fe", "#38bdf8", "#60a5fa"] }
+        },
+        wukong: {
+          fire: { icon: "🥢", name: "Gậy Như Ý", shout: "GẬY NHƯ Ý — PHÓNG TO!!", vfx: "wukong_staff", coreColor: "#facc15", outerColor: "#dc2626", ringColor: "#fef08a", trailColors: ["#fef08a", "#facc15", "#f97316", "#ffffff"] },
+          lightning: { icon: "🔥", name: "Kim Cô Chấn Thiên", shout: "NHƯ Ý KIM CÔ BỔNG!!", vfx: "wukong_staff", empowered: true, coreColor: "#fde047", outerColor: "#ea580c", ringColor: "#ffffff", trailColors: ["#ffffff", "#fef08a", "#facc15", "#ef4444"] },
+          heal: { icon: "🍑", name: "Đào Tiên Hộ Thể", shout: "ĐÀO TIÊN BẤT HOẠI!", vfx: "heal", coreColor: "#fb7185", outerColor: "#f59e0b", ringColor: "#fef08a", trailColors: ["#fda4af", "#fde047", "#4ade80", "#ffffff"] },
+          ultimate: { icon: "☁️", name: "Cân Đẩu Vân", shout: "CÂN ĐẨU VÂN — QUÉT THIÊN CUNG!!", vfx: "wukong_cloud_ult", coreColor: "#facc15", outerColor: "#ea580c", ringColor: "#fef9c3", trailColors: ["#ffffff", "#fef08a", "#facc15", "#fb923c"] }
+        },
+        ben10: {
+          fire: { icon: "⌚", name: "Xung Omnitrix", shout: "OMNITRIX KHỞI ĐỘNG!!", vfx: "ben10_pulse", coreColor: "#4ade80", outerColor: "#15803d", ringColor: "#bbf7d0", trailColors: ["#bbf7d0", "#4ade80", "#22c55e", "#ffffff"] },
+          lightning: { icon: "💎", name: "Mưa Tinh Thể Xanh", shout: "DIAMONDHEAD — PHÓNG TINH THỂ!!", vfx: "ben10_diamondhead", coreColor: "#2dd4bf", outerColor: "#0d9488", ringColor: "#99f6e4", trailColors: ["#ccfbf1", "#2dd4bf", "#06b6d4", "#4ade80"] },
+          heal: { icon: "🛡️", name: "Khiên Pha Lê Omnitrix", shout: "LÁ CHẮN PHA LÊ!", vfx: "heal", coreColor: "#2dd4bf", outerColor: "#16a34a", ringColor: "#99f6e4", trailColors: ["#99f6e4", "#2dd4bf", "#4ade80", "#ffffff"] },
+          ultimate: { icon: "💠", name: "Biến Hình Diamondhead", shout: "BIẾN HÌNH DIAMONDHEAD!!", vfx: "ben10_diamondhead_ult", coreColor: "#2dd4bf", outerColor: "#0f766e", ringColor: "#a7f3d0", trailColors: ["#ffffff", "#99f6e4", "#2dd4bf", "#4ade80"] }
+        },
+        tomjerry: {
+          fire: { icon: "🥊", name: "Cú Bật Lò Xo", shout: "JERRY, BẤM NÚT!!", vfx: "tomjerry_spring", coreColor: "#ef4444", outerColor: "#b91c1c", ringColor: "#fde047", trailColors: ["#fde047", "#f87171", "#ef4444", "#ffffff"] },
+          lightning: { icon: "💥", name: "Găng Đỏ Siêu Tốc", shout: "CÚ BẬT LÒ XO CỰC ĐẠI!!", vfx: "tomjerry_spring", empowered: true, coreColor: "#ef4444", outerColor: "#991b1b", ringColor: "#fef08a", trailColors: ["#fef08a", "#fb923c", "#ef4444", "#ffffff"] },
+          heal: { icon: "🧀", name: "Phô Mai Tăng Lực", shout: "PHÔ MAI HỒI SỨC!", vfx: "heal", coreColor: "#facc15", outerColor: "#d97706", ringColor: "#fef9c3", trailColors: ["#fef08a", "#facc15", "#ffffff"] },
+          ultimate: { icon: "🎪", name: "Đại Bác Lò Xo", shout: "CÚ BẬT LÒ XO LIÊN HOÀN!!", vfx: "tomjerry_spring_ult", coreColor: "#ef4444", outerColor: "#991b1b", ringColor: "#fef08a", trailColors: ["#fef08a", "#facc15", "#ef4444", "#ffffff"] }
         }
       };
 
@@ -6057,9 +6574,19 @@
           spawnFloatingText(playerX, groundY - 96, `+${regen} HP (Hệ Cỏ)`, "#4ade80", 0.92);
         }
 
-        p.lungeX = 34;
+        const skin = getEquippedSkinObj();
+        const customPoseVfx = new Set([
+          "conan_kick", "conan_kick_ult",
+          "wukong_staff", "wukong_cloud_ult",
+          "ben10_pulse", "ben10_diamondhead", "ben10_diamondhead_ult",
+          "tomjerry_spring", "tomjerry_spring_ult"
+        ]);
+        if (!customPoseVfx.has(move.vfx)) {
+          p.lungeX = 34;
+        }
 
         if (skillKey === "heal") {
+          p.action = null;
           sound.castHeal();
           const healAmt = Math.round((28 + p.level * 9) * sb.healMult * (isFastBonus ? 1.25 : 1));
           p.hp = Math.min(p.maxHp, p.hp + healAmt);
@@ -6127,7 +6654,187 @@
           applyMonsterDamage(dmg, hx, hy, isCrit, isFastBonus, move.trailColors, subHit);
         };
 
-        if (move.vfx === "beam" || move.vfx === "spiral_beam") {
+        if (move.vfx === "conan_kick" || move.vfx === "conan_kick_ult") {
+          const isKickUlt = move.vfx === "conan_kick_ult";
+          p.action = { pose: "attack", timer: 0, duration: isKickUlt ? 0.92 : 0.72 };
+          const shoe = getCharacterAnchor(skin, unitScale, playerX, groundY, 0.38, -0.37);
+          spawnShockwave(shoe.x, shoe.y, isKickUlt ? 64 : 44, "#38bdf8");
+          spawnParticles(shoe.x, shoe.y, 16, { minSpeed: 40, maxSpeed: 150, colors: move.trailColors });
+          setTimeout(() => {
+            const kickPos = getCharacterAnchor(skin, unitScale, playerX, groundY, 0.38, -0.37);
+            sound.castLightning();
+            projectiles.push({
+              x1: kickPos.x, y1: kickPos.y, x2: targetX, y2: targetY,
+              x: kickPos.x, y: kickPos.y,
+              progress: 0, duration: isKickUlt ? 0.44 : 0.36, arcHeight: isKickUlt ? 16 : 22,
+              radius: isKickUlt ? 24 : 18,
+              shape: "soccer_ball",
+              isUlt: isKickUlt,
+              coreColor: move.coreColor,
+              outerColor: move.outerColor,
+              ringColor: move.ringColor,
+              trailColors: move.trailColors,
+              trailCount: isKickUlt ? 8 : 5,
+              onHit: (hx, hy) => {
+                screenFlashColor = "#7dd3fc";
+                screenFlashAlpha = isKickUlt ? 0.48 : 0.24;
+                spawnLightningBolt(hx, hy - 95, hx, hy, "#38bdf8");
+                spawnShockwave(hx, hy, isKickUlt ? 155 : 88, "#38bdf8");
+                if (isKickUlt) spawnShockwave(hx, hy, 200, "#ffffff");
+                handleImpact(hx, hy);
+              }
+            });
+          }, 95);
+        } else if (move.vfx === "wukong_staff") {
+          p.action = { pose: "attack", timer: 0, duration: 0.78 };
+          specialEffects.push({
+            type: "wukong_staff",
+            empowered: !!move.empowered,
+            age: 0,
+            duration: 0.74,
+            hitAt: 0.25,
+            hitFired: false,
+            onHit: () => {
+              spawnParticles(targetX, targetY, 34, { minSpeed: 70, maxSpeed: 240, colors: move.trailColors });
+              spawnShockwave(targetX, targetY, move.empowered ? 115 : 82, "#facc15");
+              handleImpact(targetX, targetY);
+            }
+          });
+        } else if (move.vfx === "wukong_cloud_ult") {
+          const flightDist = Math.max(40, monsterX - playerX - 96 * unitScale);
+          p.action = {
+            pose: "attack",
+            moveType: "wukong_cloud",
+            timer: 0,
+            duration: 1.24,
+            cloudAlpha: 1,
+            offsetX: 0,
+            offsetY: 0,
+            flightDist,
+            liftY: -54 * unitScale
+          };
+          specialEffects.push({
+            type: "wukong_cloud_sweep",
+            age: 0,
+            duration: 1.22,
+            hitAt: 0.56,
+            hitFired: false,
+            onHit: () => {
+              screenFlashColor = "#fef08a";
+              screenFlashAlpha = 0.5;
+              spawnShockwave(targetX, targetY, 175, "#facc15");
+              spawnParticles(targetX, targetY, 70, { minSpeed: 90, maxSpeed: 340, colors: move.trailColors });
+              handleImpact(targetX, targetY);
+            }
+          });
+        } else if (move.vfx === "ben10_pulse") {
+          p.action = { pose: "attack", timer: 0, duration: 0.68, omniWristFlash: 1.0 };
+          const wrist = getCharacterAnchor(skin, unitScale, playerX, groundY, 0.048, -0.617);
+          spawnShockwave(wrist.x, wrist.y, 48, "#4ade80");
+          setTimeout(() => {
+            const count = 4;
+            for (let k = 0; k < count; k++) {
+              const isLast = k === count - 1;
+              setTimeout(() => {
+                const wPos = getCharacterAnchor(skin, unitScale, playerX, groundY, 0.048, -0.617);
+                projectiles.push({
+                  x1: wPos.x, y1: wPos.y, x2: targetX, y2: targetY + (Math.random() - 0.5) * 26,
+                  x: wPos.x, y: wPos.y,
+                  progress: 0, duration: 0.34, arcHeight: 14,
+                  radius: 14,
+                  shape: "orb",
+                  coreColor: "#4ade80",
+                  outerColor: "#15803d",
+                  ringColor: "#bbf7d0",
+                  trailColors: move.trailColors,
+                  trailCount: 4,
+                  onHit: (hx, hy) => {
+                    spawnParticles(hx, hy, 14, { minSpeed: 40, maxSpeed: 180, colors: move.trailColors });
+                    if (isLast) handleImpact(targetX, targetY);
+                  }
+                });
+              }, k * 65);
+            }
+          }, 110);
+        } else if (move.vfx === "ben10_diamondhead" || move.vfx === "ben10_diamondhead_ult") {
+          const isDhUlt = move.vfx === "ben10_diamondhead_ult";
+          const shardCount = isDhUlt ? 11 : 6;
+          p.action = {
+            pose: "attack",
+            moveType: "ben10_diamondhead",
+            timer: 0,
+            duration: isDhUlt ? 1.44 : 1.24,
+            endTransformAt: isDhUlt ? 1.32 : 1.12,
+            omniWristFlash: 0.5,
+            omniBodyFlash: 0,
+            transformed: false,
+            shardsFired: false,
+            detransformed: false,
+            onFireShards: () => {
+              sound.castLightning();
+              const armTip = getCharacterAnchor(skin, unitScale, playerX, groundY, 0.40, -0.75);
+              spawnShockwave(armTip.x, armTip.y, isDhUlt ? 72 : 48, "#2dd4bf");
+              for (let k = 0; k < shardCount; k++) {
+                const isLast = k === shardCount - 1;
+                const spreadY = (k - (shardCount - 1) / 2) * (isDhUlt ? 11 : 13) * unitScale;
+                setTimeout(() => {
+                  const orig = getCharacterAnchor(skin, unitScale, playerX, groundY, 0.40, -0.75);
+                  projectiles.push({
+                    x1: orig.x, y1: orig.y,
+                    x2: targetX + (Math.random() - 0.5) * 18, y2: targetY + spreadY * 0.45,
+                    x: orig.x, y: orig.y,
+                    progress: 0, duration: isDhUlt ? 0.36 : 0.32, arcHeight: 6,
+                    radius: isDhUlt ? 17 : 13,
+                    shape: "crystal_shard",
+                    coreColor: "#2dd4bf",
+                    outerColor: "#0d9488",
+                    ringColor: "#99f6e4",
+                    trailColors: move.trailColors,
+                    trailCount: 3,
+                    onHit: (hx, hy) => {
+                      spawnParticles(hx, hy, 14, { minSpeed: 60, maxSpeed: 210, colors: move.trailColors });
+                      if (isLast) handleImpact(targetX, targetY);
+                    }
+                  });
+                }, k * 42);
+              }
+            }
+          };
+        } else if (move.vfx === "tomjerry_spring" || move.vfx === "tomjerry_spring_ult") {
+          const isTjUlt = move.vfx === "tomjerry_spring_ult";
+          p.action = { pose: "attack", timer: 0, duration: isTjUlt ? 0.96 : 0.78 };
+          specialEffects.push({
+            type: "tomjerry_spring",
+            empowered: !!move.empowered,
+            isUlt: isTjUlt,
+            age: 0,
+            duration: isTjUlt ? 0.94 : 0.76,
+            hitAt: isTjUlt ? 0.21 : 0.22,
+            secondHitAt: isTjUlt ? 0.47 : 0,
+            hitFired: false,
+            secondHitFired: false,
+            onSecondHit: () => {
+              sound.hit(true);
+              spawnParticles(targetX, targetY, 32, { minSpeed: 90, maxSpeed: 260, colors: move.trailColors });
+              spawnShockwave(targetX, targetY, 120, "#ef4444");
+              handleImpact(targetX, targetY);
+            },
+            onHit: () => {
+              if (isTjUlt) {
+                sound.hit(false);
+                m.hitFlash = 0.85;
+                m.recoilX = 16;
+                spawnParticles(targetX, targetY, 22, { minSpeed: 70, maxSpeed: 210, colors: move.trailColors });
+                spawnShockwave(targetX, targetY, 75, "#facc15");
+                spawnFloatingText(targetX, targetY - 26, "BỐP!", "#fde047", 0.95);
+              } else {
+                spawnParticles(targetX, targetY, 32, { minSpeed: 80, maxSpeed: 240, colors: move.trailColors });
+                spawnShockwave(targetX, targetY, move.empowered ? 110 : 80, "#ef4444");
+                handleImpact(targetX, targetY);
+              }
+            }
+          });
+        } else if (move.vfx === "beam" || move.vfx === "spiral_beam") {
           spawnEnergyBeam({
             x1: startX, y1: startY - 6, x2: targetX, y2: targetY,
             chargeDur: isUlt ? 0.24 : 0.16,
@@ -6788,6 +7495,8 @@
             btn.textContent = "Chọn ngay";
             btn.addEventListener("click", () => {
               state.equippedSkin = skin.id;
+              state.player.action = null;
+              specialEffects.length = 0;
               sound.buy();
               dom.shopMessage.textContent = `✨ Đã chọn nhân vật ${getEffectiveSkin(skin.id).name}!`;
               saveProgress();
