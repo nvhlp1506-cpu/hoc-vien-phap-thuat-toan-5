@@ -8,4 +8,4 @@ Web Game nhập vai đấu phép thuật ôn luyện **Toán lớp 5 (Chương t
 - Tích hợp trọn bộ **5 kho đề Toán lớp 5 GDPT 2018** bao phủ **12 Chủ đề** (Học kì 1 & Học kì 2) cùng **28 dạng bài mở rộng tham số hóa** và cơ chế chống trùng lặp **3.000 câu** bền vững.
 - 3 mức độ thử thách (**Dễ**, **Trung bình**, **Khó**) cùng bộ lọc theo Học kì hoặc từng Chủ đề 1–12.
 - **100 cửa ải chia thành 10 Chương** (gồm **10 Đại Boss** ở Ải 10, 20, ..., 100, **10 Quái Tinh Anh** ở Ải 5, 15, ..., 95 và chế độ Tinh Anh +N từ Ải 101 trở đi), hỗ trợ **Thoát màn** & **Bản đồ Chọn màn theo Chương**.
-- **Cửa Hàng 12 Nhân Vật** gồm 3 Pháp Sư Học Viện, **Doraemon**, **Hello Kitty** và **7 Pokémon** (**Pikachu, Charmander, Squirtle, Bulbasaur, Eevee, Jigglypuff, Gengar**) với tạo hình vector riêng cùng kỹ năng nội tại đa dạng.
+- **Cửa Hàng 12 Nhân Vật đồ họa 3D chuẩn phim hoạt hình** (`assets/characters/`) gồm 3 Pháp Sư Học Viện, **Doraemon**, **Hello Kitty** và **7 Pokémon** (**Pikachu, Charmander, Squirtle, Bulbasaur, Eevee, Jigglypuff, Gengar**) với tạo hình 3D sống động cùng kỹ năng nội tại riêng.
