@@ -1518,6 +1518,58 @@
           ]
         },
         {
+          id: "trunks", category: "dragonball", archetype: "wizard", badge: "Dragon Ball",
+          name: "Future Trunks",
+          desc: "Kiếm Sĩ Tương Lai: +12% tỉ lệ chí mạng & +14% ST Cầu Lửa",
+          cost: 220, img: "./assets/characters/trunks.webp", flipX: false, spriteScale: 1.08,
+          robeTop: "#6366f1", robeMid: "#4338ca", robeBot: "#1e1b4b",
+          cape: "#38bdf8", scarf: "#ef4444", hatTop: "#facc15", hatBot: "#ca8a04", trim: "#fde047",
+          evolutions: [
+            { name: "Trunks Siêu Cuồng Nộ", img: "./assets/characters/trunks_rage.webp", flipX: false, cost: 390, reqLevel: 5, badge: "Dragon Ball • Rage" }
+          ]
+        },
+        {
+          id: "frieza", category: "dragonball", archetype: "wizard", badge: "Dragon Ball",
+          name: "Frieza (Fide)",
+          desc: "Đại Đế Vũ Trụ: +15% ST chí mạng & +12% Vàng mỗi trận",
+          cost: 230, img: "./assets/characters/frieza.webp", flipX: true, spriteScale: 1.06,
+          robeTop: "#a855f7", robeMid: "#6b21a8", robeBot: "#1e1b4b",
+          cape: "#f8fafc", scarf: "#e879f9", hatTop: "#facc15", hatBot: "#ca8a04", trim: "#f0abfc",
+          evolutions: [
+            { name: "Golden Frieza", img: "./assets/characters/golden_frieza.webp", flipX: true, cost: 440, reqLevel: 6, badge: "Dragon Ball • Golden" }
+          ]
+        },
+        {
+          id: "broly", category: "dragonball", archetype: "wizard", badge: "Dragon Ball",
+          name: "Broly",
+          desc: "Saiyan Huyền Thoại: +15% ST mọi phép & +5 Giáp cố định",
+          cost: 250, img: "./assets/characters/broly.webp", flipX: false, spriteScale: 1.12,
+          robeTop: "#22c55e", robeMid: "#15803d", robeBot: "#3b0764",
+          cape: "#7c3aed", scarf: "#4ade80", hatTop: "#a3e635", hatBot: "#16a34a", trim: "#bef264",
+          evolutions: [
+            { name: "Broly Siêu Saiyan Huyền Thoại", img: "./assets/characters/broly_lssj.webp", flipX: false, cost: 480, reqLevel: 7, badge: "Dragon Ball • LSSJ" }
+          ]
+        },
+        {
+          id: "gogeta", category: "dragonball", archetype: "wizard", badge: "Dragon Ball",
+          name: "Gogeta",
+          desc: "Chiến Binh Hợp Thể: +14% ST mọi phép & +18% ST Tuyệt Chiêu",
+          cost: 270, img: "./assets/characters/gogeta.webp", flipX: false, spriteScale: 1.08,
+          robeTop: "#38bdf8", robeMid: "#1d4ed8", robeBot: "#0f172a",
+          cape: "#facc15", scarf: "#38bdf8", hatTop: "#facc15", hatBot: "#0284c7", trim: "#fde047",
+          evolutions: [
+            { name: "Gogeta Super Saiyan Blue", img: "./assets/characters/gogeta_ssb.webp", flipX: false, cost: 520, reqLevel: 7, badge: "Dragon Ball • SSB" }
+          ]
+        },
+        {
+          id: "beerus", category: "dragonball", archetype: "wizard", badge: "Dragon Ball • Thần",
+          name: "Thần Hủy Diệt Beerus",
+          desc: "Thần Hủy Diệt: +16% ST mọi phép, +10% chí mạng & +15% EXP",
+          cost: 300, img: "./assets/characters/beerus.webp", flipX: true, spriteScale: 1.1,
+          robeTop: "#9333ea", robeMid: "#581c87", robeBot: "#0f172a",
+          cape: "#38bdf8", scarf: "#facc15", hatTop: "#a855f7", hatBot: "#4c1d95", trim: "#fde047"
+        },
+        {
           id: "conan", category: "cartoon", archetype: "wizard", badge: "Hoạt Hình • 3D",
           name: "Thám Tử Conan",
           desc: "Giày Siêu Tốc: +12% tỉ lệ chí mạng & +14% ST Cú Sút Sấm Sét",
@@ -3524,6 +3576,11 @@
         else if (skinId === "wukong") { b.allDmgMult = 1.14; b.ultDmgMult = 1.16; }
         else if (skinId === "ben10") { b.bonusDef = 6; b.allDmgMult = 1.12; b.ultDmgMult = 1.15; }
         else if (skinId === "tomjerry") { b.goldMult = 1.15; b.expMult = 1.12; b.bonusCritChance = 0.1; }
+        else if (skinId === "trunks") { b.bonusCritChance = 0.12; b.fireDmgMult = 1.14; }
+        else if (skinId === "frieza") { b.bonusCritMult = 0.15; b.goldMult = 1.12; }
+        else if (skinId === "broly") { b.allDmgMult = 1.15; b.bonusDef = 5; }
+        else if (skinId === "gogeta") { b.allDmgMult = 1.14; b.ultDmgMult = 1.18; }
+        else if (skinId === "beerus") { b.allDmgMult = 1.16; b.bonusCritChance = 0.1; b.expMult = 1.15; }
 
         const evoLevel = getEffectiveSkin(skinId).evoStage;
         if (evoLevel > 0) {
@@ -5607,6 +5664,24 @@
           c.moveTo(-len * 0.5, 0);
           c.lineTo(len * 0.9, 0);
           c.stroke();
+        } else if (shape === "energy_disc") {
+          const dr = r * 1.38;
+          c.rotate(t * 22);
+          c.shadowColor = pr.outerColor || pr.coreColor;
+          c.shadowBlur = 18;
+          const dg = c.createRadialGradient(0, 0, dr * 0.25, 0, 0, dr * 1.1);
+          dg.addColorStop(0, "#ffffff");
+          dg.addColorStop(0.55, pr.coreColor || "#e879f9");
+          dg.addColorStop(1, pr.outerColor || "#a855f7");
+          c.fillStyle = dg;
+          c.beginPath();
+          c.ellipse(0, 0, dr, dr * 0.36, 0, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = pr.ringColor || "#ffffff";
+          c.lineWidth = 2.4;
+          c.beginPath();
+          c.ellipse(0, 0, dr * 1.12, dr * 0.42, 0, 0, Math.PI * 2);
+          c.stroke();
         } else {
           const grad = c.createRadialGradient(0, 0, 2, 0, 0, r * 1.9);
           grad.addColorStop(0, "#ffffff");
@@ -6331,6 +6406,36 @@
           lightning: { icon: "💥", name: "Găng Đỏ Siêu Tốc", shout: "CÚ BẬT LÒ XO CỰC ĐẠI!!", vfx: "tomjerry_spring", empowered: true, coreColor: "#ef4444", outerColor: "#991b1b", ringColor: "#fef08a", trailColors: ["#fef08a", "#fb923c", "#ef4444", "#ffffff"] },
           heal: { icon: "🧀", name: "Phô Mai Tăng Lực", shout: "PHÔ MAI HỒI SỨC!", vfx: "heal", coreColor: "#facc15", outerColor: "#d97706", ringColor: "#fef9c3", trailColors: ["#fef08a", "#facc15", "#ffffff"] },
           ultimate: { icon: "🎪", name: "Đại Bác Lò Xo", shout: "CÚ BẬT LÒ XO LIÊN HOÀN!!", vfx: "tomjerry_spring_ult", coreColor: "#ef4444", outerColor: "#991b1b", ringColor: "#fef08a", trailColors: ["#fef08a", "#facc15", "#ef4444", "#ffffff"] }
+        },
+        trunks: {
+          fire: { icon: "⚔️", name: "Kiếm Quang Xé Gió", shout: "KIẾM QUANG XÉ GIÓ!!", vfx: "volley", shape: "energy_disc", coreColor: "#38bdf8", outerColor: "#facc15", ringColor: "#e0f2fe", trailColors: ["#fef08a", "#38bdf8", "#ffffff"] },
+          lightning: { icon: "🔥", name: "Hỏa Diễm Công", shout: "BURNING ATTACK!!", vfx: "beam", coreColor: "#fef9c3", outerColor: "#f59e0b", ringColor: "#38bdf8", trailColors: ["#fef08a", "#fb923c", "#38bdf8", "#ffffff"], width: 34, electric: true },
+          heal: { icon: "🛡️", name: "Ý Chí Tương Lai", shout: "Ý CHÍ TƯƠNG LAI!", vfx: "heal", coreColor: "#38bdf8", outerColor: "#eab308", ringColor: "#fef08a", trailColors: ["#bae6fd", "#fde047", "#ffffff"] },
+          ultimate: { icon: "⚡", name: "Lưỡi Kiếm Hy Vọng", shout: "LƯỠI KIẾM HY VỌNG!!", vfx: "beam", coreColor: "#ffffff", outerColor: "#0284c7", ringColor: "#facc15", trailColors: ["#fef08a", "#38bdf8", "#ffffff"], width: 46, electric: true }
+        },
+        frieza: {
+          fire: { icon: "👉", name: "Tia Tử Thần", shout: "DEATH BEAM!!", vfx: "beam", coreColor: "#fdf2f8", outerColor: "#db2777", ringColor: "#f0abfc", trailColors: ["#fbcfe8", "#e879f9", "#ffffff"], width: 18, electric: true },
+          lightning: { icon: "🟣", name: "Đĩa Cắt Tử Thần", shout: "ĐĨA CẮT TỬ THẦN!!", vfx: "volley", shape: "energy_disc", coreColor: "#e879f9", outerColor: "#9333ea", ringColor: "#fdf4ff", trailColors: ["#f0abfc", "#a855f7", "#ffffff"], count: 4 },
+          heal: { icon: "👑", name: "Uy Quyền Đại Đế", shout: "UY QUYỀN ĐẠI ĐẾ!", vfx: "heal", coreColor: "#e879f9", outerColor: "#a855f7", ringColor: "#fde047", trailColors: ["#f0abfc", "#fde047", "#ffffff"] },
+          ultimate: { icon: "☄️", name: "Siêu Tân Tinh Frieza", shout: "QUẢ CẦU SUPERNOVA!!", vfx: "spirit_bomb", shape: "spirit_bomb", coreColor: "#f97316", outerColor: "#b91c1c", ringColor: "#fde047", trailColors: ["#fef08a", "#f97316", "#ef4444", "#ffffff"] }
+        },
+        broly: {
+          fire: { icon: "💚", name: "Pháo Hủy Diệt Xanh", shout: "PHÁO HỦY DIỆT!!", vfx: "volley", shape: "orb", coreColor: "#4ade80", outerColor: "#15803d", ringColor: "#d9f99d", trailColors: ["#bef264", "#4ade80", "#ffffff"] },
+          lightning: { icon: "⚡", name: "Cơn Thịnh Nộ Saiyan", shout: "GẦM VANG HUYỀN THOẠI!!", vfx: "beam", coreColor: "#ecfccb", outerColor: "#22c55e", ringColor: "#a3e635", trailColors: ["#bef264", "#4ade80", "#ffffff"], width: 40, electric: true },
+          heal: { icon: "🔥", name: "Bản Năng Bộc Phát", shout: "SỨC MẠNH VÔ HẠN!", vfx: "heal", coreColor: "#4ade80", outerColor: "#16a34a", ringColor: "#bef264", trailColors: ["#bef264", "#4ade80", "#ffffff"] },
+          ultimate: { icon: "☄️", name: "Đại Bạo Kích Omega", shout: "OMEGA BLASTER!!", vfx: "spirit_bomb", shape: "spirit_bomb", coreColor: "#a3e635", outerColor: "#15803d", ringColor: "#ecfccb", trailColors: ["#ecfccb", "#a3e635", "#22c55e", "#ffffff"] }
+        },
+        gogeta: {
+          fire: { icon: "✨", name: "Hạt Bụi Phán Quyết", shout: "STARDUST!!", vfx: "volley", shape: "star", coreColor: "#38bdf8", outerColor: "#eab308", ringColor: "#f472b6", trailColors: ["#fde047", "#38bdf8", "#f472b6", "#ffffff"] },
+          lightning: { icon: "🔵", name: "Big Bang Kamehameha", shout: "BIG BANG KAMEHAMEHA!!", vfx: "beam", coreColor: "#ffffff", outerColor: "#0ea5e9", ringColor: "#fef08a", trailColors: ["#e0f2fe", "#38bdf8", "#fde047", "#ffffff"], width: 42, electric: true },
+          heal: { icon: "🌟", name: "Hợp Thể Hoàn Hảo", shout: "HỢP THỂ HOÀN HẢO!", vfx: "heal", coreColor: "#38bdf8", outerColor: "#facc15", ringColor: "#ffffff", trailColors: ["#bae6fd", "#fde047", "#ffffff"] },
+          ultimate: { icon: "🌈", name: "Siêu Tinh Vụ Nổ", shout: "STARDUST BREAKER!!", vfx: "spirit_bomb", shape: "spirit_bomb", coreColor: "#f472b6", outerColor: "#38bdf8", ringColor: "#fde047", trailColors: ["#fde047", "#38bdf8", "#f472b6", "#ffffff"] }
+        },
+        beerus: {
+          fire: { icon: "🟣", name: "Cầu Khí Hủy Diệt", shout: "THẦN LỰC HỦY DIỆT!!", vfx: "volley", shape: "shadow_ball", coreColor: "#a855f7", outerColor: "#4c1d95", ringColor: "#f0abfc", trailColors: ["#e879f9", "#9333ea", "#1e1b4b"] },
+          lightning: { icon: "⚡", name: "Tia Năng Lượng Thần", shout: "CƠN THỊNH NỘ THẦN!!", vfx: "spiral_beam", coreColor: "#fdf4ff", outerColor: "#7e22ce", ringColor: "#f43f5e", trailColors: ["#e879f9", "#a855f7", "#f43f5e", "#ffffff"], width: 34, spiral: true, electric: true },
+          heal: { icon: "💤", name: "Khiên Thần Hủy Diệt", shout: "KHIÊN THẦN THÁNH!", vfx: "heal", coreColor: "#a855f7", outerColor: "#581c87", ringColor: "#f0abfc", trailColors: ["#e879f9", "#a855f7", "#ffffff"] },
+          ultimate: { icon: "💥", name: "Hủy Diệt (Hakai!)", shout: "HAKAI — TAN BIẾN!!", vfx: "spirit_bomb", shape: "shadow_ball", coreColor: "#9333ea", outerColor: "#090d24", ringColor: "#f0abfc", trailColors: ["#f0abfc", "#9333ea", "#4c1d95", "#ffffff"] }
         }
       };
 
