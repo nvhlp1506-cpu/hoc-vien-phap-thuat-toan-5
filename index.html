@@ -1433,6 +1433,38 @@
           cost: 260, img: "./assets/characters/gengar.png", flipX: false, spriteScale: 1.0,
           robeTop: "#7c3aed", robeMid: "#5b21b6", robeBot: "#2e1065",
           cape: "#4c1d95", scarf: "#ef4444", hatTop: "#6d28d9", hatBot: "#3b0764", trim: "#f43f5e"
+        },
+        {
+          id: "goku", category: "dragonball", archetype: "wizard", badge: "Dragon Ball",
+          name: "Son Goku (SSJ)",
+          desc: "Super Saiyan: +18% ST Tuyệt Chiêu & +10% ST mọi phép",
+          cost: 220, img: "./assets/characters/goku.png", flipX: false, spriteScale: 1.08,
+          robeTop: "#f97316", robeMid: "#ea580c", robeBot: "#1e3a8a",
+          cape: "#1d4ed8", scarf: "#facc15", hatTop: "#fde047", hatBot: "#eab308", trim: "#fde047"
+        },
+        {
+          id: "vegeta", category: "dragonball", archetype: "wizard", badge: "Dragon Ball",
+          name: "Vegeta (SSJ)",
+          desc: "Hoàng Tử Saiyan: +10% tỉ lệ chí mạng & +15% ST chí mạng",
+          cost: 220, img: "./assets/characters/vegeta.webp", flipX: false, spriteScale: 1.08,
+          robeTop: "#2563eb", robeMid: "#1d4ed8", robeBot: "#0f172a",
+          cape: "#facc15", scarf: "#ffffff", hatTop: "#fde047", hatBot: "#ca8a04", trim: "#facc15"
+        },
+        {
+          id: "gohan", category: "dragonball", archetype: "wizard", badge: "Dragon Ball",
+          name: "Son Gohan",
+          desc: "Chiến Binh Saiyan: +15% EXP & +12% ST Tia Sét",
+          cost: 200, img: "./assets/characters/gohan.png", flipX: false, spriteScale: 1.06,
+          robeTop: "#6d28d9", robeMid: "#4c1d95", robeBot: "#2e1065",
+          cape: "#dc2626", scarf: "#ef4444", hatTop: "#5b21b6", hatBot: "#1e1b4b", trim: "#ef4444"
+        },
+        {
+          id: "piccolo", category: "dragonball", archetype: "wizard", badge: "Dragon Ball",
+          name: "Piccolo",
+          desc: "Chiến Binh Namek: +6 Giáp cố định & +18% hồi máu",
+          cost: 210, img: "./assets/characters/piccolo.png", flipX: false, spriteScale: 1.1,
+          robeTop: "#16a34a", robeMid: "#581c87", robeBot: "#3b0764",
+          cape: "#f8fafc", scarf: "#ef4444", hatTop: "#ffffff", hatBot: "#cbd5e1", trim: "#f8fafc"
         }
       ];
 
@@ -3297,6 +3329,10 @@
         else if (skinId === "eevee") { b.expMult = 1.12; b.allDmgMult = 1.08; }
         else if (skinId === "jigglypuff") { b.healMult = 1.18; b.ultDmgMult = 1.1; }
         else if (skinId === "gengar") { b.allDmgMult = 1.12; b.bonusCritMult = 0.1; }
+        else if (skinId === "goku") { b.ultDmgMult = 1.18; b.allDmgMult = 1.1; }
+        else if (skinId === "vegeta") { b.bonusCritChance = 0.1; b.bonusCritMult = 0.15; }
+        else if (skinId === "gohan") { b.expMult = 1.15; b.lightningDmgMult = 1.12; }
+        else if (skinId === "piccolo") { b.bonusDef = 6; b.healMult = 1.18; }
         return b;
       }
 
@@ -6004,7 +6040,8 @@
           { id: "all", label: `Tất cả (${SKINS.length})` },
           { id: "wizard", label: "🧙 Pháp Sư" },
           { id: "cartoon", label: "🎀 Hoạt Hình" },
-          { id: "pokemon", label: "⚡ Pokémon" }
+          { id: "pokemon", label: "⚡ Pokémon" },
+          { id: "dragonball", label: "🐉 Dragon Ball" }
         ].forEach((cat) => {
           const tabBtn = document.createElement("button");
           tabBtn.type = "button";
