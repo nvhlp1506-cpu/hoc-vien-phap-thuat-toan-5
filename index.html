@@ -940,6 +940,7 @@
       "use strict";
 
       const SAVE_KEY = "mathMageToan5_save_v1";
+      const HISTORY_KEY = "mathMageToan5_history_v1";
 
       /* ===================================================================
          1. HỆ THỐNG ÂM THANH TỔNG HỢP (WEB AUDIO API + NHẠC NỀN NHẸ)
@@ -1479,15 +1480,444 @@
           12: [[1, 4], [2, 4], [3, 4], [4, 4], [5, 3], [5, 4]]
         };
 
+        // 14 mô hình tham số hóa mở rộng (Nguồn thứ 5: Kho Toán 5 Mở Rộng)
+        const ExtraToan5ProceduralBank = (() => {
+          function mkOpts(correctStr, wrongs) {
+            return sanitizeAndEnsureFourOptions(
+              [{ text: correctStr, isCorrect: true }, ...wrongs.map((w) => ({ text: w, isCorrect: false }))],
+              correctStr
+            );
+          }
+
+          const GENS = [
+            // 1. Tổng và Hiệu (CĐ 1)
+            {
+              topicIds: [1, 6, 12], level: 1,
+              fn: () => {
+                const small = randInt(14, 65);
+                const diff = randInt(6, 34);
+                const big = small + diff;
+                const sum = big + small;
+                const askBig = Math.random() < 0.5;
+                const ctxItem = randPick([
+                  ["cây cam và cây bưởi trong vườn", "cây cam", "cây bưởi"],
+                  ["quyển sách Toán và Tiếng Việt", "sách Toán", "sách Tiếng Việt"],
+                  ["học sinh nam và nữ khối 5", "học sinh nam", "học sinh nữ"]
+                ]);
+                const ans = askBig ? big : small;
+                return {
+                  topicId: 1,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Tổng số ${ctxItem[0]} là ${sum}. Biết ${ctxItem[1]} nhiều hơn ${ctxItem[2]} là ${diff}. Số ${askBig ? ctxItem[1] : ctxItem[2]} là:`,
+                  choices: mkOpts(`${ans}`, [`${askBig ? small : big}`, `${Math.round(sum / 2)}`, `${ans + diff}`]),
+                  formula: "Số lớn = (Tổng + Hiệu) : 2 ; Số bé = (Tổng − Hiệu) : 2",
+                  explanation: `${askBig ? "Số lớn" : "Số bé"} = (${sum} ${askBig ? "+" : "−"} ${diff}) : 2 = ${ans}.`
+                };
+              }
+            },
+            // 2. Rút về đơn vị tỉ lệ thuận (CĐ 1)
+            {
+              topicIds: [1, 6], level: 1,
+              fn: () => {
+                const n1 = randInt(3, 8);
+                let n2 = randInt(5, 14);
+                while (n2 === n1) n2 = randInt(5, 14);
+                const unitPrice = randInt(6, 25);
+                const total1 = n1 * unitPrice;
+                const total2 = n2 * unitPrice;
+                const item = randPick([
+                  ["quyển vở", "nghìn đồng"],
+                  ["hộp bút màu", "nghìn đồng"],
+                  ["túi gạo", "kg"]
+                ]);
+                return {
+                  topicId: 1,
+                  difficultyLabel: "Mức 1 (Nhận biết)",
+                  question: `Mua ${n1} ${item[0]} cùng loại hết ${total1} ${item[1]}. Hỏi mua ${n2} ${item[0]} như thế hết bao nhiêu ${item[1]}?`,
+                  choices: mkOpts(`${total2} ${item[1]}`, [`${unitPrice} ${item[1]}`, `${total2 + unitPrice} ${item[1]}`, `${total1 + n2} ${item[1]}`]),
+                  formula: "Bước 1: Tìm giá trị 1 phần (chia) • Bước 2: Nhân với số phần cần tìm",
+                  explanation: `1 ${item[0]} hết ${total1} : ${n1} = ${unitPrice} ${item[1]}. Vậy ${n2} ${item[0]} hết ${unitPrice} × ${n2} = ${total2} ${item[1]}.`
+                };
+              }
+            },
+            // 3. Đổi đơn vị độ dài / khối lượng sang số thập phân (CĐ 2)
+            {
+              topicIds: [2, 6], level: 1,
+              fn: () => {
+                const cfg = randPick([
+                  { major: "km", minor: "m", mult: 1000 },
+                  { major: "tấn", minor: "kg", mult: 1000 },
+                  { major: "m", minor: "cm", mult: 100 },
+                  { major: "yến", minor: "kg", mult: 10 }
+                ]);
+                const whole = randInt(1, 18);
+                const part = cfg.mult === 10 ? randInt(1, 9) : cfg.mult === 100 ? randInt(5, 95) : randPick([25, 50, 75, 120, 250, 350, 480, 750]);
+                const val = whole + part / cfg.mult;
+                const ansStr = `${formatVnNum(val, 3)} ${cfg.major}`;
+                return {
+                  topicId: 2,
+                  difficultyLabel: "Mức 1 (Nhận biết)",
+                  question: `Viết số đo ${whole} ${cfg.major} ${part} ${cfg.minor} dưới dạng số thập phân với đơn vị ${cfg.major}:`,
+                  choices: mkOpts(ansStr, [
+                    `${formatVnNum(whole + part / (cfg.mult * 10), 4)} ${cfg.major}`,
+                    `${formatVnNum(whole + part / Math.max(10, cfg.mult / 10), 3)} ${cfg.major}`,
+                    `${whole},${part} ${cfg.major}`
+                  ]),
+                  formula: `1 ${cfg.major} = ${cfg.mult} ${cfg.minor} ⇒ chia phần đơn vị nhỏ cho ${cfg.mult}`,
+                  explanation: `${part} ${cfg.minor} = ${formatVnNum(part / cfg.mult, 3)} ${cfg.major}. Cộng với ${whole} ${cfg.major} được ${ansStr}.`
+                };
+              }
+            },
+            // 4. Trung bình cộng số thập phân (CĐ 2 / 4)
+            {
+              topicIds: [2, 4, 12], level: 2,
+              fn: () => {
+                const avg = randInt(12, 48) + randPick([0.2, 0.4, 0.5, 0.6, 0.8]);
+                const d1 = randInt(2, 9);
+                const d2 = randInt(1, 7);
+                const a = +(avg - d1).toFixed(1);
+                const b = +(avg + d2).toFixed(1);
+                const c = +(3 * avg - a - b).toFixed(1);
+                return {
+                  topicId: 2,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Tìm trung bình cộng của ba số: ${formatVnNum(a, 1)}; ${formatVnNum(b, 1)} và ${formatVnNum(c, 1)}.`,
+                  choices: mkOpts(formatVnNum(avg, 1), [
+                    formatVnNum(+(avg * 3).toFixed(1), 1),
+                    formatVnNum(+(avg + 1.5).toFixed(1), 1),
+                    formatVnNum(+(Math.max(1, avg - 1.2)).toFixed(1), 1)
+                  ]),
+                  formula: "Trung bình cộng = Tổng các số : Số các số hạng",
+                  explanation: `Tổng = ${formatVnNum(a, 1)} + ${formatVnNum(b, 1)} + ${formatVnNum(c, 1)} = ${formatVnNum(+(avg * 3).toFixed(1), 1)}. Chia cho 3 được ${formatVnNum(avg, 1)}.`
+                };
+              }
+            },
+            // 5. Đổi & tính toán đơn vị diện tích (CĐ 3)
+            {
+              topicIds: [3, 6], level: 2,
+              fn: () => {
+                const mode = randInt(0, 2);
+                if (mode === 0) {
+                  const ha = randInt(2, 18) + randPick([0, 0.25, 0.5, 0.75]);
+                  const m2 = Math.round(ha * 10000);
+                  return {
+                    topicId: 3,
+                    difficultyLabel: "Mức 1 (Nhận biết)",
+                    question: `Một khu vườn sinh thái rộng ${formatVnNum(ha, 2)} ha. Diện tích khu vườn đó theo đơn vị m² là:`,
+                    choices: mkOpts(`${m2} m²`, [`${Math.round(ha * 1000)} m²`, `${Math.round(ha * 100)} m²`, `${m2 * 10} m²`]),
+                    formula: "1 ha = 10 000 m²",
+                    explanation: `${formatVnNum(ha, 2)} × 10 000 = ${m2} m².`
+                  };
+                }
+                const km2 = randInt(2, 15);
+                const extraHa = randInt(8, 85);
+                const totalHa = km2 * 100 + extraHa;
+                return {
+                  topicId: 3,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Đổi số đo diện tích ${km2} km² ${extraHa} ha sang đơn vị héc-ta (ha):`,
+                  choices: mkOpts(`${totalHa} ha`, [`${km2 * 10 + extraHa} ha`, `${km2 * 1000 + extraHa} ha`, `${totalHa + 100} ha`]),
+                  formula: "1 km² = 100 ha",
+                  explanation: `${km2} km² = ${km2 * 100} ha. Cộng thêm ${extraHa} ha được ${totalHa} ha.`
+                };
+              }
+            },
+            // 6. Biểu thức số thập phân có thứ tự phép tính (CĐ 4 / 6)
+            {
+              topicIds: [4, 6, 12], level: 2,
+              fn: () => {
+                const a = randInt(12, 45) + randPick([0.5, 0.2, 0.8]);
+                const b = randInt(2, 9) + 0.5;
+                const c = randPick([2, 4, 6, 8]);
+                const ans = +(a + b * c).toFixed(1);
+                const trap = +((a + b) * c).toFixed(1);
+                return {
+                  topicId: 4,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Tính giá trị biểu thức: ${formatVnNum(a, 1)} + ${formatVnNum(b, 1)} × ${c}`,
+                  choices: mkOpts(formatVnNum(ans, 1), [formatVnNum(trap, 1), formatVnNum(+(ans + 2).toFixed(1), 1), formatVnNum(+(Math.max(1, ans - 1.5)).toFixed(1), 1)]),
+                  formula: "Thực hiện phép nhân, chia trước; cộng, trừ sau",
+                  explanation: `${formatVnNum(b, 1)} × ${c} = ${formatVnNum(+(b * c).toFixed(1), 1)}. Sau đó ${formatVnNum(a, 1)} + ${formatVnNum(+(b * c).toFixed(1), 1)} = ${formatVnNum(ans, 1)}.`
+                };
+              }
+            },
+            // 7. Tìm x hai bước với số thập phân (CĐ 4 / 6 / 12)
+            {
+              topicIds: [4, 6, 12], level: 3,
+              fn: () => {
+                const x = randInt(3, 18) + randPick([0.2, 0.5, 0.8]);
+                const mult = randPick([2, 4, 5]);
+                const add = randInt(4, 24);
+                const right = +(x * mult + add).toFixed(1);
+                return {
+                  topicId: 4,
+                  difficultyLabel: "Mức 3 (Vận dụng)",
+                  question: `Tìm giá trị của x biết: x × ${mult} + ${add} = ${formatVnNum(right, 1)}`,
+                  choices: mkOpts(formatVnNum(x, 1), [formatVnNum(+(right / mult).toFixed(1), 1), formatVnNum(+(x + 1.5).toFixed(1), 1), formatVnNum(+(Math.max(0.5, x - 1)).toFixed(1), 1)]),
+                  formula: "Tìm x × a trước (= vế phải − b), rồi chia cho a",
+                  explanation: `x × ${mult} = ${formatVnNum(right, 1)} − ${add} = ${formatVnNum(+(right - add).toFixed(1), 1)}. Suy ra x = ${formatVnNum(x, 1)}.`
+                };
+              }
+            },
+            // 8. Diện tích phần còn lại (CĐ 5 / 6)
+            {
+              topicIds: [5, 6, 12], level: 3,
+              fn: () => {
+                const l = randInt(14, 30);
+                const w = randInt(8, l - 3);
+                const r = randPick([2, 3, 4]);
+                const rectArea = l * w;
+                const triBase = randInt(4, 10);
+                const triH = randPick([4, 6, 8]);
+                if (Math.random() < 0.5) {
+                  const holeArea = +(r * r * 3.14).toFixed(2);
+                  const remain = +(rectArea - holeArea).toFixed(2);
+                  return {
+                    topicId: 5,
+                    difficultyLabel: "Mức 3 (Vận dụng)",
+                    question: `Một sân trường hình chữ nhật dài ${l} m, rộng ${w} m. Ở giữa có bồn hoa hình tròn bán kính ${r} m. Diện tích phần sân còn lại là (lấy π = 3,14):`,
+                    choices: mkOpts(`${formatVnNum(remain, 2)} m²`, [`${rectArea} m²`, `${formatVnNum(+(rectArea + holeArea).toFixed(2), 2)} m²`, `${formatVnNum(+(rectArea - r * 2 * 3.14).toFixed(2), 2)} m²`]),
+                    formula: "S_còn lại = S_chữ nhật − S_hình tròn (r × r × 3,14)",
+                    explanation: `S_sân = ${l} × ${w} = ${rectArea} m². S_bồn hoa = ${r} × ${r} × 3,14 = ${formatVnNum(holeArea, 2)} m². Còn lại: ${formatVnNum(remain, 2)} m².`
+                  };
+                }
+                const triArea = (triBase * triH) / 2;
+                const remain = rectArea - triArea;
+                return {
+                  topicId: 5,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Một mảnh vườn hình chữ nhật dài ${l} m, rộng ${w} m. Người ta làm một tiểu cảnh tam giác đáy ${triBase} m, cao ${triH} m. Diện tích đất còn lại là:`,
+                  choices: mkOpts(`${remain} m²`, [`${rectArea - triBase * triH} m²`, `${rectArea + triArea} m²`, `${remain + 8} m²`]),
+                  formula: "S_còn lại = (Dài × Rộng) − (Đáy × Cao : 2)",
+                  explanation: `S_vườn = ${rectArea} m². S_tam giác = ${triBase} × ${triH} : 2 = ${triArea} m². Còn lại: ${remain} m².`
+                };
+              }
+            },
+            // 9. Tỉ lệ bản đồ (CĐ 7)
+            {
+              topicIds: [7, 12], level: 2,
+              fn: () => {
+                const scalePick = randPick([
+                  { scaleText: "1 : 10 000", cmToM: 100 },
+                  { scaleText: "1 : 50 000", cmToM: 500 },
+                  { scaleText: "1 : 100 000", cmToM: 1000 }
+                ]);
+                const mapCm = randInt(3, 18);
+                if (scalePick.cmToM === 1000) {
+                  const km = mapCm;
+                  return {
+                    topicId: 7,
+                    difficultyLabel: "Mức 2 (Thông hiểu)",
+                    question: `Trên bản đồ tỉ lệ ${scalePick.scaleText}, khoảng cách giữa hai điểm đo được ${mapCm} cm. Khoảng cách thực tế là:`,
+                    choices: mkOpts(`${km} km`, [`${km * 10} km`, `${km * 100} m`, `${km * 1000} m`]),
+                    formula: "Độ dài thật = Độ dài trên bản đồ × Mẫu số tỉ lệ (1 km = 100 000 cm)",
+                    explanation: `${mapCm} × 100 000 = ${mapCm * 100000} cm = ${km} km.`
+                  };
+                }
+                const realM = mapCm * scalePick.cmToM;
+                return {
+                  topicId: 7,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Trên bản đồ tỉ lệ ${scalePick.scaleText}, quãng đường dài ${mapCm} cm. Độ dài thật theo mét (m) là:`,
+                  choices: mkOpts(`${realM} m`, [`${realM / 10} m`, `${realM * 10} m`, `${mapCm * 10} m`]),
+                  formula: "Độ dài thật = Độ dài bản đồ × Mẫu số tỉ lệ (1 m = 100 cm)",
+                  explanation: `${mapCm} × ${scalePick.cmToM * 100} cm = ${realM} m.`
+                };
+              }
+            },
+            // 10. Bài toán tăng % / Vượt kế hoạch (CĐ 7)
+            {
+              topicIds: [7, 12], level: 2,
+              fn: () => {
+                const base = randPick([200, 300, 400, 500, 600, 800, 1000]);
+                const pct = randPick([10, 15, 20, 25, 30]);
+                const inc = (base * pct) / 100;
+                const total = base + inc;
+                return {
+                  topicId: 7,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Một thư viện có ${base} quyển sách. Năm nay thư viện nhập thêm ${pct}% số sách ban đầu. Tổng số sách hiện nay là:`,
+                  choices: mkOpts(`${total} quyển`, [`${inc} quyển`, `${base - inc} quyển`, `${total + pct} quyển`]),
+                  formula: "Số mới = Số ban đầu + (Số ban đầu × % : 100)",
+                  explanation: `Số sách nhập thêm: ${base} × ${pct} : 100 = ${inc} (quyển). Tổng: ${base} + ${inc} = ${total} (quyển).`
+                };
+              }
+            },
+            // 11. Đếm hình lập phương nhỏ 1 cm³ (CĐ 8 / 9)
+            {
+              topicIds: [8, 9], level: 1,
+              fn: () => {
+                const a = randInt(3, 9);
+                const b = randInt(2, 7);
+                const c = randInt(2, 6);
+                const total = a * b * c;
+                return {
+                  topicId: 8,
+                  difficultyLabel: "Mức 1 (Nhận biết)",
+                  question: `Cần bao nhiêu hình lập phương nhỏ cạnh 1 cm để xếp đầy một hộp hình hộp chữ nhật dài ${a} cm, rộng ${b} cm, cao ${c} cm?`,
+                  choices: mkOpts(`${total} hình`, [`${a * b} hình`, `${(a + b) * 2 * c} hình`, `${a + b + c} hình`]),
+                  formula: "Số hình 1 cm³ = Thể tích V = Dài × Rộng × Cao",
+                  explanation: `Thể tích hộp là ${a} × ${b} × ${c} = ${total} cm³, nên cần ${total} hình lập phương 1 cm³.`
+                };
+              }
+            },
+            // 12. Phép tính số đo thời gian (CĐ 10)
+            {
+              topicIds: [10, 12], level: 2,
+              fn: () => {
+                const h = randInt(1, 3);
+                const m = randPick([15, 20, 25, 30, 40, 45]);
+                const k = randInt(2, 4);
+                const totalM = (h * 60 + m) * k;
+                const ansH = Math.floor(totalM / 60);
+                const ansM = totalM % 60;
+                const ansStr = ansM === 0 ? `${ansH} giờ` : `${ansH} giờ ${ansM} phút`;
+                return {
+                  topicId: 10,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Một robot hoàn thành 1 nhiệm vụ hết ${h} giờ ${m} phút. Hỏi robot làm ${k} nhiệm vụ như thế hết bao lâu?`,
+                  choices: mkOpts(ansStr, [`${h * k} giờ ${m} phút`, `${ansH + 1} giờ ${ansM === 0 ? 15 : ansM} phút`, `${Math.max(1, ansH - 1)} giờ ${m} phút`]),
+                  formula: "Nhân từng đơn vị rồi đổi mỗi 60 phút = 1 giờ",
+                  explanation: `${h} giờ ${m} phút × ${k} = ${h * k} giờ ${m * k} phút = ${ansStr}.`
+                };
+              }
+            },
+            // 13. Bảng số liệu thống kê (CĐ 11)
+            {
+              topicIds: [11, 12], level: 2,
+              fn: () => {
+                const scores = [randInt(14, 28), randInt(16, 32), randInt(12, 26), randInt(18, 34)];
+                const sum = scores[0] + scores[1] + scores[2] + scores[3];
+                const rem = sum % 4;
+                if (rem !== 0) scores[3] += (4 - rem);
+                const total = scores[0] + scores[1] + scores[2] + scores[3];
+                const avg = total / 4;
+                return {
+                  topicId: 11,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `Số sách quyên góp của 4 lớp 5A, 5B, 5C, 5D lần lượt là: ${scores[0]}; ${scores[1]}; ${scores[2]}; ${scores[3]} quyển. Trung bình mỗi lớp góp được:`,
+                  choices: mkOpts(`${avg} quyển`, [`${total} quyển`, `${avg + 4} quyển`, `${Math.max(5, avg - 3)} quyển`]),
+                  formula: "Trung bình mỗi lớp = Tổng số sách của 4 lớp : 4",
+                  explanation: `Tổng số sách = ${total} quyển. Trung bình mỗi lớp = ${total} : 4 = ${avg} quyển.`
+                };
+              }
+            },
+            // 14. Xác suất thực nghiệm (CĐ 11 / 12)
+            {
+              topicIds: [11, 12], level: 1,
+              fn: () => {
+                const total = randPick([20, 25, 40, 50]);
+                const hits = randInt(4, Math.floor(total * 0.75));
+                const g = (function _g(x, y) { return y ? _g(y, x % y) : x; })(hits, total);
+                const sn = hits / g;
+                const sd = total / g;
+                const ans = `${sn}/${sd}`;
+                return {
+                  topicId: 11,
+                  difficultyLabel: "Mức 2 (Thông hiểu)",
+                  question: `An tung đồng xu ${total} lần thì thấy xuất hiện mặt ngửa ${hits} lần. Tỉ số mô tả số lần lặp lại của khả năng xuất hiện mặt ngửa là:`,
+                  choices: mkOpts(ans, [`${total - hits}/${total}`, `${sd}/${sn}`, `${hits + 1}/${total}`]),
+                  formula: "Tỉ số thực nghiệm = Số lần sự kiện xảy ra : Tổng số lần thử (rút gọn)",
+                  explanation: `Tỉ số = ${hits}/${total}, rút gọn cho ${g} được ${ans}.`
+                };
+              }
+            }
+          ];
+
+          function generate(topicId, level) {
+            let pool = GENS.filter((g) => g.topicIds.includes(topicId));
+            if (pool.length === 0) pool = GENS;
+            const lvPool = pool.filter((g) => Math.abs(g.level - Math.min(3, level)) <= 1);
+            const chosen = randPick(lvPool.length > 0 ? lvPool : pool);
+            const q = chosen.fn();
+            const cObj = q.choices.find((c) => c.isCorrect);
+            return {
+              topicId: q.topicId || topicId,
+              topicName: TOPIC_META_12[q.topicId || topicId]?.name || "Toán 5",
+              sourceLabel: "Kho Toán 5 Mở Rộng",
+              difficultyLabel: q.difficultyLabel || "Toán 5",
+              question: q.question,
+              svg: null,
+              svgLightBg: false,
+              choices: q.choices,
+              correctText: cObj ? cObj.text : "",
+              formula: q.formula,
+              explanation: q.explanation
+            };
+          }
+
+          return { generate };
+        })();
+
+        // Lưu lịch sử bền vững qua các lần tải trang (FIFO tối đa 1500 câu)
+        const MAX_HISTORY_SIGS = 1500;
+        const usedQuestionQueue = [];
         const usedQuestionSigs = new Set();
         const usedCuratedIds = new Set();
+        const recentPatterns = [];
+        const recentTopics = [];
         let sourceCursor = 0;
+
+        function loadHistory() {
+          try {
+            const raw = localStorage.getItem(HISTORY_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.sigs)) {
+              for (const s of parsed.sigs.slice(-MAX_HISTORY_SIGS)) {
+                if (typeof s === "string" && !usedQuestionSigs.has(s)) {
+                  usedQuestionSigs.add(s);
+                  usedQuestionQueue.push(s);
+                }
+              }
+            }
+            if (Array.isArray(parsed.curatedIds)) {
+              parsed.curatedIds.forEach((id) => usedCuratedIds.add(id));
+            }
+          } catch (_) {}
+        }
+
+        function saveHistory() {
+          try {
+            localStorage.setItem(HISTORY_KEY, JSON.stringify({
+              sigs: usedQuestionQueue,
+              curatedIds: Array.from(usedCuratedIds)
+            }));
+          } catch (_) {}
+        }
+
+        function resetHistory() {
+          usedQuestionQueue.length = 0;
+          usedQuestionSigs.clear();
+          usedCuratedIds.clear();
+          recentPatterns.length = 0;
+          recentTopics.length = 0;
+          try { localStorage.removeItem(HISTORY_KEY); } catch (_) {}
+        }
+
+        loadHistory();
+
+        function normalizeQuestionSig(questionText, correctText) {
+          const qNorm = stripHtml(questionText).toLowerCase().replace(/\s+/g, " ").trim();
+          const aNorm = stripHtml(correctText).toLowerCase().replace(/\s+/g, " ").trim();
+          return `${qNorm}||${aNorm}`;
+        }
+
+        function getPatternSig(questionText) {
+          return stripHtml(questionText)
+            .toLowerCase()
+            .replace(/\d+(?:[.,]\d+)?/g, "#")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, 65);
+        }
 
         function getAvailableSources() {
           const list = [];
           if (typeof window.MathEngine5 !== "undefined" && typeof window.MathEngine5.generate === "function") list.push("engine5");
           if (typeof window.SmartMath5Engine !== "undefined" && window.SmartMath5Engine.GENERATORS) list.push("smart");
           if (typeof window.MathGenerator !== "undefined" && typeof window.MathGenerator.generateQuestion === "function") list.push("island");
+          list.push("extra");
           if (typeof NGAN_HANG_20_CAU_HOI !== "undefined" && Array.isArray(NGAN_HANG_20_CAU_HOI) && NGAN_HANG_20_CAU_HOI.length > 0) list.push("curated20");
           return list;
         }
@@ -1499,11 +1929,13 @@
             const num = parseInt(String(topicChoice).slice(2), 10);
             if (num >= 1 && num <= 12) return [num];
           }
-          // Chế độ "all": 70% theo chủ đề của ải hiện tại, 30% xoay vòng cả 12 chủ đề
-          if (Math.random() < 0.7 && stageTopicId >= 1 && stageTopicId <= 12) {
+          // Chế độ "all": 45% theo chủ đề của ải hiện tại, 55% xoay vòng đa dạng cả 12 chủ đề
+          if (Math.random() < 0.45 && stageTopicId >= 1 && stageTopicId <= 12 && !recentTopics.slice(-1).includes(stageTopicId)) {
             return [stageTopicId];
           }
-          return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+          const allTopics = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+          const freshTopics = allTopics.filter((id) => !recentTopics.includes(id));
+          return freshTopics.length > 0 ? freshTopics : allTopics;
         }
 
         function fromSmartBank(topicId, targetLevel) {
@@ -1538,16 +1970,12 @@
             const m = String(item.chuDe || "").match(/Chủ đề\s*(\d+)/i);
             return { item, tId: m ? parseInt(m[1], 10) : 1 };
           });
-          let pool = parsed.filter((p) => topicPool.includes(p.tId) && !usedCuratedIds.has(p.item.id));
-          if (pool.length === 0) {
-            pool = parsed.filter((p) => topicPool.includes(p.tId));
-            if (pool.length > 0) pool.forEach((p) => usedCuratedIds.delete(p.item.id));
-          }
+          // Chỉ lấy các câu chưa từng hỏi; nếu chủ đề đã hỏi hết thì bỏ qua để dùng nguồn tham số hóa
+          const pool = parsed.filter((p) => topicPool.includes(p.tId) && !usedCuratedIds.has(p.item.id));
           if (pool.length === 0) return null;
 
           const lvMatch = pool.filter((p) => Math.abs((p.item.mucDo || 1) - Math.min(3, targetLevel)) <= 1);
           const chosen = randPick(lvMatch.length > 0 ? lvMatch : pool);
-          usedCuratedIds.add(chosen.item.id);
 
           const it = chosen.item;
           const opts = Object.entries(it.cacLuaChon || {}).map(([letter, text]) => ({
@@ -1557,6 +1985,7 @@
           const choices = sanitizeAndEnsureFourOptions(opts, it.cacLuaChon?.[it.dapAnDung] || "");
           const correctObj = choices.find((c) => c.isCorrect);
           return {
+            curatedId: it.id,
             topicId: chosen.tId,
             topicName: TOPIC_META_12[chosen.tId]?.name || it.chuDe,
             sourceLabel: "Đề chuẩn Thông tư 27",
@@ -1621,6 +2050,15 @@
           };
         }
 
+        function generateBySource(src, topicId, topicPool, lv) {
+          if (src === "smart") return fromSmartBank(topicId, lv);
+          if (src === "curated20") return fromCurated20(topicPool, lv);
+          if (src === "engine5") return fromMathEngine5(topicId, lv);
+          if (src === "island") return fromIslandGenerator(topicId);
+          if (src === "extra") return ExtraToan5ProceduralBank.generate(topicId, lv);
+          return null;
+        }
+
         function generate(difficulty, isHarderSkill, topicChoice, stageTopicId, isBoss) {
           const base = difficulty === "easy" ? 1 : difficulty === "medium" ? 2 : 3;
           let lv = base + (isHarderSkill ? 1 : 0);
@@ -1632,36 +2070,61 @@
           else if (difficulty === "medium") timeLimit = isHarderSkill ? 45 : 38;
           else timeLimit = isHarderSkill ? 55 : 48;
 
-          const sources = getAvailableSources();
+          const sources = shuffleArray(getAvailableSources());
           const topicPool = resolveTopicPool(topicChoice, stageTopicId);
-          let best = null;
+          let fallbackUnique = null;
+          let lastResort = null;
 
-          for (let attempt = 0; attempt < 18; attempt++) {
+          for (let attempt = 0; attempt < 40; attempt++) {
             const topicId = randPick(topicPool);
-            const src = sources.length > 0 ? sources[(sourceCursor + attempt) % sources.length] : "fallback";
+            const src = sources[(sourceCursor + attempt) % sources.length];
 
-            let q = null;
-            if (src === "smart") q = fromSmartBank(topicId, lv);
-            else if (src === "curated20") q = fromCurated20(topicPool, lv);
-            else if (src === "engine5") q = fromMathEngine5(topicId, lv);
-            else if (src === "island") q = fromIslandGenerator(topicId);
-
-            if (!q) q = fromMathEngine5(topicId, lv) || fromSmartBank(topicId, lv) || fromIslandGenerator(topicId);
+            let q = generateBySource(src, topicId, topicPool, lv);
+            if (!q) q = ExtraToan5ProceduralBank.generate(topicId, lv);
             if (!q) continue;
 
-            best = q;
-            const sig = `${q.sourceLabel}|${stripHtml(q.question).slice(0, 55)}|${stripHtml(q.correctText)}`;
-            if (!usedQuestionSigs.has(sig)) {
-              if (usedQuestionSigs.size > 300) usedQuestionSigs.clear();
-              usedQuestionSigs.add(sig);
-              sourceCursor = (sourceCursor + 1) % Math.max(1, sources.length);
+            lastResort = q;
+            const exactSig = normalizeQuestionSig(q.question, q.correctText);
+            const patternSig = getPatternSig(q.question);
+            const isExactNew = !usedQuestionSigs.has(exactSig);
+            const recentWindow = attempt < 24 ? recentPatterns : recentPatterns.slice(-2);
+            const isPatternNew = !recentWindow.includes(patternSig);
+
+            if (isExactNew && !fallbackUnique) {
+              fallbackUnique = q;
+            }
+
+            if (isExactNew && isPatternNew) {
+              fallbackUnique = q;
               break;
             }
           }
 
-          if (best) {
-            best.timeLimit = timeLimit;
-            return best;
+          const chosen = fallbackUnique || lastResort;
+          if (chosen) {
+            const exactSig = normalizeQuestionSig(chosen.question, chosen.correctText);
+            const patternSig = getPatternSig(chosen.question);
+
+            if (!usedQuestionSigs.has(exactSig)) {
+              usedQuestionSigs.add(exactSig);
+              usedQuestionQueue.push(exactSig);
+              while (usedQuestionQueue.length > MAX_HISTORY_SIGS) {
+                const oldest = usedQuestionQueue.shift();
+                usedQuestionSigs.delete(oldest);
+              }
+            }
+            if (chosen.curatedId !== undefined) {
+              usedCuratedIds.add(chosen.curatedId);
+            }
+            recentPatterns.push(patternSig);
+            if (recentPatterns.length > 7) recentPatterns.shift();
+            recentTopics.push(chosen.topicId);
+            if (recentTopics.length > 2) recentTopics.shift();
+
+            sourceCursor = (sourceCursor + 1) % Math.max(1, sources.length);
+            saveHistory();
+            chosen.timeLimit = timeLimit;
+            return chosen;
           }
 
           // Fallback an toàn tuyệt đối
@@ -1684,7 +2147,7 @@
           };
         }
 
-        return { generate, getAvailableSources };
+        return { generate, getAvailableSources, resetHistory };
       })();
 
       function buildToan5Question(difficulty, isHarderSkill, topicChoice, stageTopicId, isBoss) {
@@ -4556,7 +5019,7 @@
          =================================================================== */
       function refreshTopicControls() {
         const srcCount = UnifiedToan5Bank.getAvailableSources().length;
-        dom.bankStatusPill.textContent = `✅ Đã nạp ${srcCount}/4 kho đề GDPT 2018 • 12 Chủ đề`;
+        dom.bankStatusPill.textContent = `✅ Đã nạp ${srcCount}/5 kho đề GDPT 2018 • 12 CĐ • Chống lặp`;
         if (dom.btnOpenStagesFromMenu) {
           dom.btnOpenStagesFromMenu.textContent = `🗺️ Chọn Màn (Đã mở: Ải ${state.highestStage})`;
         }
@@ -4737,6 +5200,7 @@
           dom.btnResetProgress.textContent = "⚠️ Bấm lại lần nữa để XÓA!";
           return;
         }
+        UnifiedToan5Bank.resetHistory();
         localStorage.removeItem(SAVE_KEY);
         window.location.reload();
       });
