@@ -759,11 +759,11 @@
        MODAL CỬA HÀNG PHÉP THUẬT (NÂNG CẤP & TRANG PHỤC)
        ===================================================================== -->
   <div id="modalShop" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
-    <div class="animate-pop glass-panel w-full max-w-md rounded-3xl p-5 sm:p-6 border-amber-300/40 max-h-[92dvh] overflow-y-auto">
+    <div class="animate-pop glass-panel w-full max-w-lg rounded-3xl p-5 sm:p-6 border-amber-300/40 max-h-[92dvh] overflow-y-auto modal-scroll">
       <div class="flex items-center justify-between mb-3">
         <div>
           <h2 class="text-xl sm:text-2xl font-black text-amber-300">Cửa Hàng Pháp Thuật</h2>
-          <p class="text-xs text-slate-300 font-semibold">Nâng cấp trang bị & mở khóa ngoại hình</p>
+          <p class="text-xs text-slate-300 font-semibold">Nâng cấp trang bị & mở khóa nhân vật yêu thích</p>
         </div>
         <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40">
           <span class="w-5 h-5 rounded-full bg-amber-400 text-amber-950 font-black text-xs flex items-center justify-center">G</span>
@@ -774,7 +774,7 @@
       <!-- Tabs Cửa Hàng -->
       <div class="grid grid-cols-2 gap-2 mb-3.5">
         <button id="tabShopUpgrades" type="button" class="py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm">⚔️ Trang Bị & Vật Phẩm</button>
-        <button id="tabShopSkins" type="button" class="py-2 rounded-xl bg-white/10 text-slate-200 font-black text-xs sm:text-sm">🧙 Trang Phục Pháp Sư</button>
+        <button id="tabShopSkins" type="button" class="py-2 rounded-xl bg-white/10 text-slate-200 font-black text-xs sm:text-sm">🎭 Nhân Vật & Trang Phục</button>
       </div>
 
       <!-- Tab 1: Nâng cấp & Vật phẩm -->
@@ -1228,31 +1228,100 @@
 
       const SKINS = [
         {
-          id: "star",
+          id: "star", category: "wizard", archetype: "wizard", badge: "Pháp Sư",
           name: "Học Đồ Tinh Tú",
           desc: "Trang phục xanh lam cổ điển của Học Viện",
           cost: 0,
           robeTop: "#3b82f6", robeMid: "#1e40af", robeBot: "#1e1b4b",
-          cape: "#1d4ed8", scarf: "#38bdf8", hatTop: "#4f46e5", hatBot: "#1e1b4b",
-          trim: "#facc15"
+          cape: "#1d4ed8", scarf: "#38bdf8", hatTop: "#4f46e5", hatBot: "#1e1b4b", trim: "#facc15"
         },
         {
-          id: "flame",
+          id: "flame", category: "wizard", archetype: "wizard", badge: "Pháp Sư",
           name: "Hỏa Sư Rực Lửa",
           desc: "+10% sát thương Cầu Lửa & rực cháy uy lực",
           cost: 120,
           robeTop: "#f97316", robeMid: "#dc2626", robeBot: "#450a0a",
-          cape: "#991b1b", scarf: "#fde047", hatTop: "#ea580c", hatBot: "#7c2d12",
-          trim: "#fef08a"
+          cape: "#991b1b", scarf: "#fde047", hatTop: "#ea580c", hatBot: "#7c2d12", trim: "#fef08a"
         },
         {
-          id: "galaxy",
+          id: "galaxy", category: "wizard", archetype: "wizard", badge: "Pháp Sư",
           name: "Đại Hiền Triết Ngân Hà",
           desc: "+15% Vàng & EXP sau mỗi trận thắng",
           cost: 240,
           robeTop: "#a855f7", robeMid: "#4c1d95", robeBot: "#0f172a",
-          cape: "#6d28d9", scarf: "#e879f9", hatTop: "#7e22ce", hatBot: "#1e1b4b",
-          trim: "#f0abfc"
+          cape: "#6d28d9", scarf: "#e879f9", hatTop: "#7e22ce", hatBot: "#1e1b4b", trim: "#f0abfc"
+        },
+        {
+          id: "doraemon", category: "cartoon", archetype: "doraemon", badge: "Hoạt Hình",
+          name: "Doraemon",
+          desc: "Mèo Máy Tương Lai: +12% Vàng & +15% hồi máu phép Hộ Mệnh",
+          cost: 160,
+          robeTop: "#0ea5e9", robeMid: "#0284c7", robeBot: "#0369a1",
+          cape: "#ef4444", scarf: "#ef4444", hatTop: "#38bdf8", hatBot: "#0284c7", trim: "#facc15"
+        },
+        {
+          id: "hellokitty", category: "cartoon", archetype: "hellokitty", badge: "Hoạt Hình",
+          name: "Hello Kitty",
+          desc: "Mèo Nơ Đỏ: +22% hồi máu phép Hộ Mệnh & +8% Vàng",
+          cost: 160,
+          robeTop: "#f43f5e", robeMid: "#ec4899", robeBot: "#be185d",
+          cape: "#fda4af", scarf: "#ef4444", hatTop: "#f472b6", hatBot: "#db2777", trim: "#fde047"
+        },
+        {
+          id: "pikachu", category: "pokemon", archetype: "pikachu", badge: "Pokémon • Điện",
+          name: "Pikachu",
+          desc: "Hệ Điện: +15% sát thương Tia Sét & +6% tỉ lệ chí mạng",
+          cost: 180,
+          robeTop: "#facc15", robeMid: "#eab308", robeBot: "#ca8a04",
+          cape: "#ef4444", scarf: "#fef08a", hatTop: "#fde047", hatBot: "#eab308", trim: "#ef4444"
+        },
+        {
+          id: "charmander", category: "pokemon", archetype: "charmander", badge: "Pokémon • Lửa",
+          name: "Charmander",
+          desc: "Hệ Lửa: +15% sát thương Cầu Lửa & tăng tỉ lệ Thiêu Đốt",
+          cost: 180,
+          robeTop: "#fb923c", robeMid: "#ea580c", robeBot: "#9a3412",
+          cape: "#ef4444", scarf: "#fde047", hatTop: "#f97316", hatBot: "#c2410c", trim: "#fef08a"
+        },
+        {
+          id: "squirtle", category: "pokemon", archetype: "squirtle", badge: "Pokémon • Nước",
+          name: "Squirtle",
+          desc: "Hệ Nước: +5 Giáp cố định & phòng thủ cực bền bỉ",
+          cost: 180,
+          robeTop: "#38bdf8", robeMid: "#0284c7", robeBot: "#92400e",
+          cape: "#0ea5e9", scarf: "#fef3c7", hatTop: "#38bdf8", hatBot: "#0369a1", trim: "#bae6fd"
+        },
+        {
+          id: "bulbasaur", category: "pokemon", archetype: "bulbasaur", badge: "Pokémon • Cỏ",
+          name: "Bulbasaur",
+          desc: "Hệ Cỏ: Tự hồi +6% HP tối đa mỗi khi tung phép tấn công",
+          cost: 180,
+          robeTop: "#2dd4bf", robeMid: "#16a34a", robeBot: "#0f766e",
+          cape: "#22c55e", scarf: "#4ade80", hatTop: "#14b8a6", hatBot: "#15803d", trim: "#bbf7d0"
+        },
+        {
+          id: "eevee", category: "pokemon", archetype: "eevee", badge: "Pokémon • Thường",
+          name: "Eevee",
+          desc: "Hệ Thường: +12% EXP & +8% sát thương mọi phép thuật",
+          cost: 200,
+          robeTop: "#d97706", robeMid: "#b45309", robeBot: "#78350f",
+          cape: "#fef3c7", scarf: "#fef3c7", hatTop: "#f59e0b", hatBot: "#92400e", trim: "#fef08a"
+        },
+        {
+          id: "jigglypuff", category: "pokemon", archetype: "jigglypuff", badge: "Pokémon • Tiên",
+          name: "Jigglypuff",
+          desc: "Hệ Tiên: +18% hồi máu & +10% sát thương Tuyệt Chiêu",
+          cost: 200,
+          robeTop: "#f9a8d4", robeMid: "#f472b6", robeBot: "#db2777",
+          cape: "#fbcfe8", scarf: "#38bdf8", hatTop: "#f472b6", hatBot: "#be185d", trim: "#fdf2f8"
+        },
+        {
+          id: "gengar", category: "pokemon", archetype: "gengar", badge: "Pokémon • Ma",
+          name: "Gengar",
+          desc: "Hệ Ma: +12% sát thương mọi phép & +10% sát thương chí mạng",
+          cost: 260,
+          robeTop: "#7c3aed", robeMid: "#5b21b6", robeBot: "#2e1065",
+          cape: "#4c1d95", scarf: "#ef4444", hatTop: "#6d28d9", hatBot: "#3b0764", trim: "#f43f5e"
         }
       ];
 
@@ -3074,6 +3143,742 @@
         return SKINS.find((s) => s.id === state.equippedSkin) || SKINS[0];
       }
 
+      function getSkinBonuses(skinId = state.equippedSkin) {
+        const b = {
+          allDmgMult: 1,
+          fireDmgMult: 1,
+          lightningDmgMult: 1,
+          ultDmgMult: 1,
+          healMult: 1,
+          goldMult: 1,
+          expMult: 1,
+          bonusDef: 0,
+          bonusCritChance: 0,
+          bonusCritMult: 0,
+          burnChance: 0.6,
+          onCastHealPct: 0
+        };
+        if (skinId === "flame") { b.fireDmgMult = 1.1; }
+        else if (skinId === "galaxy") { b.goldMult = 1.15; b.expMult = 1.15; }
+        else if (skinId === "doraemon") { b.goldMult = 1.12; b.healMult = 1.15; }
+        else if (skinId === "hellokitty") { b.healMult = 1.22; b.goldMult = 1.08; }
+        else if (skinId === "pikachu") { b.lightningDmgMult = 1.15; b.bonusCritChance = 0.06; }
+        else if (skinId === "charmander") { b.fireDmgMult = 1.15; b.burnChance = 0.8; }
+        else if (skinId === "squirtle") { b.bonusDef = 5; }
+        else if (skinId === "bulbasaur") { b.onCastHealPct = 0.06; }
+        else if (skinId === "eevee") { b.expMult = 1.12; b.allDmgMult = 1.08; }
+        else if (skinId === "jigglypuff") { b.healMult = 1.18; b.ultDmgMult = 1.1; }
+        else if (skinId === "gengar") { b.allDmgMult = 1.12; b.bonusCritMult = 0.1; }
+        return b;
+      }
+
+      function drawCharacterSprite(c, skin, t, playerState) {
+        const p = playerState || { lungeX: 0, staffLevel: 1 };
+        const arch = (skin && skin.archetype) || "wizard";
+        c.save();
+
+        if (arch === "doraemon") {
+          const propWave = Math.sin(t * 16) * 18;
+          // Đuôi đỏ
+          c.fillStyle = "#ef4444";
+          c.beginPath();
+          c.arc(-28, -12, 7, 0, Math.PI * 2);
+          c.fill();
+          // Thân tròn xanh
+          c.fillStyle = "#0ea5e9";
+          c.beginPath();
+          c.ellipse(0, -24, 27, 29, 0, 0, Math.PI * 2);
+          c.fill();
+          // Bụng trắng & túi thần kỳ
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.ellipse(3, -22, 20, 22, 0, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#0284c7";
+          c.lineWidth = 2;
+          c.beginPath();
+          c.arc(3, -21, 13, 0, Math.PI);
+          c.closePath();
+          c.stroke();
+          // Tay tròn trắng
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(-25, -24, 7, 0, Math.PI * 2);
+          c.arc(28, -28, 7, 0, Math.PI * 2);
+          c.fill();
+          // Chân trắng
+          c.beginPath();
+          c.ellipse(-12, 7, 10, 6, 0, 0, Math.PI * 2);
+          c.ellipse(12, 7, 10, 6, 0, 0, Math.PI * 2);
+          c.fill();
+          // Vòng cổ đỏ & chuông vàng
+          c.fillStyle = "#ef4444";
+          c.beginPath();
+          if (c.roundRect) c.roundRect(-21, -53, 42, 7, 3);
+          else c.rect(-21, -53, 42, 7);
+          c.fill();
+          c.fillStyle = "#facc15";
+          c.beginPath();
+          c.arc(4, -46, 6.5, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#92400e";
+          c.lineWidth = 1.8;
+          c.stroke();
+          // Đầu tròn xanh
+          c.fillStyle = "#0ea5e9";
+          c.beginPath();
+          c.arc(0, -78, 30, 0, Math.PI * 2);
+          c.fill();
+          // Mặt trắng
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.ellipse(2, -74, 24, 22, 0, 0, Math.PI * 2);
+          c.fill();
+          // Mắt
+          c.fillStyle = "#ffffff";
+          c.strokeStyle = "#0f172a";
+          c.lineWidth = 1.6;
+          c.beginPath();
+          c.ellipse(-4, -90, 6.5, 8.5, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.beginPath();
+          c.ellipse(10, -90, 6.5, 8.5, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.fillStyle = "#0f172a";
+          c.beginPath();
+          c.arc(-2, -90, 2.5, 0, Math.PI * 2);
+          c.arc(11, -90, 2.5, 0, Math.PI * 2);
+          c.fill();
+          // Mũi đỏ & miệng cười
+          c.fillStyle = "#ef4444";
+          c.beginPath();
+          c.arc(4, -81, 4.5, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#0f172a";
+          c.lineWidth = 1.8;
+          c.beginPath();
+          c.moveTo(4, -76);
+          c.lineTo(4, -64);
+          c.moveTo(-12, -67);
+          c.quadraticCurveTo(4, -56, 18, -67);
+          c.stroke();
+          // Râu mèo
+          for (const wy of [-78, -73, -68]) {
+            c.beginPath();
+            c.moveTo(-19, wy);
+            c.lineTo(-6, wy + (wy === -73 ? 0 : wy < -73 ? 2 : -2));
+            c.moveTo(23, wy);
+            c.lineTo(12, wy + (wy === -73 ? 0 : wy < -73 ? 2 : -2));
+            c.stroke();
+          }
+          // Chong chóng tre quay trên đầu
+          c.fillStyle = "#facc15";
+          c.fillRect(-2, -118, 4, 11);
+          c.strokeStyle = "#fde047";
+          c.lineWidth = 3.5;
+          c.beginPath();
+          c.moveTo(-propWave, -118);
+          c.lineTo(propWave, -118);
+          c.stroke();
+          c.restore();
+          return;
+        }
+
+        if (arch === "hellokitty") {
+          // Áo trắng & yếm hồng phấn
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(0, -34, 18, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#ec4899";
+          c.beginPath();
+          c.moveTo(-17, -42);
+          c.lineTo(17, -42);
+          c.lineTo(25, 8);
+          c.quadraticCurveTo(0, 14, -25, 8);
+          c.closePath();
+          c.fill();
+          // Cúc vàng trên yếm
+          c.fillStyle = "#fde047";
+          c.beginPath();
+          c.arc(-9, -37, 3, 0, Math.PI * 2);
+          c.arc(9, -37, 3, 0, Math.PI * 2);
+          c.fill();
+          // Tay & chân trắng
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(-22, -28, 6.5, 0, Math.PI * 2);
+          c.arc(23, -28, 6.5, 0, Math.PI * 2);
+          c.ellipse(-10, 9, 8, 5, 0, 0, Math.PI * 2);
+          c.ellipse(10, 9, 8, 5, 0, 0, Math.PI * 2);
+          c.fill();
+          // Tai mèo trắng
+          c.beginPath();
+          c.moveTo(-24, -84); c.lineTo(-27, -110); c.lineTo(-7, -96);
+          c.closePath();
+          c.moveTo(24, -84); c.lineTo(27, -110); c.lineTo(7, -96);
+          c.closePath();
+          c.fill();
+          // Đầu oval trắng
+          c.beginPath();
+          c.ellipse(0, -76, 30, 24, 0, 0, Math.PI * 2);
+          c.fill();
+          // Nơ đỏ đặc trưng bên tai phải
+          c.save();
+          c.translate(18, -98);
+          c.rotate(0.28);
+          c.fillStyle = "#ef4444";
+          c.beginPath();
+          c.ellipse(-8, 0, 8, 6, -0.3, 0, Math.PI * 2);
+          c.ellipse(8, 0, 8, 6, 0.3, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#dc2626";
+          c.beginPath();
+          c.arc(0, 0, 4.5, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+          // Mắt đen & mũi vàng
+          c.fillStyle = "#0f172a";
+          c.beginPath();
+          c.ellipse(-10, -75, 3.2, 4.5, 0, 0, Math.PI * 2);
+          c.ellipse(11, -75, 3.2, 4.5, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#facc15";
+          c.beginPath();
+          c.ellipse(1, -69, 4.2, 3, 0, 0, Math.PI * 2);
+          c.fill();
+          // Râu mèo
+          c.strokeStyle = "#334155";
+          c.lineWidth = 1.8;
+          for (const wy of [-78, -73, -68]) {
+            c.beginPath();
+            c.moveTo(-34, wy); c.lineTo(-21, wy + 1);
+            c.moveTo(34, wy); c.lineTo(21, wy + 1);
+            c.stroke();
+          }
+          // Đũa phép trái tim
+          c.save();
+          c.translate(32, -36 + Math.sin(t * 4.5) * 4);
+          c.strokeStyle = "#fda4af";
+          c.lineWidth = 4;
+          c.beginPath();
+          c.moveTo(0, 32); c.lineTo(0, -28);
+          c.stroke();
+          c.fillStyle = "#f43f5e";
+          c.beginPath();
+          c.arc(-4, -33, 5.5, 0, Math.PI * 2);
+          c.arc(4, -33, 5.5, 0, Math.PI * 2);
+          c.moveTo(-9, -31); c.lineTo(0, -21); c.lineTo(9, -31);
+          c.fill();
+          c.restore();
+          c.restore();
+          return;
+        }
+
+        if (arch === "pikachu") {
+          const earWag = Math.sin(t * 4) * 0.08;
+          // Đuôi tia sét
+          c.save();
+          c.translate(-18, -14);
+          c.rotate(-0.2 + Math.sin(t * 7) * 0.14);
+          c.fillStyle = "#facc15";
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.lineTo(-18, -14); c.lineTo(-9, -22);
+          c.lineTo(-28, -42); c.lineTo(-14, -52);
+          c.lineTo(-5, -30); c.lineTo(-12, -22);
+          c.closePath();
+          c.fill();
+          c.fillStyle = "#92400e";
+          c.fillRect(-10, -4, 12, 7);
+          c.restore();
+          // Thân vàng
+          c.fillStyle = "#facc15";
+          c.beginPath();
+          c.ellipse(0, -24, 23, 27, 0, 0, Math.PI * 2);
+          c.fill();
+          // Chân vàng
+          c.beginPath();
+          c.ellipse(-11, 7, 9, 5, 0, 0, Math.PI * 2);
+          c.ellipse(11, 7, 9, 5, 0, 0, Math.PI * 2);
+          c.fill();
+          // Tai dài chóp đen
+          for (const dir of [-1, 1]) {
+            c.save();
+            c.translate(dir * 14, -84);
+            c.rotate(dir * (0.38 + earWag));
+            c.fillStyle = "#facc15";
+            c.beginPath();
+            c.ellipse(0, -18, 6.5, 22, 0, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = "#0f172a";
+            c.beginPath();
+            c.ellipse(0, -32, 5.2, 9, 0, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+          }
+          // Đầu vàng
+          c.fillStyle = "#facc15";
+          c.beginPath();
+          c.ellipse(0, -68, 26, 23, 0, 0, Math.PI * 2);
+          c.fill();
+          // Má đỏ phát điện
+          c.fillStyle = "#ef4444";
+          c.beginPath();
+          c.arc(-15, -62, 6, 0, Math.PI * 2);
+          c.arc(17, -62, 6, 0, Math.PI * 2);
+          c.fill();
+          // Mắt & miệng
+          c.fillStyle = "#0f172a";
+          c.beginPath();
+          c.arc(-7, -71, 4.2, 0, Math.PI * 2);
+          c.arc(11, -71, 4.2, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(-8.2, -72.5, 1.5, 0, Math.PI * 2);
+          c.arc(9.8, -72.5, 1.5, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#78350f";
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(-3, -61); c.quadraticCurveTo(2, -56, 7, -61);
+          c.stroke();
+          // Tia điện nhỏ quanh má
+          c.strokeStyle = "#fef08a";
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(24, -64); c.lineTo(31, -70 + Math.sin(t * 14) * 3); c.lineTo(27, -58);
+          c.stroke();
+          c.restore();
+          return;
+        }
+
+        if (arch === "charmander") {
+          const flameFlicker = Math.sin(t * 12) * 3;
+          // Đuôi cam + ngọn lửa rực cháy
+          c.strokeStyle = "#ea580c";
+          c.lineWidth = 10;
+          c.lineCap = "round";
+          c.beginPath();
+          c.moveTo(-16, -6);
+          c.quadraticCurveTo(-38, -8, -36, -34);
+          c.stroke();
+          c.fillStyle = "#ef4444";
+          c.beginPath();
+          c.arc(-36, -42, 10 + flameFlicker * 0.4, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#fde047";
+          c.beginPath();
+          c.arc(-36, -40, 5.5, 0, Math.PI * 2);
+          c.fill();
+          // Thân cam & bụng kem
+          c.fillStyle = "#fb923c";
+          c.beginPath();
+          c.ellipse(0, -24, 22, 27, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#fef3c7";
+          c.beginPath();
+          c.ellipse(5, -22, 14, 20, 0, 0, Math.PI * 2);
+          c.fill();
+          // Chân
+          c.fillStyle = "#fb923c";
+          c.beginPath();
+          c.ellipse(-10, 7, 9, 5.5, 0, 0, Math.PI * 2);
+          c.ellipse(10, 7, 9, 5.5, 0, 0, Math.PI * 2);
+          c.fill();
+          // Đầu cam
+          c.beginPath();
+          c.ellipse(2, -68, 24, 22, 0, 0, Math.PI * 2);
+          c.fill();
+          // Mắt xanh ngọc
+          c.fillStyle = "#0284c7";
+          c.beginPath();
+          c.ellipse(8, -71, 4.8, 6.2, 0, 0, Math.PI * 2);
+          c.ellipse(-7, -71, 4.2, 6, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(9, -73, 1.8, 0, Math.PI * 2);
+          c.arc(-6, -73, 1.6, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+          return;
+        }
+
+        if (arch === "squirtle") {
+          // Mai rùa nâu phía sau & đuôi xoắn xanh
+          c.fillStyle = "#38bdf8";
+          c.beginPath();
+          c.arc(-30, -14, 11, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#92400e";
+          c.beginPath();
+          c.ellipse(-8, -24, 23, 28, -0.1, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#fef3c7";
+          c.lineWidth = 4;
+          c.stroke();
+          // Thân xanh & bụng vàng nhạt
+          c.fillStyle = "#38bdf8";
+          c.beginPath();
+          c.ellipse(4, -24, 20, 26, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#fef3c7";
+          c.beginPath();
+          c.ellipse(8, -23, 14, 20, 0, 0, Math.PI * 2);
+          c.fill();
+          // Chân
+          c.fillStyle = "#38bdf8";
+          c.beginPath();
+          c.ellipse(-8, 7, 9, 5.5, 0, 0, Math.PI * 2);
+          c.ellipse(12, 7, 9, 5.5, 0, 0, Math.PI * 2);
+          c.fill();
+          // Đầu tròn xanh
+          c.beginPath();
+          c.arc(5, -67, 23, 0, Math.PI * 2);
+          c.fill();
+          // Mắt đỏ nâu to & nụ cười
+          c.fillStyle = "#7f1d1d";
+          c.beginPath();
+          c.ellipse(0, -70, 4, 5.5, 0, 0, Math.PI * 2);
+          c.ellipse(14, -70, 4, 5.5, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(1, -72, 1.5, 0, Math.PI * 2);
+          c.arc(15, -72, 1.5, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#0369a1";
+          c.lineWidth = 2;
+          c.beginPath();
+          c.arc(7, -61, 8, 0.15, Math.PI - 0.25);
+          c.stroke();
+          c.restore();
+          return;
+        }
+
+        if (arch === "bulbasaur") {
+          // Nụ hoa khổng lồ trên lưng
+          c.fillStyle = "#16a34a";
+          c.beginPath();
+          c.moveTo(-30, -34);
+          c.quadraticCurveTo(-24, -76, -6, -78);
+          c.quadraticCurveTo(10, -74, 8, -32);
+          c.closePath();
+          c.fill();
+          c.fillStyle = "#4ade80";
+          c.beginPath();
+          c.ellipse(-8, -72, 9, 6, -0.2, 0, Math.PI * 2);
+          c.fill();
+          // Thân xanh ngọc & đốm xanh đậm
+          c.fillStyle = "#2dd4bf";
+          c.beginPath();
+          c.ellipse(-2, -20, 27, 20, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#0f766e";
+          c.beginPath();
+          c.arc(-16, -18, 5, 0, Math.PI * 2);
+          c.arc(4, -12, 4, 0, Math.PI * 2);
+          c.fill();
+          // 4 chân mập
+          c.fillStyle = "#2dd4bf";
+          c.fillRect(-20, -6, 9, 13);
+          c.fillRect(6, -6, 9, 13);
+          // Đầu rộng & tai tam giác
+          c.beginPath();
+          c.moveTo(-4, -56); c.lineTo(-10, -68); c.lineTo(2, -58);
+          c.moveTo(14, -56); c.lineTo(18, -68); c.lineTo(23, -55);
+          c.fill();
+          c.beginPath();
+          c.ellipse(10, -40, 22, 18, 0, 0, Math.PI * 2);
+          c.fill();
+          // Mắt đỏ hồng
+          c.fillStyle = "#e11d48";
+          c.beginPath();
+          c.ellipse(4, -42, 4, 5, 0, 0, Math.PI * 2);
+          c.ellipse(19, -42, 4, 5, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(5, -44, 1.5, 0, Math.PI * 2);
+          c.arc(20, -44, 1.5, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+          return;
+        }
+
+        if (arch === "eevee") {
+          // Đuôi xù nâu chóp kem
+          c.save();
+          c.translate(-22, -16);
+          c.rotate(-0.35 + Math.sin(t * 5) * 0.1);
+          c.fillStyle = "#b45309";
+          c.beginPath();
+          c.ellipse(0, -22, 12, 24, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#fef3c7";
+          c.beginPath();
+          c.arc(0, -38, 10, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+          // Thân nâu
+          c.fillStyle = "#b45309";
+          c.beginPath();
+          c.ellipse(0, -22, 20, 24, 0, 0, Math.PI * 2);
+          c.fill();
+          // Bờm lông cổ kem bông xù
+          c.fillStyle = "#fef3c7";
+          for (const px of [-14, -5, 5, 14]) {
+            c.beginPath();
+            c.arc(px, -44, 9, 0, Math.PI * 2);
+            c.fill();
+          }
+          // Tai thỏ dài
+          for (const dir of [-1, 1]) {
+            c.save();
+            c.translate(dir * 13, -78);
+            c.rotate(dir * 0.38);
+            c.fillStyle = "#b45309";
+            c.beginPath();
+            c.ellipse(0, -18, 7, 21, 0, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = "#451a03";
+            c.beginPath();
+            c.ellipse(0, -17, 3.5, 13, 0, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+          }
+          // Đầu nâu
+          c.fillStyle = "#b45309";
+          c.beginPath();
+          c.arc(0, -64, 22, 0, Math.PI * 2);
+          c.fill();
+          // Mắt nâu to lấp lánh
+          c.fillStyle = "#1e1b4b";
+          c.beginPath();
+          c.ellipse(-7, -65, 4, 5.2, 0, 0, Math.PI * 2);
+          c.ellipse(9, -65, 4, 5.2, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(-8, -67, 1.6, 0, Math.PI * 2);
+          c.arc(8, -67, 1.6, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+          return;
+        }
+
+        if (arch === "jigglypuff") {
+          const bounce = Math.abs(Math.sin(t * 4.5)) * 4;
+          c.translate(0, -bounce);
+          // Tai mèo hồng
+          c.fillStyle = "#f9a8d4";
+          c.beginPath();
+          c.moveTo(-25, -58); c.lineTo(-30, -86); c.lineTo(-8, -72);
+          c.closePath();
+          c.moveTo(25, -58); c.lineTo(30, -86); c.lineTo(8, -72);
+          c.closePath();
+          c.fill();
+          c.fillStyle = "#334155";
+          c.beginPath();
+          c.moveTo(-24, -64); c.lineTo(-27, -79); c.lineTo(-13, -71);
+          c.closePath();
+          c.moveTo(24, -64); c.lineTo(27, -79); c.lineTo(13, -71);
+          c.closePath();
+          c.fill();
+          // Thân cầu hồng phấn
+          c.fillStyle = "#f9a8d4";
+          c.beginPath();
+          c.arc(0, -38, 33, 0, Math.PI * 2);
+          c.fill();
+          // Chân hồng
+          c.beginPath();
+          c.ellipse(-12, -4, 9, 5, 0, 0, Math.PI * 2);
+          c.ellipse(12, -4, 9, 5, 0, 0, Math.PI * 2);
+          c.fill();
+          // Chỏm tóc xoăn trên trán
+          c.fillStyle = "#f472b6";
+          c.beginPath();
+          c.arc(2, -68, 9, 0, Math.PI * 2);
+          c.fill();
+          // Mắt xanh ngọc to tròn
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(-10, -40, 9.5, 0, Math.PI * 2);
+          c.arc(12, -40, 9.5, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#0ea5e9";
+          c.beginPath();
+          c.arc(-9, -40, 6.5, 0, Math.PI * 2);
+          c.arc(13, -40, 6.5, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(-11, -43, 2.5, 0, Math.PI * 2);
+          c.arc(11, -43, 2.5, 0, Math.PI * 2);
+          c.fill();
+          // Micro hát
+          c.fillStyle = "#334155";
+          c.fillRect(28, -42, 4, 20);
+          c.fillStyle = "#38bdf8";
+          c.beginPath();
+          c.arc(30, -44, 5, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+          return;
+        }
+
+        if (arch === "gengar") {
+          // Khí tím ma mị
+          c.fillStyle = `rgba(168, 85, 247, ${0.25 + 0.15 * Math.sin(t * 6)})`;
+          c.beginPath();
+          c.arc(-34, -52 + Math.sin(t * 5) * 5, 8, 0, Math.PI * 2);
+          c.arc(34, -36 + Math.cos(t * 4.5) * 5, 7, 0, Math.PI * 2);
+          c.fill();
+          // Tai nhọn & gai nhọn trên đỉnh đầu
+          c.fillStyle = "#5b21b6";
+          c.beginPath();
+          c.moveTo(-26, -64); c.lineTo(-34, -104); c.lineTo(-10, -80);
+          c.lineTo(0, -96);
+          c.lineTo(10, -80); c.lineTo(34, -104); c.lineTo(26, -64);
+          c.closePath();
+          c.fill();
+          // Thân tròn mũm mĩm tím đậm
+          c.fillStyle = "#6d28d9";
+          c.beginPath();
+          c.ellipse(0, -40, 34, 38, 0, 0, Math.PI * 2);
+          c.fill();
+          // Chân & tay
+          c.fillStyle = "#5b21b6";
+          c.beginPath();
+          c.ellipse(-15, 2, 10, 7, 0, 0, Math.PI * 2);
+          c.ellipse(15, 2, 10, 7, 0, 0, Math.PI * 2);
+          c.fill();
+          // Mắt tam giác đỏ rực
+          c.fillStyle = "#ef4444";
+          c.beginPath();
+          c.moveTo(-20, -54); c.lineTo(-5, -45); c.lineTo(-18, -40);
+          c.closePath();
+          c.moveTo(22, -54); c.lineTo(7, -45); c.lineTo(20, -40);
+          c.closePath();
+          c.fill();
+          // Nụ cười răng trắng rộng
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.moveTo(-22, -30);
+          c.quadraticCurveTo(0, -14, 22, -30);
+          c.quadraticCurveTo(0, -24, -22, -30);
+          c.closePath();
+          c.fill();
+          c.restore();
+          return;
+        }
+
+        // Mặc định: Pháp Sư Học Viện (star, flame, galaxy)
+        c.fillStyle = skin.cape;
+        c.beginPath();
+        c.moveTo(-12, -52);
+        c.quadraticCurveTo(-48, -20 + Math.sin(t * 5) * 6, -42, 8);
+        c.lineTo(-10, 4);
+        c.closePath();
+        c.fill();
+
+        const robeGrad = c.createLinearGradient(0, -64, 0, 10);
+        robeGrad.addColorStop(0, skin.robeTop);
+        robeGrad.addColorStop(0.5, skin.robeMid);
+        robeGrad.addColorStop(1, skin.robeBot);
+        c.fillStyle = robeGrad;
+        c.beginPath();
+        c.moveTo(-16, -58);
+        c.lineTo(16, -58);
+        c.lineTo(28, 10);
+        c.quadraticCurveTo(0, 18, -28, 10);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = skin.trim;
+        c.fillRect(-5, -56, 10, 66);
+        c.beginPath();
+        if (c.roundRect) c.roundRect(-19, -24, 38, 8, 4);
+        else c.rect(-19, -24, 38, 8);
+        c.fill();
+
+        c.fillStyle = skin.scarf;
+        c.beginPath();
+        c.ellipse(0, -56, 20, 8, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = "#fde68a";
+        c.beginPath();
+        c.arc(0, -76, 19, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = "#0f172a";
+        c.beginPath();
+        c.ellipse(6, -77, 4, 5, 0, 0, Math.PI * 2);
+        c.ellipse(14, -77, 3.2, 4.5, 0, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = skin.scarf;
+        c.beginPath();
+        c.arc(7, -78, 1.8, 0, Math.PI * 2);
+        c.arc(15, -78, 1.5, 0, Math.PI * 2);
+        c.fill();
+
+        const hatGrad = c.createLinearGradient(-20, -135, 25, -88);
+        hatGrad.addColorStop(0, skin.hatTop);
+        hatGrad.addColorStop(1, skin.hatBot);
+        c.fillStyle = hatGrad;
+        c.beginPath();
+        c.ellipse(0, -90, 32, 9, -0.06, 0, Math.PI * 2);
+        c.fill();
+        c.beginPath();
+        c.moveTo(-22, -91);
+        c.quadraticCurveTo(-8, -138, -24, -142);
+        c.quadraticCurveTo(10, -128, 22, -91);
+        c.closePath();
+        c.fill();
+
+        c.strokeStyle = skin.trim;
+        c.lineWidth = 4;
+        c.beginPath();
+        c.moveTo(-20, -92);
+        c.quadraticCurveTo(0, -86, 20, -92);
+        c.stroke();
+
+        const staffBob = Math.sin(t * 4.5 + 1) * 4;
+        c.save();
+        c.translate(34, -36 + staffBob);
+        c.rotate(0.18 + (p.lungeX > 5 ? 0.35 : 0));
+        c.strokeStyle = "#92400e";
+        c.lineWidth = 6;
+        c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(0, 42);
+        c.lineTo(0, -42);
+        c.stroke();
+        c.strokeStyle = skin.trim;
+        c.lineWidth = 3;
+        c.beginPath();
+        c.arc(0, -50, 12, 0.4, Math.PI * 2 - 0.4);
+        c.stroke();
+
+        const orbColor = p.staffLevel >= 4 ? "#f472b6" : p.staffLevel >= 2 ? "#facc15" : "#38bdf8";
+        const orbGlow = c.createRadialGradient(0, -50, 2, 0, -50, 24);
+        orbGlow.addColorStop(0, "#ffffff");
+        orbGlow.addColorStop(0.35, orbColor);
+        orbGlow.addColorStop(1, "rgba(56, 189, 248, 0)");
+        c.fillStyle = orbGlow;
+        c.beginPath();
+        c.arc(0, -50, 24, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        c.restore();
+      }
+
       function drawPlayerWizard(x, groundY, scale, t) {
         const p = state.player;
         const skin = getEquippedSkinObj();
@@ -3103,109 +3908,7 @@
           ctx.stroke();
         }
 
-        // Áo choàng bay phía sau
-        ctx.fillStyle = skin.cape;
-        ctx.beginPath();
-        ctx.moveTo(-12, -52);
-        ctx.quadraticCurveTo(-48, -20 + Math.sin(t * 5) * 6, -42, 8);
-        ctx.lineTo(-10, 4);
-        ctx.closePath();
-        ctx.fill();
-
-        // Thân áo choàng
-        const robeGrad = ctx.createLinearGradient(0, -64, 0, 10);
-        robeGrad.addColorStop(0, skin.robeTop);
-        robeGrad.addColorStop(0.5, skin.robeMid);
-        robeGrad.addColorStop(1, skin.robeBot);
-        ctx.fillStyle = robeGrad;
-        ctx.beginPath();
-        ctx.moveTo(-16, -58);
-        ctx.lineTo(16, -58);
-        ctx.lineTo(28, 10);
-        ctx.quadraticCurveTo(0, 18, -28, 10);
-        ctx.closePath();
-        ctx.fill();
-
-        // Viền trang trí & thắt lưng
-        ctx.fillStyle = skin.trim;
-        ctx.fillRect(-5, -56, 10, 66);
-        ctx.beginPath();
-        ctx.roundRect(-19, -24, 38, 8, 4);
-        ctx.fill();
-
-        // Khăn quàng cổ
-        ctx.fillStyle = skin.scarf;
-        ctx.beginPath();
-        ctx.ellipse(0, -56, 20, 8, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Đầu & khuôn mặt
-        ctx.fillStyle = "#fde68a";
-        ctx.beginPath();
-        ctx.arc(0, -76, 19, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.ellipse(6, -77, 4, 5, 0, 0, Math.PI * 2);
-        ctx.ellipse(14, -77, 3.2, 4.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = skin.scarf;
-        ctx.beginPath();
-        ctx.arc(7, -78, 1.8, 0, Math.PI * 2);
-        ctx.arc(15, -78, 1.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Nón Pháp Sư
-        const hatGrad = ctx.createLinearGradient(-20, -135, 25, -88);
-        hatGrad.addColorStop(0, skin.hatTop);
-        hatGrad.addColorStop(1, skin.hatBot);
-        ctx.fillStyle = hatGrad;
-        ctx.beginPath();
-        ctx.ellipse(0, -90, 32, 9, -0.06, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(-22, -91);
-        ctx.quadraticCurveTo(-8, -138, -24, -142);
-        ctx.quadraticCurveTo(10, -128, 22, -91);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.strokeStyle = skin.trim;
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(-20, -92);
-        ctx.quadraticCurveTo(0, -86, 20, -92);
-        ctx.stroke();
-
-        // Gậy phép
-        const staffBob = Math.sin(t * 4.5 + 1) * 4;
-        ctx.save();
-        ctx.translate(34, -36 + staffBob);
-        ctx.rotate(0.18 + (p.lungeX > 5 ? 0.35 : 0));
-        ctx.strokeStyle = "#92400e";
-        ctx.lineWidth = 6;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(0, 42);
-        ctx.lineTo(0, -42);
-        ctx.stroke();
-        ctx.strokeStyle = skin.trim;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(0, -50, 12, 0.4, Math.PI * 2 - 0.4);
-        ctx.stroke();
-
-        const orbColor = p.staffLevel >= 4 ? "#f472b6" : p.staffLevel >= 2 ? "#facc15" : "#38bdf8";
-        const orbGlow = ctx.createRadialGradient(0, -50, 2, 0, -50, 24);
-        orbGlow.addColorStop(0, "#ffffff");
-        orbGlow.addColorStop(0.35, orbColor);
-        orbGlow.addColorStop(1, "rgba(56, 189, 248, 0)");
-        ctx.fillStyle = orbGlow;
-        ctx.beginPath();
-        ctx.arc(0, -50, 24, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        drawCharacterSprite(ctx, skin, t, p);
 
         // Lá Chắn Phép (khi dùng Ánh Sáng Hộ Mệnh)
         if (p.shieldActive) {
@@ -4197,15 +4900,15 @@
       }
 
       function getPlayerDefense() {
-        return (state.player.robeLevel - 1) * 3;
+        return (state.player.robeLevel - 1) * 3 + getSkinBonuses().bonusDef;
       }
 
       function getCritChance(baseChance) {
-        return Math.min(0.85, baseChance + (state.player.ringLevel - 1) * 0.06);
+        return Math.min(0.9, baseChance + (state.player.ringLevel - 1) * 0.06 + getSkinBonuses().bonusCritChance);
       }
 
       function getCritMultiplier(baseMult) {
-        return baseMult + (state.player.ringLevel - 1) * 0.1;
+        return baseMult + (state.player.ringLevel - 1) * 0.1 + getSkinBonuses().bonusCritMult;
       }
 
       function spawnStageMonster(stageNum) {
@@ -4573,13 +5276,20 @@
         const comboMult = getComboMultiplier();
         const speedMult = isFastBonus ? 1.25 : 1;
         const atk = getPlayerAttackPower();
-        const skinBonusFire = state.equippedSkin === "flame" ? 1.1 : 1;
+        const sb = getSkinBonuses();
+
+        if (skillKey !== "heal" && sb.onCastHealPct > 0) {
+          const regen = Math.max(4, Math.round(p.maxHp * sb.onCastHealPct));
+          p.hp = Math.min(p.maxHp, p.hp + regen);
+          p.healGlow = 0.7;
+          spawnFloatingText(playerX, groundY - 96, `+${regen} HP (Hệ Cỏ)`, "#4ade80", 0.92);
+        }
 
         p.lungeX = 34;
 
         if (skillKey === "heal") {
           sound.castHeal();
-          const healAmt = Math.round((28 + p.level * 9) * (isFastBonus ? 1.25 : 1));
+          const healAmt = Math.round((28 + p.level * 9) * sb.healMult * (isFastBonus ? 1.25 : 1));
           p.hp = Math.min(p.maxHp, p.hp + healAmt);
           p.shieldActive = true;
           p.healGlow = 1.2;
@@ -4598,8 +5308,8 @@
           sound.castFire();
           const isCrit = Math.random() < getCritChance(0.18);
           const critMult = isCrit ? getCritMultiplier(1.5) : 1;
-          const dmg = Math.round(atk * 1.05 * skinBonusFire * comboMult * speedMult * critMult);
-          const causeBurn = Math.random() < 0.6;
+          const dmg = Math.round(atk * 1.05 * sb.allDmgMult * sb.fireDmgMult * comboMult * speedMult * critMult);
+          const causeBurn = Math.random() < sb.burnChance;
 
           projectiles.push({
             x1: startX, y1: startY, x2: targetX, y2: targetY,
@@ -4622,7 +5332,7 @@
           sound.castLightning();
           const isCrit = Math.random() < getCritChance(0.38);
           const critMult = isCrit ? getCritMultiplier(1.55) : 1;
-          const dmg = Math.round(atk * 1.48 * comboMult * speedMult * critMult);
+          const dmg = Math.round(atk * 1.48 * sb.allDmgMult * sb.lightningDmgMult * comboMult * speedMult * critMult);
 
           spawnLightningBolt(startX, startY - 20, targetX, targetY, "#38bdf8");
           spawnLightningBolt(targetX + 10, 0, targetX, targetY, "#e0f2fe");
@@ -4637,7 +5347,7 @@
 
         if (skillKey === "ultimate") {
           sound.castUltimate();
-          const dmg = Math.round(atk * 2.7 * comboMult * speedMult * getCritMultiplier(1));
+          const dmg = Math.round(atk * 2.7 * sb.allDmgMult * sb.ultDmgMult * comboMult * speedMult * getCritMultiplier(1));
           const ultHeal = Math.round(p.maxHp * 0.15);
           p.hp = Math.min(p.maxHp, p.hp + ultHeal);
           p.combo = 0;
@@ -4981,9 +5691,9 @@
         const m = state.monster;
         sound.levelUp();
 
-        const skinMult = state.equippedSkin === "galaxy" ? 1.15 : 1;
-        const goldGain = Math.round(m.goldReward * skinMult);
-        const expGain = Math.round(m.expReward * skinMult);
+        const sb = getSkinBonuses();
+        const goldGain = Math.round(m.goldReward * sb.goldMult);
+        const expGain = Math.round(m.expReward * sb.expMult);
 
         p.gold += goldGain;
         p.exp += expGain;
@@ -5131,37 +5841,93 @@
           : "py-2 rounded-xl bg-white/10 text-slate-200 font-black text-xs sm:text-sm";
       }
 
+      let selectedSkinCategory = "all";
+
       function renderSkinsShop() {
         dom.shopPanelSkins.innerHTML = "";
-        SKINS.forEach((skin) => {
+
+        const catBar = document.createElement("div");
+        catBar.className = "flex items-center gap-1.5 overflow-x-auto pb-1 mb-2";
+        [
+          { id: "all", label: `Tất cả (${SKINS.length})` },
+          { id: "wizard", label: "🧙 Pháp Sư" },
+          { id: "cartoon", label: "🎀 Hoạt Hình" },
+          { id: "pokemon", label: "⚡ Pokémon" }
+        ].forEach((cat) => {
+          const tabBtn = document.createElement("button");
+          tabBtn.type = "button";
+          const active = selectedSkinCategory === cat.id;
+          tabBtn.className = active
+            ? "shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs"
+            : "shrink-0 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold text-xs";
+          tabBtn.textContent = cat.label;
+          tabBtn.addEventListener("click", () => {
+            sound.click();
+            selectedSkinCategory = cat.id;
+            renderSkinsShop();
+          });
+          catBar.appendChild(tabBtn);
+        });
+        dom.shopPanelSkins.appendChild(catBar);
+
+        const listBox = document.createElement("div");
+        listBox.className = "space-y-2.5 max-h-[48dvh] overflow-y-auto modal-scroll pr-1";
+
+        SKINS.filter((s) => selectedSkinCategory === "all" || s.category === selectedSkinCategory).forEach((skin) => {
           const owned = state.ownedSkins.includes(skin.id);
           const equipped = state.equippedSkin === skin.id;
 
           const card = document.createElement("div");
-          card.className = "glass-light rounded-2xl p-3 flex items-center justify-between gap-3";
-          card.innerHTML = `
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-9 h-9 rounded-xl shrink-0 border border-white/30" style="background: linear-gradient(135deg, ${skin.robeTop}, ${skin.robeBot});"></span>
-              <div class="min-w-0">
-                <div class="font-black text-sm text-white truncate">${skin.name}</div>
-                <div class="text-xs text-slate-300 font-semibold">${skin.desc}</div>
-              </div>
+          card.className = `glass-light rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-2.5 border ${equipped ? "border-emerald-400/50 bg-emerald-500/10" : "border-white/10"}`;
+
+          const leftWrap = document.createElement("div");
+          leftWrap.className = "flex items-center gap-2.5 min-w-0";
+
+          const avatarBox = document.createElement("div");
+          avatarBox.className = "w-13 h-13 w-[54px] h-[54px] rounded-xl shrink-0 border border-white/25 overflow-hidden flex items-center justify-center";
+          avatarBox.style.background = `linear-gradient(135deg, ${skin.robeTop}55, ${skin.robeBot}99)`;
+
+          const miniCanvas = document.createElement("canvas");
+          miniCanvas.width = 54;
+          miniCanvas.height = 54;
+          miniCanvas.className = "w-full h-full block";
+          const mCtx = miniCanvas.getContext("2d");
+          if (mCtx) {
+            mCtx.save();
+            mCtx.translate(27, 46);
+            mCtx.scale(0.37, 0.37);
+            drawCharacterSprite(mCtx, skin, 0.4, { lungeX: 0, staffLevel: 2 });
+            mCtx.restore();
+          }
+          avatarBox.appendChild(miniCanvas);
+
+          const infoDiv = document.createElement("div");
+          infoDiv.className = "min-w-0";
+          infoDiv.innerHTML = `
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-black text-sm text-white truncate">${skin.name}</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-white/10 text-[10px] font-bold text-amber-200">${skin.badge}</span>
             </div>
+            <div class="text-xs text-slate-300 font-semibold leading-snug mt-0.5">${skin.desc}</div>
           `;
+
+          leftWrap.appendChild(avatarBox);
+          leftWrap.appendChild(infoDiv);
+          card.appendChild(leftWrap);
 
           const btn = document.createElement("button");
           btn.type = "button";
           if (equipped) {
             btn.className = "shrink-0 px-3 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400 text-emerald-200 font-black text-xs";
-            btn.textContent = "✓ Đang mặc";
+            btn.textContent = "✓ Đang chọn";
             btn.disabled = true;
           } else if (owned) {
             btn.className = "btn-3d shrink-0 px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 font-black text-xs";
-            btn.textContent = "Mặc ngay";
+            btn.textContent = "Chọn ngay";
             btn.addEventListener("click", () => {
               state.equippedSkin = skin.id;
               sound.buy();
-              dom.shopMessage.textContent = `✨ Đã mặc trang phục ${skin.name}!`;
+              dom.shopMessage.textContent = `✨ Đã chọn nhân vật ${skin.name}!`;
               saveProgress();
               refreshShopUI();
               updateUI();
@@ -5177,7 +5943,7 @@
               state.equippedSkin = skin.id;
               state.shopPurchaseCount++;
               sound.buy();
-              dom.shopMessage.textContent = `🎉 Đã mở khóa & mặc ${skin.name}!`;
+              dom.shopMessage.textContent = `🎉 Đã mở khóa & chọn nhân vật ${skin.name}!`;
               checkAchievements();
               saveProgress();
               refreshShopUI();
@@ -5186,8 +5952,10 @@
           }
 
           card.appendChild(btn);
-          dom.shopPanelSkins.appendChild(card);
+          listBox.appendChild(card);
         });
+
+        dom.shopPanelSkins.appendChild(listBox);
       }
 
       function refreshShopUI() {
