@@ -587,56 +587,48 @@
       <!-- 1. Cầu Lửa -->
       <button id="skillFire" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-orange-500 to-red-600 min-h-[52px]">
         <div class="flex items-center justify-between gap-1">
-          <span class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0">
-            <svg class="w-5 h-5 text-yellow-200" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
-            </svg>
+          <span id="iconFire" class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0 text-lg sm:text-xl leading-none">
+            🔥
           </span>
           <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[9px] sm:text-[10px] font-black text-amber-200 whitespace-nowrap">THIÊU ĐỐT</span>
         </div>
-        <div class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Cầu Lửa</div>
+        <div id="titleFire" class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight truncate">Cầu Lửa</div>
         <div id="descFire" class="skill-desc text-[11px] font-bold text-orange-100/90 mt-0.5">ST ổn định • Dễ</div>
       </button>
 
       <!-- 2. Bão Sấm Sét -->
       <button id="skillLightning" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-sky-500 to-indigo-600 min-h-[52px]">
         <div class="flex items-center justify-between gap-1">
-          <span class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0">
-            <svg class="w-5 h-5 text-cyan-200" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z" />
-            </svg>
+          <span id="iconLightning" class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0 text-lg sm:text-xl leading-none">
+            ⚡
           </span>
           <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[9px] sm:text-[10px] font-black text-cyan-200 whitespace-nowrap">CHÍ MẠNG</span>
         </div>
-        <div class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Bão Sấm Sét</div>
+        <div id="titleLightning" class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight truncate">Bão Sấm Sét</div>
         <div id="descLightning" class="skill-desc text-[11px] font-bold text-sky-100/90 mt-0.5">ST lớn • Làm yếu quái</div>
       </button>
 
       <!-- 3. Ánh Sáng Hộ Mệnh -->
       <button id="skillHeal" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-emerald-500 to-teal-600 min-h-[52px]">
         <div class="flex items-center justify-between gap-1">
-          <span class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0">
-            <svg class="w-5 h-5 text-emerald-100" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm1 14h-2v-3H8v-2h3V7h2v3h3v2h-3v3z" />
-            </svg>
+          <span id="iconHeal" class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0 text-lg sm:text-xl leading-none">
+            🛡️
           </span>
           <span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[9px] sm:text-[10px] font-black text-emerald-100 whitespace-nowrap">HỒI + KHIÊN</span>
         </div>
-        <div class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Ánh Sáng Hộ Mệnh</div>
+        <div id="titleHeal" class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight truncate">Ánh Sáng Hộ Mệnh</div>
         <div id="descHeal" class="skill-desc text-[11px] font-bold text-emerald-100/90 mt-0.5">Hồi HP & Giảm 40% ST</div>
       </button>
 
       <!-- 4. Siêu Tân Tinh (Ultimate) -->
       <button id="skillUltimate" class="skill-card text-left p-2.5 sm:p-3 bg-gradient-to-b from-fuchsia-600 via-purple-600 to-violet-800 min-h-[52px]" disabled>
         <div class="flex items-center justify-between gap-1">
-          <span class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0">
-            <svg class="w-5 h-5 text-yellow-200" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2l2.4 7.4h7.6l-6.15 4.47 2.35 7.33L12 16.73l-6.2 4.47 2.35-7.33L2 9.4h7.6L12 2z" />
-            </svg>
+          <span id="iconUlt" class="skill-icon-wrap inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/25 shadow-inner shrink-0 text-lg sm:text-xl leading-none">
+            🌟
           </span>
           <span id="ultChargeBadge" class="px-1.5 py-0.5 rounded-md bg-black/40 text-[9px] sm:text-[10px] font-black text-fuchsia-200 whitespace-nowrap">🔥 0/3</span>
         </div>
-        <div class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight">Siêu Tân Tinh</div>
+        <div id="titleUlt" class="skill-title mt-1.5 font-black text-sm sm:text-base text-white leading-tight truncate">Siêu Tân Tinh</div>
         <div id="descUlt" class="skill-desc text-[11px] font-bold text-fuchsia-100/90 mt-0.5">Choáng quái • Hủy diệt!</div>
       </button>
     </div>
@@ -2939,6 +2931,14 @@
         skillLightning: document.getElementById("skillLightning"),
         skillHeal: document.getElementById("skillHeal"),
         skillUltimate: document.getElementById("skillUltimate"),
+        iconFire: document.getElementById("iconFire"),
+        titleFire: document.getElementById("titleFire"),
+        iconLightning: document.getElementById("iconLightning"),
+        titleLightning: document.getElementById("titleLightning"),
+        iconHeal: document.getElementById("iconHeal"),
+        titleHeal: document.getElementById("titleHeal"),
+        iconUlt: document.getElementById("iconUlt"),
+        titleUlt: document.getElementById("titleUlt"),
         ultChargeBadge: document.getElementById("ultChargeBadge"),
         descFire: document.getElementById("descFire"),
         descLightning: document.getElementById("descLightning"),
@@ -3054,6 +3054,7 @@
       const ambientMotes = [];
       const particles = [];
       const projectiles = [];
+      const beams = [];
       const lightningBolts = [];
       const shockwaves = [];
       const floatingTexts = [];
@@ -3165,6 +3166,27 @@
         }
         pts.push({ x: x2, y: y2 });
         lightningBolts.push({ pts, color, life: 0.42 });
+      }
+
+      function spawnEnergyBeam(opts) {
+        beams.push({
+          x1: opts.x1,
+          y1: opts.y1,
+          x2: opts.x2,
+          y2: opts.y2,
+          age: 0,
+          chargeDur: opts.chargeDur ?? 0.2,
+          duration: opts.duration ?? 0.78,
+          width: opts.width || 30,
+          coreColor: opts.coreColor || "#ffffff",
+          outerColor: opts.outerColor || "#38bdf8",
+          ringColor: opts.ringColor || "#bae6fd",
+          trailColors: opts.trailColors || ["#bae6fd", "#38bdf8", "#ffffff"],
+          spiral: !!opts.spiral,
+          electric: !!opts.electric,
+          hitFired: false,
+          onHit: opts.onHit
+        });
       }
 
       function drawDistantIsland(x, y, size) {
@@ -4903,13 +4925,39 @@
           const arc = Math.sin(t * Math.PI) * pr.arcHeight;
           pr.x = pr.x1 + (pr.x2 - pr.x1) * t;
           pr.y = pr.y1 + (pr.y2 - pr.y1) * t - arc;
+          if (pr.shape === "air_ring") pr.curRadius = pr.radius * (1 + t * 1.45);
           spawnParticles(pr.x, pr.y, pr.trailCount || 3, {
-            minSpeed: 10, maxSpeed: 65, minR: 3, maxR: pr.radius * 0.65,
+            minSpeed: 10, maxSpeed: 65, minR: 3, maxR: Math.max(4, pr.radius * 0.55),
             colors: pr.trailColors, minDecay: 2.2, maxDecay: 3.4
           });
           if (pr.progress >= 1) {
             if (pr.onHit) pr.onHit(pr.x2, pr.y2);
             projectiles.splice(i, 1);
+          }
+        }
+
+        for (let i = beams.length - 1; i >= 0; i--) {
+          const b = beams[i];
+          b.age += dt;
+          if (b.age < b.chargeDur) {
+            spawnParticles(b.x1 + (Math.random() - 0.5) * 28, b.y1 + (Math.random() - 0.5) * 28, 2, {
+              minSpeed: 15, maxSpeed: 60, minR: 2, maxR: 5,
+              colors: b.trailColors, minDecay: 3, maxDecay: 4.5
+            });
+          } else {
+            if (!b.hitFired) {
+              b.hitFired = true;
+              screenShake = Math.max(screenShake, b.width >= 36 ? 22 : 14);
+              spawnShockwave(b.x2, b.y2, 85 + b.width * 1.8, b.outerColor);
+              if (b.onHit) b.onHit(b.x2, b.y2);
+            }
+            spawnParticles(b.x2, b.y2, 4, {
+              minSpeed: 50, maxSpeed: 220, minR: 3, maxR: 8,
+              colors: b.trailColors, minDecay: 2.0, maxDecay: 3.5
+            });
+          }
+          if (b.age >= b.duration) {
+            beams.splice(i, 1);
           }
         }
 
@@ -4943,6 +4991,260 @@
         }
       }
 
+      function renderProjectile(c, pr, t) {
+        const shape = pr.shape || "orb";
+        const r = pr.curRadius || pr.radius || 16;
+        c.save();
+        c.translate(pr.x, pr.y);
+
+        if (shape === "air_ring") {
+          const ang = Math.atan2(pr.y2 - pr.y1, pr.x2 - pr.x1);
+          c.rotate(ang);
+          c.strokeStyle = pr.coreColor || "#38bdf8";
+          c.shadowColor = pr.ringColor || "#e0f2fe";
+          c.shadowBlur = 14;
+          c.lineWidth = 5.5;
+          c.beginPath();
+          c.ellipse(0, 0, r * 0.42, r * 1.15, 0, 0, Math.PI * 2);
+          c.stroke();
+          c.strokeStyle = "#ffffff";
+          c.lineWidth = 2.2;
+          c.beginPath();
+          c.ellipse(-6, 0, r * 0.3, r * 0.85, 0, 0, Math.PI * 2);
+          c.stroke();
+        } else if (shape === "heart") {
+          const s = (r / 16) * (1 + Math.sin(t * 16) * 0.08);
+          c.scale(s, s);
+          c.shadowColor = pr.coreColor || "#f43f5e";
+          c.shadowBlur = 16;
+          c.fillStyle = pr.coreColor || "#fb7185";
+          c.beginPath();
+          c.moveTo(0, 12);
+          c.bezierCurveTo(-18, 0, -18, -15, 0, -6);
+          c.bezierCurveTo(18, -15, 18, 0, 0, 12);
+          c.closePath();
+          c.fill();
+          c.fillStyle = "#ffe4e6";
+          c.beginPath();
+          c.arc(-5, -5, 3, 0, Math.PI * 2);
+          c.fill();
+        } else if (shape === "leaf") {
+          c.rotate(t * 18 + pr.progress * 12);
+          c.shadowColor = "#4ade80";
+          c.shadowBlur = 12;
+          c.fillStyle = pr.coreColor || "#22c55e";
+          c.beginPath();
+          c.moveTo(r * 1.15, 0);
+          c.quadraticCurveTo(0, -r * 0.72, -r * 1.15, 0);
+          c.quadraticCurveTo(0, r * 0.72, r * 1.15, 0);
+          c.closePath();
+          c.fill();
+          c.strokeStyle = "#dcfce7";
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(-r * 0.9, 0);
+          c.lineTo(r * 0.9, 0);
+          c.stroke();
+        } else if (shape === "star" || shape === "fire_star") {
+          c.rotate(t * 12);
+          const spikes = 5;
+          const outerR = r * 1.35;
+          const innerR = shape === "fire_star" ? r * 0.42 : r * 0.56;
+          c.shadowColor = pr.outerColor || pr.coreColor;
+          c.shadowBlur = 18;
+          c.fillStyle = pr.coreColor || "#fde047";
+          c.beginPath();
+          for (let k = 0; k < spikes * 2; k++) {
+            const rad = k % 2 === 0 ? outerR : innerR;
+            const a = (k * Math.PI) / spikes - Math.PI / 2;
+            if (k === 0) c.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            else c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          }
+          c.closePath();
+          c.fill();
+          c.fillStyle = "#ffffff";
+          c.beginPath();
+          c.arc(0, 0, r * 0.38, 0, Math.PI * 2);
+          c.fill();
+        } else if (shape === "note") {
+          const wob = Math.sin(t * 14) * 0.22;
+          c.rotate(wob);
+          c.shadowColor = pr.coreColor || "#f472b6";
+          c.shadowBlur = 14;
+          c.fillStyle = pr.coreColor || "#f472b6";
+          c.beginPath();
+          c.ellipse(-4, 6, r * 0.55, r * 0.4, -0.3, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#fdf2f8";
+          c.lineWidth = 3.2;
+          c.beginPath();
+          c.moveTo(2, 5);
+          c.lineTo(2, -r * 1.1);
+          c.quadraticCurveTo(r * 0.9, -r * 0.9, r * 0.75, -r * 0.35);
+          c.stroke();
+        } else if (shape === "shadow_ball") {
+          const pulse = r * (1.2 + Math.sin(t * 20) * 0.12);
+          const aura = c.createRadialGradient(0, 0, pulse * 0.2, 0, 0, pulse * 1.65);
+          aura.addColorStop(0, "#1e1b4b");
+          aura.addColorStop(0.55, pr.coreColor || "#7c3aed");
+          aura.addColorStop(1, "rgba(124, 58, 237, 0)");
+          c.fillStyle = aura;
+          c.beginPath();
+          c.arc(0, 0, pulse * 1.65, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#090d24";
+          c.beginPath();
+          c.arc(0, 0, pulse * 0.68, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#e879f9";
+          c.lineWidth = 2.5;
+          c.beginPath();
+          c.ellipse(0, 0, pulse * 1.15, pulse * 0.4, t * 8, 0, Math.PI * 2);
+          c.stroke();
+        } else if (shape === "electro_ball") {
+          const grad = c.createRadialGradient(0, 0, 2, 0, 0, r * 1.7);
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.5, "#facc15");
+          grad.addColorStop(1, "rgba(250, 204, 21, 0)");
+          c.fillStyle = grad;
+          c.beginPath();
+          c.arc(0, 0, r * 1.7, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#fef08a";
+          c.lineWidth = 2.5;
+          for (let a = 0; a < 3; a++) {
+            const ang = t * 18 + (a * Math.PI * 2) / 3;
+            c.beginPath();
+            c.moveTo(Math.cos(ang) * r * 0.6, Math.sin(ang) * r * 0.6);
+            c.lineTo(Math.cos(ang + 0.35) * r * 1.5, Math.sin(ang + 0.35) * r * 1.5);
+            c.stroke();
+          }
+        } else if (shape === "spirit_bomb") {
+          const spR = r * (1.55 + Math.sin(t * 14) * 0.1);
+          const grad = c.createRadialGradient(0, 0, 4, 0, 0, spR * 1.6);
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.42, pr.coreColor || "#38bdf8");
+          grad.addColorStop(0.75, pr.outerColor || "#1d4ed8");
+          grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+          c.fillStyle = grad;
+          c.beginPath();
+          c.arc(0, 0, spR * 1.6, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = pr.ringColor || "#ffffff";
+          c.lineWidth = 3;
+          c.beginPath();
+          c.ellipse(0, 0, spR * 1.25, spR * 0.42, t * 5, 0, Math.PI * 2);
+          c.stroke();
+          c.beginPath();
+          c.ellipse(0, 0, spR * 1.25, spR * 0.42, -t * 5, 0, Math.PI * 2);
+          c.stroke();
+        } else {
+          const grad = c.createRadialGradient(0, 0, 2, 0, 0, r * 1.9);
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.45, pr.coreColor);
+          grad.addColorStop(1, "rgba(255,255,255,0)");
+          c.fillStyle = grad;
+          c.beginPath();
+          c.arc(0, 0, r * 1.9, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function renderBeam(c, b, t) {
+        c.save();
+        if (b.age < b.chargeDur) {
+          const ratio = b.age / Math.max(0.01, b.chargeDur);
+          const cr = (14 + ratio * 18) * (0.9 + 0.2 * Math.sin(t * 30));
+          const chGrad = c.createRadialGradient(b.x1, b.y1, 2, b.x1, b.y1, cr * 1.7);
+          chGrad.addColorStop(0, "#ffffff");
+          chGrad.addColorStop(0.45, b.coreColor);
+          chGrad.addColorStop(1, "rgba(255,255,255,0)");
+          c.fillStyle = chGrad;
+          c.beginPath();
+          c.arc(b.x1, b.y1, cr * 1.7, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+          return;
+        }
+
+        const blastRatio = (b.age - b.chargeDur) / Math.max(0.01, b.duration - b.chargeDur);
+        const fade = blastRatio < 0.72 ? 1 : Math.max(0, 1 - (blastRatio - 0.72) / 0.28);
+        const pulse = 1 + Math.sin(t * 42) * 0.12;
+        const wOuter = b.width * pulse * fade;
+        const wInner = b.width * 0.44 * pulse * fade;
+        const dx = b.x2 - b.x1;
+        const dy = b.y2 - b.y1;
+        const dist = Math.hypot(dx, dy);
+        const ang = Math.atan2(dy, dx);
+
+        c.globalAlpha = Math.min(1, fade * 1.15);
+        c.translate(b.x1, b.y1);
+        c.rotate(ang);
+
+        // Quầng hào quang ngoài chùm tia
+        c.shadowColor = b.outerColor;
+        c.shadowBlur = 24;
+        c.fillStyle = b.outerColor;
+        c.beginPath();
+        c.arc(0, 0, wOuter * 0.62, 0, Math.PI * 2);
+        c.arc(dist, 0, wOuter * 0.9, 0, Math.PI * 2);
+        c.rect(0, -wOuter * 0.5, dist, wOuter);
+        c.fill();
+
+        // Lõi trắng rực rỡ
+        c.shadowBlur = 10;
+        c.fillStyle = b.coreColor || "#ffffff";
+        c.beginPath();
+        c.arc(0, 0, wInner * 0.6, 0, Math.PI * 2);
+        c.arc(dist, 0, wInner * 1.1, 0, Math.PI * 2);
+        c.rect(0, -wInner * 0.5, dist, wInner);
+        c.fill();
+
+        // Vòng sóng năng lượng lao dọc chùm tia (chuẩn Kamehameha / Thủy Lực)
+        c.strokeStyle = b.ringColor || "#ffffff";
+        c.lineWidth = 3;
+        for (let k = 0; k < 4; k++) {
+          const rx = (((t * 3.2 + k * 0.25) % 1) * dist);
+          c.beginPath();
+          c.ellipse(rx, 0, Math.max(4, wOuter * 0.22), Math.max(8, wOuter * 0.72), 0, 0, Math.PI * 2);
+          c.stroke();
+        }
+
+        // Tia xoắn ốc (Ma Quán Quang Sát Pháo của Piccolo / Beast Gohan!)
+        if (b.spiral) {
+          c.strokeStyle = b.ringColor || "#c084fc";
+          c.lineWidth = 4;
+          c.beginPath();
+          const steps = 28;
+          for (let s = 0; s <= steps; s++) {
+            const p = s / steps;
+            const sx = p * dist;
+            const sy = Math.sin(p * Math.PI * 6 - t * 28) * (wOuter * 0.72);
+            if (s === 0) c.moveTo(sx, sy);
+            else c.lineTo(sx, sy);
+          }
+          c.stroke();
+        }
+
+        // Tia sét quấn quanh chùm tia (Final Flash / Kamehameha / Solar Beam)
+        if (b.electric) {
+          c.strokeStyle = "#ffffff";
+          c.lineWidth = 2.2;
+          c.beginPath();
+          const segs = 12;
+          for (let s = 0; s <= segs; s++) {
+            const p = s / segs;
+            const sy = s === 0 || s === segs ? 0 : (Math.random() - 0.5) * wOuter * 1.45;
+            if (s === 0) c.moveTo(0, 0);
+            else c.lineTo(p * dist, sy);
+          }
+          c.stroke();
+        }
+
+        c.restore();
+      }
+
       function renderFrame() {
         ctx.save();
         if (screenShake > 0) {
@@ -4966,14 +5268,11 @@
         }
 
         for (const pr of projectiles) {
-          const grad = ctx.createRadialGradient(pr.x, pr.y, 2, pr.x, pr.y, pr.radius * 1.9);
-          grad.addColorStop(0, "#ffffff");
-          grad.addColorStop(0.45, pr.coreColor);
-          grad.addColorStop(1, "rgba(255,255,255,0)");
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(pr.x, pr.y, pr.radius * 1.9, 0, Math.PI * 2);
-          ctx.fill();
+          renderProjectile(ctx, pr, elapsedTime);
+        }
+
+        for (const b of beams) {
+          renderBeam(ctx, b, elapsedTime);
         }
 
         for (const lb of lightningBolts) {
@@ -5210,8 +5509,18 @@
         dom.potionCountText.textContent = `Còn: ${p.potions}`;
         dom.btnUsePotion.disabled = state.turnLocked || p.potions <= 0 || p.hp >= p.maxHp;
 
-        // 4 kỹ năng
-        const healAmt = Math.round(28 + p.level * 9);
+        // 4 kỹ năng đặc trưng theo nhân vật
+        const cm = getCharacterMoves();
+        if (dom.iconFire) dom.iconFire.textContent = cm.fire.icon;
+        if (dom.titleFire) dom.titleFire.textContent = cm.fire.name;
+        if (dom.iconLightning) dom.iconLightning.textContent = cm.lightning.icon;
+        if (dom.titleLightning) dom.titleLightning.textContent = cm.lightning.name;
+        if (dom.iconHeal) dom.iconHeal.textContent = cm.heal.icon;
+        if (dom.titleHeal) dom.titleHeal.textContent = cm.heal.name;
+        if (dom.iconUlt) dom.iconUlt.textContent = cm.ultimate.icon;
+        if (dom.titleUlt) dom.titleUlt.textContent = cm.ultimate.name;
+
+        const healAmt = Math.round((28 + p.level * 9) * getSkinBonuses().healMult);
         dom.descHeal.textContent = `Hồi +${healAmt} HP • Khiên -40%`;
         const ultReady = p.combo >= 3;
         dom.ultChargeBadge.textContent = ultReady ? "SẴN SÀNG!" : `🔥 ${p.combo}/3`;
@@ -5248,12 +5557,116 @@
         }
       };
 
+      const CHARACTER_MOVES = {
+        star: {
+          fire: { icon: "🔥", name: "Cầu Lửa", shout: "CẦU LỬA!", vfx: "projectile", shape: "orb", coreColor: "#f97316", outerColor: "#ef4444", ringColor: "#fde047", trailColors: ["#fde047", "#fb923c", "#ef4444"] },
+          lightning: { icon: "⚡", name: "Bão Sấm Sét", shout: "BÃO SẤM SÉT!", vfx: "lightning_storm", coreColor: "#38bdf8", outerColor: "#818cf8", ringColor: "#e0f2fe", trailColors: ["#38bdf8", "#818cf8", "#ffffff"] },
+          heal: { icon: "🛡️", name: "Ánh Sáng Hộ Mệnh", shout: "KHIÊN PHÉP!", vfx: "heal", coreColor: "#34d399", outerColor: "#059669", ringColor: "#a7f3d0", trailColors: ["#34d399", "#a7f3d0", "#fef08a", "#ffffff"] },
+          ultimate: { icon: "🌟", name: "Siêu Tân Tinh", shout: "SIÊU TÂN TINH!", vfx: "projectile", shape: "spirit_bomb", coreColor: "#e879f9", outerColor: "#7c3aed", ringColor: "#fef08a", trailColors: ["#fef08a", "#e879f9", "#38bdf8", "#ffffff"] }
+        },
+        flame: {
+          fire: { icon: "🔥", name: "Hỏa Cầu Nham Thạch", shout: "HỎA CẦU NHAM THẠCH!", vfx: "projectile", shape: "fire_star", coreColor: "#f97316", outerColor: "#dc2626", ringColor: "#fef08a", trailColors: ["#fef08a", "#fb923c", "#dc2626"] },
+          lightning: { icon: "🌋", name: "Cột Lửa Địa Ngục", shout: "CỘT LỬA ĐỊA NGỤC!", vfx: "beam", coreColor: "#fef08a", outerColor: "#ea580c", ringColor: "#fb923c", trailColors: ["#fde047", "#f97316", "#ef4444"], width: 32, electric: false },
+          heal: { icon: "🛡️", name: "Giáp Hỏa Thần", shout: "GIÁP HỎA THẦN!", vfx: "heal", coreColor: "#fb923c", outerColor: "#ea580c", ringColor: "#fde047", trailColors: ["#fde047", "#fb923c", "#ffffff"] },
+          ultimate: { icon: "☄️", name: "Thiên Thạch Dung Nham", shout: "THIÊN THẠCH DUNG NHAM!", vfx: "spirit_bomb", shape: "spirit_bomb", coreColor: "#f97316", outerColor: "#b91c1c", ringColor: "#fef08a", trailColors: ["#fef08a", "#f97316", "#ef4444", "#ffffff"] }
+        },
+        galaxy: {
+          fire: { icon: "✨", name: "Mũi Tên Ngân Hà", shout: "MŨI TÊN NGÂN HÀ!", vfx: "volley", shape: "star", coreColor: "#c084fc", outerColor: "#6366f1", ringColor: "#f0abfc", trailColors: ["#f0abfc", "#a855f7", "#38bdf8"] },
+          lightning: { icon: "⚡", name: "Lôi Đình Tinh Tú", shout: "LÔI ĐÌNH TINH TÚ!", vfx: "lightning_storm", coreColor: "#c084fc", outerColor: "#4f46e5", ringColor: "#f5d0fe", trailColors: ["#e879f9", "#818cf8", "#ffffff"] },
+          heal: { icon: "🌌", name: "Vòng Sao Hộ Mệnh", shout: "VÒNG SAO HỘ MỆNH!", vfx: "heal", coreColor: "#a855f7", outerColor: "#4338ca", ringColor: "#f0abfc", trailColors: ["#f0abfc", "#a855f7", "#38bdf8", "#ffffff"] },
+          ultimate: { icon: "🌟", name: "Vụ Nổ Big Bang", shout: "VỤ NỔ BIG BANG!", vfx: "spirit_bomb", shape: "spirit_bomb", coreColor: "#a855f7", outerColor: "#312e81", ringColor: "#fef08a", trailColors: ["#fef08a", "#e879f9", "#38bdf8", "#ffffff"] }
+        },
+        doraemon: {
+          fire: { icon: "💨", name: "Đại Bác Không Khí", shout: "ĐẠI BÁC KHÔNG KHÍ!!", vfx: "projectile", shape: "air_ring", coreColor: "#38bdf8", outerColor: "#0284c7", ringColor: "#e0f2fe", trailColors: ["#bae6fd", "#38bdf8", "#ffffff"] },
+          lightning: { icon: "🔦", name: "Đèn Pin Thu Nhỏ", shout: "ĐÈN PIN THU NHỎ!!", vfx: "beam", coreColor: "#fef08a", outerColor: "#38bdf8", ringColor: "#f472b6", trailColors: ["#7dd3fc", "#f472b6", "#ffffff"], width: 26, electric: false },
+          heal: { icon: "🥞", name: "Bánh Rán & Khiên 4D", shout: "BÁNH RÁN DORAYAKI!", vfx: "heal", coreColor: "#38bdf8", outerColor: "#0284c7", ringColor: "#fde047", trailColors: ["#fde047", "#38bdf8", "#ffffff"] },
+          ultimate: { icon: "🚀", name: "Pháo Sóng Siêu Thanh", shout: "PHÁO SÓNG SIÊU THANH!!", vfx: "beam", coreColor: "#ffffff", outerColor: "#0ea5e9", ringColor: "#facc15", trailColors: ["#fde047", "#38bdf8", "#f472b6", "#ffffff"], width: 42, electric: true }
+        },
+        hellokitty: {
+          fire: { icon: "💖", name: "Đũa Phép Trái Tim", shout: "PHÉP THUẬT TRÁI TIM!!", vfx: "volley", shape: "heart", coreColor: "#fb7185", outerColor: "#e11d48", ringColor: "#fbcfe8", trailColors: ["#fda4af", "#f43f5e", "#fef08a"] },
+          lightning: { icon: "🌈", name: "Cầu Vồng Sao Băng", shout: "CẦU VỒNG SAO BĂNG!!", vfx: "beam", coreColor: "#fdf2f8", outerColor: "#ec4899", ringColor: "#fde047", trailColors: ["#f9a8d4", "#fde047", "#7dd3fc", "#ffffff"], width: 30, electric: false },
+          heal: { icon: "🎀", name: "Nơ Đỏ Hộ Mệnh", shout: "NƠ ĐỎ HỘ MỆNH!", vfx: "heal", coreColor: "#f472b6", outerColor: "#db2777", ringColor: "#fda4af", trailColors: ["#fda4af", "#f472b6", "#fef08a", "#ffffff"] },
+          ultimate: { icon: "🌟", name: "Phép Màu Tình Bạn", shout: "PHÉP MÀU TÌNH BẠN!!", vfx: "volley", shape: "star", coreColor: "#f472b6", outerColor: "#be185d", ringColor: "#fef08a", trailColors: ["#fef08a", "#f472b6", "#fda4af", "#ffffff"], count: 8 }
+        },
+        pikachu: {
+          fire: { icon: "🟡", name: "Quả Cầu Điện", shout: "QUẢ CẦU ĐIỆN!!", vfx: "projectile", shape: "electro_ball", coreColor: "#facc15", outerColor: "#ca8a04", ringColor: "#fef9c3", trailColors: ["#fef08a", "#facc15", "#ffffff"] },
+          lightning: { icon: "⚡", name: "Điện 100.000 Vôn!", shout: "PIKA-CHUUU! 100.000 VÔN!!", vfx: "lightning_storm", coreColor: "#facc15", outerColor: "#eab308", ringColor: "#fef08a", trailColors: ["#fef08a", "#facc15", "#ffffff"] },
+          heal: { icon: "🔋", name: "Nạp Điện & Khiên", shout: "NẠP ĐIỆN SẴN SÀNG!", vfx: "heal", coreColor: "#facc15", outerColor: "#eab308", ringColor: "#fef08a", trailColors: ["#fef08a", "#facc15", "#ffffff"] },
+          ultimate: { icon: "🌩️", name: "Thiên Lôi Cực Đại!", shout: "THIÊN LÔI 10 TRIỆU VÔN!!", vfx: "lightning_storm", coreColor: "#fde047", outerColor: "#f59e0b", ringColor: "#ffffff", trailColors: ["#fef08a", "#facc15", "#38bdf8", "#ffffff"], mega: true }
+        },
+        charmander: {
+          fire: { icon: "🔥", name: "Phun Lửa!", shout: "PHUN LỬA!!", vfx: "beam", coreColor: "#fef08a", outerColor: "#f97316", ringColor: "#ef4444", trailColors: ["#fde047", "#fb923c", "#ef4444"], width: 28, electric: false },
+          lightning: { icon: "💥", name: "Vuốt Rồng Lửa", shout: "VUỐT RỒNG LỬA!!", vfx: "volley", shape: "orb", coreColor: "#fb923c", outerColor: "#dc2626", ringColor: "#fef08a", trailColors: ["#fde047", "#fb923c", "#ef4444"] },
+          heal: { icon: "🧡", name: "Bừng Cháy Ngọn Đuôi", shout: "BỪNG CHÁY Ý CHÍ!", vfx: "heal", coreColor: "#fb923c", outerColor: "#ea580c", ringColor: "#fde047", trailColors: ["#fde047", "#fb923c", "#ffffff"] },
+          ultimate: { icon: "✴️", name: "Đại Tự Bạo (Fire Blast)", shout: "ĐẠI TỰ BẠO!!", vfx: "projectile", shape: "fire_star", coreColor: "#f97316", outerColor: "#b91c1c", ringColor: "#fef08a", trailColors: ["#fef08a", "#f97316", "#ef4444", "#ffffff"], isMegaOrb: true }
+        },
+        squirtle: {
+          fire: { icon: "💧", name: "Súng Nước!", shout: "SÚNG NƯỚC!!", vfx: "beam", coreColor: "#e0f2fe", outerColor: "#0ea5e9", ringColor: "#7dd3fc", trailColors: ["#bae6fd", "#38bdf8", "#ffffff"], width: 22, electric: false },
+          lightning: { icon: "🌊", name: "Bơm Thủy Lực!", shout: "BƠM THỦY LỰC!!", vfx: "beam", coreColor: "#ffffff", outerColor: "#0284c7", ringColor: "#bae6fd", trailColors: ["#e0f2fe", "#38bdf8", "#0284c7"], width: 38, electric: false },
+          heal: { icon: "🐢", name: "Rút Vào Mai", shout: "RÚT VÀO MAI PHÒNG THỦ!", vfx: "heal", coreColor: "#38bdf8", outerColor: "#0284c7", ringColor: "#bae6fd", trailColors: ["#bae6fd", "#38bdf8", "#ffffff"] },
+          ultimate: { icon: "🌀", name: "Sóng Thần Đại Dương", shout: "SÓNG THẦN ĐẠI DƯƠNG!!", vfx: "beam", coreColor: "#ffffff", outerColor: "#1d4ed8", ringColor: "#67e8f9", trailColors: ["#a5f3fc", "#38bdf8", "#2563eb", "#ffffff"], width: 46, electric: false }
+        },
+        bulbasaur: {
+          fire: { icon: "🍃", name: "Lá Sắc (Razor Leaf)", shout: "LÁ SẮC!!", vfx: "volley", shape: "leaf", coreColor: "#4ade80", outerColor: "#15803d", ringColor: "#bbf7d0", trailColors: ["#bbf7d0", "#4ade80", "#16a34a"] },
+          lightning: { icon: "🌿", name: "Quất Dây Leo", shout: "QUẤT DÂY LEO!!", vfx: "beam", coreColor: "#dcfce7", outerColor: "#16a34a", ringColor: "#4ade80", trailColors: ["#bbf7d0", "#4ade80", "#15803d"], width: 24, spiral: true },
+          heal: { icon: "🌱", name: "Quang Hợp Hồi Phục", shout: "QUANG HỢP!!", vfx: "heal", coreColor: "#4ade80", outerColor: "#16a34a", ringColor: "#fef08a", trailColors: ["#bbf7d0", "#4ade80", "#fef08a"] },
+          ultimate: { icon: "☀️", name: "Tia Mặt Trời (Solar Beam)", shout: "TIA NĂNG LƯỢNG MẶT TRỜI!!", vfx: "beam", coreColor: "#fef9c3", outerColor: "#22c55e", ringColor: "#fde047", trailColors: ["#fef08a", "#4ade80", "#ffffff"], width: 44, electric: true }
+        },
+        eevee: {
+          fire: { icon: "⭐", name: "Sao Băng (Swift)", shout: "SAO BĂNG SWIFT!!", vfx: "volley", shape: "star", coreColor: "#fde047", outerColor: "#d97706", ringColor: "#fef9c3", trailColors: ["#fef08a", "#fbbf24", "#ffffff"] },
+          lightning: { icon: "💨", name: "Tấn Công Nhanh", shout: "TẤN CÔNG NHANH!!", vfx: "beam", coreColor: "#ffffff", outerColor: "#f59e0b", ringColor: "#fef3c7", trailColors: ["#fef3c7", "#fbbf24", "#ffffff"], width: 26, electric: false },
+          heal: { icon: "✨", name: "Ánh Sáng Tiến Hóa", shout: "TIẾN HÓA BẢO VỆ!", vfx: "heal", coreColor: "#fbbf24", outerColor: "#b45309", ringColor: "#fef3c7", trailColors: ["#fef3c7", "#fbbf24", "#ffffff"] },
+          ultimate: { icon: "🌈", name: "Sức Mạnh 9 Hệ", shout: "SỨC MẠNH 9 HỆ!!", vfx: "beam", coreColor: "#ffffff", outerColor: "#a855f7", ringColor: "#fde047", trailColors: ["#fde047", "#f472b6", "#38bdf8", "#4ade80"], width: 42, electric: true }
+        },
+        jigglypuff: {
+          fire: { icon: "🎵", name: "Khúc Hát Ru (Sing)", shout: "KHÚC HÁT RU ♪♫", vfx: "volley", shape: "note", coreColor: "#f472b6", outerColor: "#db2777", ringColor: "#bae6fd", trailColors: ["#fbcfe8", "#f472b6", "#7dd3fc"] },
+          lightning: { icon: "🔊", name: "Siêu Âm Thanh", shout: "SIÊU ÂM THANH!!", vfx: "projectile", shape: "air_ring", coreColor: "#f472b6", outerColor: "#a21caf", ringColor: "#fdf2f8", trailColors: ["#fbcfe8", "#f472b6", "#e879f9"] },
+          heal: { icon: "💗", name: "Giấc Mơ Ngọt Ngào", shout: "GIẤC MƠ NGỌT NGÀO!", vfx: "heal", coreColor: "#f9a8d4", outerColor: "#ec4899", ringColor: "#fdf2f8", trailColors: ["#fbcfe8", "#f472b6", "#ffffff"] },
+          ultimate: { icon: "🌕", name: "Ánh Trăng (Moonblast)", shout: "ÁNH TRĂNG MOONBLAST!!", vfx: "spirit_bomb", shape: "spirit_bomb", coreColor: "#f9a8d4", outerColor: "#be185d", ringColor: "#fef08a", trailColors: ["#fdf2f8", "#f472b6", "#c084fc", "#ffffff"] }
+        },
+        gengar: {
+          fire: { icon: "👻", name: "Quả Cầu Bóng Tối", shout: "QUẢ CẦU BÓNG TỐI!!", vfx: "projectile", shape: "shadow_ball", coreColor: "#7c3aed", outerColor: "#1e1b4b", ringColor: "#c084fc", trailColors: ["#c084fc", "#6d28d9", "#1e1b4b"] },
+          lightning: { icon: "🟣", name: "Sóng Hắc Ám", shout: "SÓNG HẮC ÁM!!", vfx: "beam", coreColor: "#e879f9", outerColor: "#4c1d95", ringColor: "#f43f5e", trailColors: ["#c084fc", "#6d28d9", "#f43f5e"], width: 32, spiral: true },
+          heal: { icon: "🛡️", name: "Bóng Ma Ẩn Thân", shout: "ẨN THÂN BÓNG MA!", vfx: "heal", coreColor: "#a855f7", outerColor: "#4c1d95", ringColor: "#f0abfc", trailColors: ["#e879f9", "#7c3aed", "#ffffff"] },
+          ultimate: { icon: "🌑", name: "Cơn Ác Mộng Đêm Đen", shout: "CƠN ÁC MỘNG!!", vfx: "spirit_bomb", shape: "shadow_ball", coreColor: "#6d28d9", outerColor: "#090d24", ringColor: "#f43f5e", trailColors: ["#f43f5e", "#a855f7", "#312e81", "#ffffff"] }
+        },
+        goku: {
+          fire: { icon: "💥", name: "Chưởng Ki Liên Hoàn", shout: "CHƯỞNG KI!!", vfx: "volley", shape: "orb", coreColor: "#facc15", outerColor: "#ea580c", ringColor: "#fef9c3", trailColors: ["#fef08a", "#facc15", "#ffffff"] },
+          lightning: { icon: "🔵", name: "Kamehameha!", shout: "KA-ME-HA-ME-HAAA!!", vfx: "beam", coreColor: "#ffffff", outerColor: "#0ea5e9", ringColor: "#bae6fd", trailColors: ["#e0f2fe", "#38bdf8", "#0284c7"], width: 38, electric: true },
+          heal: { icon: "🫘", name: "Đậu Thần Senzu", shout: "ĂN ĐẬU THẦN SENZU!", vfx: "heal", coreColor: "#4ade80", outerColor: "#16a34a", ringColor: "#fde047", trailColors: ["#4ade80", "#fde047", "#ffffff"] },
+          ultimate: { icon: "🌐", name: "Quả Cầu Kênh Khi", shout: "QUẢ CẦU KÊNH KHI!!", vfx: "spirit_bomb", shape: "spirit_bomb", coreColor: "#38bdf8", outerColor: "#1d4ed8", ringColor: "#ffffff", trailColors: ["#e0f2fe", "#38bdf8", "#818cf8", "#ffffff"] }
+        },
+        vegeta: {
+          fire: { icon: "💜", name: "Pháo Galick!", shout: "GALICK GUN!!", vfx: "beam", coreColor: "#f5d0fe", outerColor: "#9333ea", ringColor: "#e879f9", trailColors: ["#f0abfc", "#a855f7", "#ffffff"], width: 28, electric: false },
+          lightning: { icon: "⚡", name: "Final Flash!", shout: "FINAL FLASH!!", vfx: "beam", coreColor: "#ffffff", outerColor: "#eab308", ringColor: "#fef08a", trailColors: ["#fef08a", "#facc15", "#ffffff"], width: 40, electric: true },
+          heal: { icon: "👑", name: "Gồng Khí Saiyan", shout: "KHÍ PHÁCH SAIYAN!", vfx: "heal", coreColor: "#facc15", outerColor: "#ca8a04", ringColor: "#fef9c3", trailColors: ["#fef08a", "#facc15", "#ffffff"] },
+          ultimate: { icon: "💥", name: "Big Bang Attack!", shout: "BIG BANG ATTACK!!", vfx: "spirit_bomb", shape: "spirit_bomb", coreColor: "#60a5fa", outerColor: "#1e40af", ringColor: "#facc15", trailColors: ["#fef08a", "#60a5fa", "#ffffff"] }
+        },
+        gohan: {
+          fire: { icon: "✨", name: "Ma Thiểm Quang", shout: "MA-SEN-KOOO!!", vfx: "beam", coreColor: "#fef9c3", outerColor: "#f59e0b", ringColor: "#fde047", trailColors: ["#fef08a", "#fbbf24", "#ffffff"], width: 26, electric: false },
+          lightning: { icon: "🔵", name: "Siêu Kamehameha", shout: "SIÊU KAMEHAMEHA!!", vfx: "beam", coreColor: "#ffffff", outerColor: "#3b82f6", ringColor: "#a5f3fc", trailColors: ["#bae6fd", "#60a5fa", "#ffffff"], width: 38, electric: true },
+          heal: { icon: "🔥", name: "Tiềm Năng Thức Tỉnh", shout: "THỨC TỈNH TIỀM NĂNG!", vfx: "heal", coreColor: "#e2e8f0", outerColor: "#6366f1", ringColor: "#ffffff", trailColors: ["#f8fafc", "#a5b4fc", "#ffffff"] },
+          ultimate: { icon: "🌀", name: "Ma Quán Quang Sát Pháo!", shout: "MAKANKOSAPPO!!", vfx: "spiral_beam", coreColor: "#fef2f2", outerColor: "#dc2626", ringColor: "#e879f9", trailColors: ["#fca5a5", "#dc2626", "#c084fc", "#ffffff"], width: 34, spiral: true, electric: true }
+        },
+        piccolo: {
+          fire: { icon: "🟢", name: "Lựu Đạn Ánh Sáng", shout: "LỰU ĐẠN ÁNH SÁNG!!", vfx: "volley", shape: "orb", coreColor: "#facc15", outerColor: "#16a34a", ringColor: "#bbf7d0", trailColors: ["#fde047", "#4ade80", "#ffffff"] },
+          lightning: { icon: "🌀", name: "Ma Quán Quang Sát Pháo", shout: "MA QUÁN QUANG SÁT PHÁO!!", vfx: "spiral_beam", coreColor: "#fef08a", outerColor: "#ca8a04", ringColor: "#c084fc", trailColors: ["#fef08a", "#c084fc", "#ffffff"], width: 26, spiral: true, electric: true },
+          heal: { icon: "💚", name: "Tái Sinh Namek", shout: "TÁI SINH NAMEK!", vfx: "heal", coreColor: "#4ade80", outerColor: "#15803d", ringColor: "#bbf7d0", trailColors: ["#bbf7d0", "#4ade80", "#ffffff"] },
+          ultimate: { icon: "☄️", name: "Lựu Đạn Địa Ngục!", shout: "LỰU ĐẠN ĐỊA NGỤC!!", vfx: "volley", shape: "orb", coreColor: "#facc15", outerColor: "#ea580c", ringColor: "#fef08a", trailColors: ["#fef08a", "#fb923c", "#4ade80", "#ffffff"], count: 8 }
+        }
+      };
+
+      function getCharacterMoves(skinId = state.equippedSkin) {
+        return CHARACTER_MOVES[skinId] || CHARACTER_MOVES.star;
+      }
+
       function openSkillQuiz(skillKey) {
         if (state.turnLocked || state.quizActive || state.waitingExplainContinue) return;
         if (skillKey === "ultimate" && state.player.combo < 3) return;
 
         sound.click();
         const meta = SKILL_META[skillKey];
+        const charMove = getCharacterMoves()[skillKey] || { icon: "", name: meta.name };
         const q = buildToan5Question(
           state.difficulty,
           meta.harder,
@@ -5270,7 +5683,7 @@
         state.quizMaxTime = q.timeLimit;
         state.quizTimer = q.timeLimit;
 
-        dom.quizSkillTag.textContent = meta.name;
+        dom.quizSkillTag.textContent = `${charMove.icon} ${charMove.name}`.trim();
         dom.quizSkillTag.className = `px-2.5 py-1 rounded-xl border text-xs sm:text-sm font-black ${meta.tagClass}`;
         dom.quizTopicBadge.textContent = q.sourceLabel || "Toán 5 GDPT 2018";
         dom.quizPromptLabel.textContent = `${q.topicName} • ${q.difficultyLabel}`;
@@ -5465,6 +5878,7 @@
         const speedMult = isFastBonus ? 1.25 : 1;
         const atk = getPlayerAttackPower();
         const sb = getSkinBonuses();
+        const move = getCharacterMoves()[skillKey];
 
         if (skillKey !== "heal" && sb.onCastHealPct > 0) {
           const regen = Math.max(4, Math.round(p.maxHp * sb.onCastHealPct));
@@ -5481,86 +5895,144 @@
           p.hp = Math.min(p.maxHp, p.hp + healAmt);
           p.shieldActive = true;
           p.healGlow = 1.2;
-          spawnParticles(playerX, groundY - 40, 34, {
-            minSpeed: 30, maxSpeed: 150, vyBias: -80,
-            colors: ["#34d399", "#a7f3d0", "#fef08a", "#ffffff"]
+          spawnParticles(playerX, groundY - 40, 36, {
+            minSpeed: 30, maxSpeed: 155, vyBias: -80,
+            colors: move.trailColors
           });
-          spawnShockwave(playerX, groundY - 40, 90, "#34d399");
-          spawnFloatingText(playerX, groundY - 108, `+${healAmt} HP`, "#34d399", 1.15, "🛡️ BẬT LÁ CHẮN!");
+          spawnShockwave(playerX, groundY - 40, 96, move.coreColor);
+          spawnFloatingText(playerX, groundY - 112, `+${healAmt} HP`, move.coreColor, 1.15, `${move.icon} ${move.shout}`);
           updateUI();
           setTimeout(() => processBurnAndMonsterTurn(), 820);
           return;
         }
 
+        // Hô vang tên chiêu thức chuẩn phim phía trên nhân vật!
+        spawnFloatingText(playerX, groundY - 122 * unitScale, move.shout, move.ringColor || move.coreColor, 0.96);
+
+        let isCrit = false;
+        let dmg = 0;
+        let subHit = "";
+        let isUlt = false;
+
         if (skillKey === "fire") {
           sound.castFire();
-          const isCrit = Math.random() < getCritChance(0.18);
+          isCrit = Math.random() < getCritChance(0.18);
           const critMult = isCrit ? getCritMultiplier(1.5) : 1;
-          const dmg = Math.round(atk * 1.05 * sb.allDmgMult * sb.fireDmgMult * comboMult * speedMult * critMult);
-          const causeBurn = Math.random() < sb.burnChance;
-
-          projectiles.push({
-            x1: startX, y1: startY, x2: targetX, y2: targetY,
-            x: startX, y: startY,
-            progress: 0, duration: 0.42, arcHeight: 44,
-            radius: 15, coreColor: "#f97316",
-            trailColors: ["#fde047", "#fb923c", "#ef4444"], trailCount: 4,
-            onHit: (hx, hy) => {
-              if (causeBurn) {
-                m.burnTurns = 2;
-                m.burnDmg = Math.max(5, Math.round(atk * 0.2));
-              }
-              applyMonsterDamage(dmg, hx, hy, isCrit, isFastBonus, ["#fde047", "#fb923c", "#ef4444"], causeBurn ? "🔥 THIÊU ĐỐT!" : "");
-            }
-          });
-          return;
-        }
-
-        if (skillKey === "lightning") {
+          dmg = Math.round(atk * 1.05 * sb.allDmgMult * sb.fireDmgMult * comboMult * speedMult * critMult);
+        } else if (skillKey === "lightning") {
           sound.castLightning();
-          const isCrit = Math.random() < getCritChance(0.38);
+          isCrit = Math.random() < getCritChance(0.38);
           const critMult = isCrit ? getCritMultiplier(1.55) : 1;
-          const dmg = Math.round(atk * 1.48 * sb.allDmgMult * sb.lightningDmgMult * comboMult * speedMult * critMult);
-
-          spawnLightningBolt(startX, startY - 20, targetX, targetY, "#38bdf8");
-          spawnLightningBolt(targetX + 10, 0, targetX, targetY, "#e0f2fe");
-          screenFlashColor = "#bae6fd";
-          screenFlashAlpha = 0.25;
-          setTimeout(() => {
-            m.weakened = true;
-            applyMonsterDamage(dmg, targetX, targetY, isCrit, isFastBonus, ["#38bdf8", "#818cf8", "#ffffff"], "⚡ LÀM YẾU QUÁI!");
-          }, 180);
-          return;
-        }
-
-        if (skillKey === "ultimate") {
+          dmg = Math.round(atk * 1.48 * sb.allDmgMult * sb.lightningDmgMult * comboMult * speedMult * critMult);
+        } else {
+          isUlt = true;
+          isCrit = true;
           sound.castUltimate();
-          const dmg = Math.round(atk * 2.7 * sb.allDmgMult * sb.ultDmgMult * comboMult * speedMult * getCritMultiplier(1));
+          dmg = Math.round(atk * 2.7 * sb.allDmgMult * sb.ultDmgMult * comboMult * speedMult * getCritMultiplier(1));
           const ultHeal = Math.round(p.maxHp * 0.15);
           p.hp = Math.min(p.maxHp, p.hp + ultHeal);
           p.combo = 0;
           updateUI();
+          spawnFloatingText(playerX, groundY - 94, `+${ultHeal} HP`, "#34d399", 0.95);
+        }
 
-          projectiles.push({
-            x1: startX, y1: startY - 24, x2: targetX, y2: targetY,
-            x: startX, y: startY - 24,
-            progress: 0, duration: 0.56, arcHeight: 95,
-            radius: 26, coreColor: "#e879f9",
-            trailColors: ["#fef08a", "#e879f9", "#38bdf8", "#ffffff"], trailCount: 7,
-            onHit: (hx, hy) => {
-              screenFlashColor = "#f5d0fe";
-              screenFlashAlpha = 0.55;
-              screenShake = 26;
-              m.stunned = true;
-              spawnShockwave(hx, hy, 180, "#facc15");
-              spawnShockwave(hx, hy, 130, "#e879f9");
-              spawnParticles(hx, hy, 85, {
-                minSpeed: 80, maxSpeed: 380, minR: 4, maxR: 11,
-                colors: ["#fef08a", "#f472b6", "#c084fc", "#38bdf8", "#ffffff"]
+        const handleImpact = (hx, hy) => {
+          if (skillKey === "fire" && Math.random() < sb.burnChance) {
+            m.burnTurns = 2;
+            m.burnDmg = Math.max(5, Math.round(atk * 0.2));
+            subHit = "🔥 THIÊU ĐỐT!";
+          } else if (skillKey === "lightning") {
+            m.weakened = true;
+            subHit = "⚡ LÀM YẾU QUÁI!";
+          } else if (isUlt) {
+            screenFlashColor = move.ringColor || "#f5d0fe";
+            screenFlashAlpha = 0.5;
+            screenShake = 26;
+            m.stunned = true;
+            spawnShockwave(hx, hy, 180, move.ringColor || "#facc15");
+            spawnShockwave(hx, hy, 130, move.coreColor);
+            spawnParticles(hx, hy, 80, { minSpeed: 80, maxSpeed: 370, minR: 4, maxR: 11, colors: move.trailColors });
+            subHit = `${move.icon} CHOÁNG!`;
+          }
+          applyMonsterDamage(dmg, hx, hy, isCrit, isFastBonus, move.trailColors, subHit);
+        };
+
+        if (move.vfx === "beam" || move.vfx === "spiral_beam") {
+          spawnEnergyBeam({
+            x1: startX, y1: startY - 6, x2: targetX, y2: targetY,
+            chargeDur: isUlt ? 0.24 : 0.16,
+            duration: isUlt ? 0.85 : 0.68,
+            width: move.width || (isUlt ? 42 : 30),
+            coreColor: move.coreColor,
+            outerColor: move.outerColor,
+            ringColor: move.ringColor,
+            trailColors: move.trailColors,
+            spiral: move.spiral || move.vfx === "spiral_beam",
+            electric: move.electric,
+            onHit: handleImpact
+          });
+        } else if (move.vfx === "lightning_storm") {
+          const bolts = move.mega ? 3 : 2;
+          for (let bIdx = 0; bIdx < bolts; bIdx++) {
+            spawnLightningBolt(startX, startY - 18, targetX + (bIdx - 1) * 14, targetY, move.coreColor);
+            spawnLightningBolt(targetX + (bIdx - 1) * 22, 0, targetX, targetY, move.ringColor || "#ffffff");
+          }
+          screenFlashColor = move.ringColor || "#bae6fd";
+          screenFlashAlpha = move.mega ? 0.42 : 0.26;
+          setTimeout(() => handleImpact(targetX, targetY), 190);
+        } else if (move.vfx === "volley") {
+          const count = move.count || (isUlt ? 7 : 5);
+          for (let k = 0; k < count; k++) {
+            const delayMs = k * 70;
+            const yOff = (Math.random() - 0.5) * 44;
+            const isLast = k === count - 1;
+            setTimeout(() => {
+              projectiles.push({
+                x1: startX, y1: startY + yOff * 0.4, x2: targetX + (Math.random() - 0.5) * 20, y2: targetY + yOff * 0.5,
+                x: startX, y: startY,
+                progress: 0, duration: 0.34, arcHeight: 28 + Math.random() * 34,
+                radius: isUlt ? 16 : 13,
+                shape: move.shape || "orb",
+                coreColor: move.coreColor,
+                outerColor: move.outerColor,
+                ringColor: move.ringColor,
+                trailColors: move.trailColors,
+                trailCount: 3,
+                onHit: (hx, hy) => {
+                  spawnParticles(hx, hy, 14, { minSpeed: 40, maxSpeed: 180, colors: move.trailColors });
+                  if (isLast) handleImpact(targetX, targetY);
+                }
               });
-              spawnFloatingText(playerX, groundY - 105, `+${ultHeal} HP`, "#34d399", 1.0);
-              applyMonsterDamage(dmg, hx, hy, true, isFastBonus, ["#fef08a", "#e879f9", "#38bdf8"], "🌟 SIÊU TÂN TINH • CHOÁNG!");
-            }
+            }, delayMs);
+          }
+        } else if (move.vfx === "spirit_bomb") {
+          const skyStartY = Math.max(48, groundY - 210 * unitScale);
+          projectiles.push({
+            x1: playerX + 20 * unitScale, y1: skyStartY, x2: targetX, y2: targetY,
+            x: playerX, y: skyStartY,
+            progress: 0, duration: 0.62, arcHeight: 65,
+            radius: 26,
+            shape: move.shape || "spirit_bomb",
+            coreColor: move.coreColor,
+            outerColor: move.outerColor,
+            ringColor: move.ringColor,
+            trailColors: move.trailColors,
+            trailCount: 7,
+            onHit: handleImpact
+          });
+        } else {
+          projectiles.push({
+            x1: startX, y1: startY, x2: targetX, y2: targetY,
+            x: startX, y: startY,
+            progress: 0, duration: isUlt ? 0.54 : 0.42, arcHeight: isUlt ? 80 : 42,
+            radius: isUlt ? 24 : 16,
+            shape: move.shape || "orb",
+            coreColor: move.coreColor,
+            outerColor: move.outerColor,
+            ringColor: move.ringColor,
+            trailColors: move.trailColors,
+            trailCount: isUlt ? 7 : 4,
+            onHit: handleImpact
           });
         }
       }
