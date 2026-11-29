@@ -90,11 +90,12 @@
     }
 
     .cartoon-title-3d {
+      color: #fef08a;
       text-shadow:
-        0 3px 0 #7c2d12,
-        0 5px 12px rgba(0, 0, 0, 0.65),
-        0 0 24px rgba(250, 204, 21, 0.45);
-      filter: drop-shadow(0 3px 0 rgba(30, 27, 75, 0.9));
+        0 3px 0 #b45309,
+        0 5px 0 #7c2d12,
+        0 8px 18px rgba(0, 0, 0, 0.65),
+        0 0 22px rgba(250, 204, 21, 0.5);
     }
 
     .cartoon-btn-3d {
@@ -644,68 +645,63 @@
   <!-- =====================================================================
        MODAL CHỌN CẤP ĐỘ TOÁN 5 (SẢNH HỌC VIỆN PHÁP THUẬT 3D HOẠT HÌNH)
        ===================================================================== -->
-  <div id="modalDifficulty" class="modal-scroll lobby-backdrop fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto">
-    <div class="animate-pop cartoon-frame-3d w-full max-w-4xl rounded-[28px] sm:rounded-[34px] p-4 sm:p-6 lg:p-7 my-auto max-h-[95dvh] overflow-y-auto modal-scroll">
+  <div id="modalDifficulty" class="modal-scroll lobby-backdrop fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+    <div class="animate-pop cartoon-frame-3d w-full max-w-3xl rounded-[26px] sm:rounded-[32px] p-3.5 sm:p-5 my-auto max-h-[95dvh] overflow-y-auto modal-scroll">
       <!-- Top 3D Title Emblem -->
-      <div class="text-center mb-4 sm:mb-5">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-400/25 via-yellow-300/25 to-cyan-400/25 border-2 border-amber-300/60 shadow-[0_3px_12px_rgba(250,204,21,0.28)] text-[11px] sm:text-xs font-black tracking-wide text-amber-200 mb-1.5">
-          <span>✨</span> TOÁN LỚP 5 • KẾT NỐI TRI THỨC • 100 CỬA ẢI <span>✨</span>
+      <div class="text-center mb-3 sm:mb-4">
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-[11px] font-black tracking-wide text-amber-200 mb-1">
+          <span>✨</span> TOÁN 5 • 100 ẢI
         </div>
-        <h1 class="font-cartoon cartoon-title-3d text-2xl sm:text-4xl lg:text-[40px] font-extrabold leading-tight bg-gradient-to-b from-yellow-100 via-amber-300 to-orange-400 bg-clip-text text-transparent">
+        <h1 class="font-cartoon cartoon-title-3d text-2xl sm:text-4xl font-extrabold leading-tight text-yellow-200">
           Học Viện Pháp Thuật Toán 5
         </h1>
-        <p class="mt-1 text-xs sm:text-sm text-sky-100/95 font-bold">
-          Giải Toán 5 thật chuẩn để tung phép thuật 3D hạ gục 100 Quái Vật &amp; Đại Boss!
-          Trả lời nhanh nhận <span class="text-amber-300 font-black">+25% sát thương!</span>
-        </p>
       </div>
 
       <!-- 2-Column 3D Lobby Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
         <!-- Cột trái: Sân Khấu Nhân Vật 3D & Bạn Đồng Hành -->
-        <div class="lg:col-span-5 rounded-3xl bg-gradient-to-b from-indigo-900/65 via-slate-900/75 to-purple-950/80 border-2 border-cyan-300/35 p-3.5 sm:p-4 flex flex-col justify-between items-center text-center shadow-[inset_0_2px_16px_rgba(56,189,248,0.18)] relative overflow-hidden">
+        <div class="md:col-span-5 rounded-3xl bg-gradient-to-b from-indigo-900/65 via-slate-900/75 to-purple-950/80 border-2 border-cyan-300/35 p-3 sm:p-3.5 flex flex-col justify-between items-center text-center shadow-[inset_0_2px_16px_rgba(56,189,248,0.18)] relative overflow-hidden">
           <!-- Ánh sáng sân khấu phép thuật -->
-          <div class="pointer-events-none absolute inset-x-6 top-2 h-28 rounded-full bg-cyan-400/15 blur-2xl"></div>
+          <div class="pointer-events-none absolute inset-x-6 top-2 h-24 rounded-full bg-cyan-400/15 blur-2xl"></div>
 
-          <div class="relative w-full flex items-end justify-center pt-1 pb-2 min-h-[165px] sm:min-h-[205px]">
+          <div class="relative w-full flex items-end justify-center pt-1 pb-1 min-h-[148px] sm:min-h-[172px]">
             <!-- Bạn đồng hành 3D bên trái (Doraemon) -->
-            <img src="./assets/characters/doraemon.png" alt="Doraemon 3D" class="hero-float-side w-14 h-14 sm:w-16 sm:h-16 object-contain opacity-90 drop-shadow-[0_8px_12px_rgba(0,0,0,0.65)] -mr-2 mb-3 select-none" />
+            <img src="./assets/characters/doraemon.png" alt="Doraemon 3D" class="hero-float-side w-12 h-12 sm:w-14 sm:h-14 object-contain opacity-95 drop-shadow-[0_8px_12px_rgba(0,0,0,0.65)] -mr-2 mb-2.5 select-none" />
 
             <!-- Nhân vật chính 3D đang chọn -->
             <div class="relative z-10 flex flex-col items-center">
-              <img id="menuHeroImg" src="./assets/characters/star.png" alt="Nhân vật chính 3D" class="hero-float-3d w-32 h-32 sm:w-40 sm:h-40 object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.75)] -scale-x-100 select-none" />
-              <div class="cartoon-pedestal -mt-3 w-32 sm:w-40 h-5 rounded-full"></div>
+              <img id="menuHeroImg" src="./assets/characters/star.png" alt="Nhân vật chính 3D" class="hero-float-3d w-28 h-28 sm:w-32 sm:h-32 object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.75)] -scale-x-100 select-none" />
+              <div class="cartoon-pedestal -mt-2.5 w-28 sm:w-32 h-4 rounded-full"></div>
             </div>
 
             <!-- Bạn đồng hành 3D bên phải (Pikachu) -->
-            <img src="./assets/characters/pikachu.png" alt="Pikachu 3D" class="hero-float-side w-14 h-14 sm:w-16 sm:h-16 object-contain opacity-90 drop-shadow-[0_8px_12px_rgba(0,0,0,0.65)] -ml-2 mb-3 -scale-x-100 select-none" />
+            <img src="./assets/characters/pikachu.png" alt="Pikachu 3D" class="hero-float-side w-12 h-12 sm:w-14 sm:h-14 object-contain opacity-95 drop-shadow-[0_8px_12px_rgba(0,0,0,0.65)] -ml-2 mb-2.5 -scale-x-100 select-none" />
           </div>
 
           <!-- Bảng tên nhân vật & nút đổi nhân vật 3D -->
-          <div class="w-full space-y-2.5 mt-1 relative z-10">
-            <div class="rounded-2xl bg-slate-950/65 border border-amber-300/40 px-3 py-2 shadow-inner">
-              <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">Nhân vật ra trận</div>
-              <div id="menuHeroName" class="font-cartoon text-lg sm:text-xl font-extrabold text-white leading-tight">Học Đồ Tinh Tú</div>
+          <div class="w-full space-y-2 mt-1 relative z-10">
+            <div class="rounded-2xl bg-slate-950/65 border border-amber-300/40 px-3 py-1.5 shadow-inner">
+              <div id="menuHeroName" class="font-cartoon text-base sm:text-lg font-extrabold text-white leading-tight">Học Đồ Tinh Tú</div>
               <div id="menuHeroStats" class="text-[11px] font-bold text-cyan-200 mt-0.5">Cấp 1 • Ải 1/100 • 0 G</div>
             </div>
 
-            <button id="btnOpenShopFromMenu" type="button" class="cartoon-btn-3d w-full py-2.5 px-3 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 border-2 border-yellow-100/80 shadow-[0_5px_0_#9a3412] text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5">
+            <button id="btnOpenShopFromMenu" type="button" class="cartoon-btn-3d w-full py-2 px-3 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 border-2 border-yellow-100/80 shadow-[0_4px_0_#9a3412] text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5">
               <span>🎭</span>
-              <span>Đổi Nhân Vật 3D (Doraemon, Kitty, Pokémon)</span>
+              <span>Đổi Nhân Vật</span>
             </button>
           </div>
         </div>
 
         <!-- Cột phải: Bảng Nhiệm Vụ & Chọn Cấp Độ 3D -->
-        <div class="lg:col-span-7 flex flex-col justify-between gap-3 text-left">
-          <!-- Khung chọn Kho Đề Toán 5 -->
-          <div class="rounded-2xl bg-slate-950/60 border-2 border-cyan-300/35 p-3 sm:p-3.5 space-y-2 shadow-inner">
+        <div class="md:col-span-7 flex flex-col justify-between gap-2.5 text-left">
+          <!-- Khung chọn Chủ đề Toán 5 -->
+          <div class="rounded-2xl bg-slate-950/60 border-2 border-cyan-300/35 p-2.5 sm:p-3 space-y-2 shadow-inner">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300 flex items-center gap-1">
-                <span>📚</span> Kho đề Toán 5 (GDPT 2018):
+                <span>📚</span> Chủ Đề
               </span>
-              <span id="bankStatusPill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-[10px] font-black text-emerald-200">
-                Đang kiểm tra kho đề...
+              <span id="bankStatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-[10px] font-black text-emerald-200">
+                ✅ 5 kho • 12 CĐ
               </span>
             </div>
             <div id="topicSelectorGrid" class="grid grid-cols-3 gap-1.5">
@@ -713,80 +709,71 @@
               <button type="button" data-topic="hk1" class="topic-quick-btn cartoon-btn-3d px-2 py-1.5 rounded-xl text-xs font-extrabold border border-white/20 bg-white/10 text-slate-100">📗 Học kì 1</button>
               <button type="button" data-topic="hk2" class="topic-quick-btn cartoon-btn-3d px-2 py-1.5 rounded-xl text-xs font-extrabold border border-white/20 bg-white/10 text-slate-100">📘 Học kì 2</button>
             </div>
-            <select id="topicSelect" class="w-full rounded-xl bg-slate-900/95 border-2 border-indigo-400/40 px-3 py-2 text-xs sm:text-sm font-bold text-slate-100 focus:outline-none focus:border-cyan-300">
-              <option value="all">🌟 Tất cả 12 Chủ đề (Tự khớp theo ải & tổng hợp)</option>
-              <option value="hk1">📗 Học kì 1 (Chủ đề 1 → Chủ đề 6)</option>
-              <option value="hk2">📘 Học kì 2 (Chủ đề 7 → Chủ đề 12)</option>
-              <option value="cd1">Chủ đề 1: Ôn tập và bổ sung (Phân số, Hỗn số, Tỉ số)</option>
-              <option value="cd2">Chủ đề 2: Số thập phân (Hàng, So sánh, Làm tròn)</option>
-              <option value="cd3">Chủ đề 3: Một số đơn vị đo diện tích (km², ha, m²)</option>
-              <option value="cd4">Chủ đề 4: Các phép tính với số thập phân</option>
-              <option value="cd5">Chủ đề 5: Một số hình phẳng (Tam giác, Hình thang, Hình tròn)</option>
-              <option value="cd6">Chủ đề 6: Ôn tập Học kì 1</option>
-              <option value="cd7">Chủ đề 7: Tỉ số phần trăm, Tổng-Tỉ, Hiệu-Tỉ, Tỉ lệ bản đồ</option>
-              <option value="cd8">Chủ đề 8: Thể tích &amp; Đơn vị đo thể tích (cm³, dm³, m³, lít)</option>
-              <option value="cd9">Chủ đề 9: Diện tích và thể tích hình khối (Hộp, Lập phương, Trụ)</option>
-              <option value="cd10">Chủ đề 10: Số đo thời gian &amp; Chuyển động đều (v, s, t)</option>
-              <option value="cd11">Chủ đề 11: Thống kê (Biểu đồ quạt tròn) &amp; Xác suất</option>
-              <option value="cd12">Chủ đề 12: Ôn tập cuối năm toàn diện (Chuẩn bị vào lớp 6)</option>
+            <select id="topicSelect" class="w-full rounded-xl bg-slate-900/95 border-2 border-indigo-400/40 px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-100 focus:outline-none focus:border-cyan-300">
+              <option value="all">🌟 Tất cả 12 Chủ đề</option>
+              <option value="hk1">📗 Học kì 1 (CĐ 1 → 6)</option>
+              <option value="hk2">📘 Học kì 2 (CĐ 7 → 12)</option>
+              <option value="cd1">CĐ 1: Phân số &amp; Hỗn số</option>
+              <option value="cd2">CĐ 2: Số thập phân</option>
+              <option value="cd3">CĐ 3: Đo diện tích</option>
+              <option value="cd4">CĐ 4: Phép tính thập phân</option>
+              <option value="cd5">CĐ 5: Hình phẳng</option>
+              <option value="cd6">CĐ 6: Ôn tập HK1</option>
+              <option value="cd7">CĐ 7: Tỉ số &amp; Phần trăm</option>
+              <option value="cd8">CĐ 8: Đo thể tích</option>
+              <option value="cd9">CĐ 9: Hình khối</option>
+              <option value="cd10">CĐ 10: Thời gian &amp; Vận tốc</option>
+              <option value="cd11">CĐ 11: Thống kê &amp; Xác suất</option>
+              <option value="cd12">CĐ 12: Ôn tập cuối năm</option>
             </select>
           </div>
 
           <!-- 3 Nút Cấp Độ 3D Phong Cách Game Hoạt Hình -->
-          <div class="space-y-2.5">
+          <div class="space-y-2">
             <!-- Dễ -->
-            <button data-diff="easy" class="diff-choice cartoon-btn-3d w-full rounded-2xl p-3 bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 border-2 border-emerald-200/80 shadow-[0_6px_0_#065f46] flex items-center justify-between gap-2.5 text-left">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-11 h-11 rounded-2xl bg-black/25 border border-white/30 flex items-center justify-center text-2xl shrink-0 shadow-inner">🌱</span>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-cartoon font-extrabold text-base sm:text-lg text-white">1. Dễ (Khởi Đầu)</span>
-                    <span class="px-2 py-0.5 rounded-full bg-black/25 text-[10px] font-black text-emerald-100">⭐ Cơ bản</span>
-                  </div>
-                  <div class="text-xs text-emerald-50/95 font-bold mt-0.5 truncate">Rút gọn, so sánh, nhẩm cơ bản &amp; nhận biết hình</div>
+            <button data-diff="easy" class="diff-choice cartoon-btn-3d w-full rounded-2xl px-3 py-2.5 bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 border-2 border-emerald-200/80 shadow-[0_5px_0_#065f46] flex items-center justify-between gap-2 text-left">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-black/25 border border-white/30 flex items-center justify-center text-xl shrink-0">🌱</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-cartoon font-extrabold text-base sm:text-lg text-white">Dễ</span>
+                  <span class="px-2 py-0.5 rounded-full bg-black/25 text-[10px] font-black text-emerald-100">⭐ Cơ bản</span>
                 </div>
               </div>
-              <span class="shrink-0 px-3 py-1.5 rounded-xl bg-white/25 border border-white/40 font-black text-xs text-white">CHƠI →</span>
+              <span class="shrink-0 px-3 py-1 rounded-xl bg-white/25 border border-white/40 font-black text-xs text-white">CHƠI →</span>
             </button>
 
             <!-- Trung bình -->
-            <button data-diff="medium" class="diff-choice cartoon-btn-3d w-full rounded-2xl p-3 bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 border-2 border-sky-200/80 shadow-[0_6px_0_#1e3a8a] flex items-center justify-between gap-2.5 text-left">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-11 h-11 rounded-2xl bg-black/25 border border-white/30 flex items-center justify-center text-2xl shrink-0 shadow-inner">⚡</span>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-cartoon font-extrabold text-base sm:text-lg text-white">2. Trung Bình (Pháp Sư)</span>
-                    <span class="px-2 py-0.5 rounded-full bg-black/25 text-[10px] font-black text-sky-100">⭐⭐ Chuẩn SGK</span>
-                  </div>
-                  <div class="text-xs text-sky-50/95 font-bold mt-0.5 truncate">Hỗn số, 4 phép tính thập phân, tỉ số % &amp; diện tích</div>
+            <button data-diff="medium" class="diff-choice cartoon-btn-3d w-full rounded-2xl px-3 py-2.5 bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 border-2 border-sky-200/80 shadow-[0_5px_0_#1e3a8a] flex items-center justify-between gap-2 text-left">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-black/25 border border-white/30 flex items-center justify-center text-xl shrink-0">⚡</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-cartoon font-extrabold text-base sm:text-lg text-white">Trung Bình</span>
+                  <span class="px-2 py-0.5 rounded-full bg-black/25 text-[10px] font-black text-sky-100">⭐⭐ Chuẩn</span>
                 </div>
               </div>
-              <span class="shrink-0 px-3 py-1.5 rounded-xl bg-white/25 border border-white/40 font-black text-xs text-white">CHƠI →</span>
+              <span class="shrink-0 px-3 py-1 rounded-xl bg-white/25 border border-white/40 font-black text-xs text-white">CHƠI →</span>
             </button>
 
             <!-- Khó -->
-            <button data-diff="hard" class="diff-choice cartoon-btn-3d w-full rounded-2xl p-3 bg-gradient-to-r from-fuchsia-500 via-purple-600 to-violet-700 border-2 border-fuchsia-200/80 shadow-[0_6px_0_#581c87] flex items-center justify-between gap-2.5 text-left">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-11 h-11 rounded-2xl bg-black/25 border border-white/30 flex items-center justify-center text-2xl shrink-0 shadow-inner">👑</span>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-cartoon font-extrabold text-base sm:text-lg text-white">3. Khó (Đại Pháp Sư)</span>
-                    <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">⭐⭐⭐ +30% Vàng</span>
-                  </div>
-                  <div class="text-xs text-fuchsia-50/95 font-bold mt-0.5 truncate">Tìm x, bài toán ngược, thể tích bể &amp; chuyển động</div>
+            <button data-diff="hard" class="diff-choice cartoon-btn-3d w-full rounded-2xl px-3 py-2.5 bg-gradient-to-r from-fuchsia-500 via-purple-600 to-violet-700 border-2 border-fuchsia-200/80 shadow-[0_5px_0_#581c87] flex items-center justify-between gap-2 text-left">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-black/25 border border-white/30 flex items-center justify-center text-xl shrink-0">👑</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-cartoon font-extrabold text-base sm:text-lg text-white">Khó</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">⭐⭐⭐ +30% G</span>
                 </div>
               </div>
-              <span class="shrink-0 px-3 py-1.5 rounded-xl bg-white/25 border border-white/40 font-black text-xs text-white">CHƠI →</span>
+              <span class="shrink-0 px-3 py-1 rounded-xl bg-white/25 border border-white/40 font-black text-xs text-white">CHƠI →</span>
             </button>
           </div>
 
-          <!-- Hàng nút Bản Đồ 100 Ải & Quay lại trận -->
-          <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
-            <button id="btnOpenStagesFromMenu" type="button" class="cartoon-btn-3d flex-1 min-w-[160px] py-2 px-3.5 rounded-2xl bg-gradient-to-b from-cyan-400 to-sky-600 border-2 border-cyan-100/75 shadow-[0_4px_0_#075985] text-slate-950 font-black text-xs sm:text-sm">
-              🗺️ Chọn Màn (Đã mở: Ải 1)
+          <!-- Hàng nút Bản Đồ 100 Ải & Tiếp Tục -->
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <button id="btnOpenStagesFromMenu" type="button" class="cartoon-btn-3d flex-1 min-w-[140px] py-2 px-3 rounded-2xl bg-gradient-to-b from-cyan-400 to-sky-600 border-2 border-cyan-100/75 shadow-[0_4px_0_#075985] text-slate-950 font-black text-xs sm:text-sm">
+              🗺️ Bản Đồ (Ải 1)
             </button>
-            <button id="btnCloseDiff" type="button" class="hidden cartoon-btn-3d flex-1 min-w-[160px] py-2 px-3.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 border-2 border-emerald-100/75 shadow-[0_4px_0_#065f46] text-emerald-950 font-black text-xs sm:text-sm">
-              ▶ Quay lại trận đấu hiện tại
+            <button id="btnCloseDiff" type="button" class="hidden cartoon-btn-3d flex-1 min-w-[140px] py-2 px-3 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 border-2 border-emerald-100/75 shadow-[0_4px_0_#065f46] text-emerald-950 font-black text-xs sm:text-sm">
+              ▶ Tiếp Tục
             </button>
           </div>
         </div>
@@ -6343,9 +6330,9 @@
          =================================================================== */
       function refreshTopicControls() {
         const srcCount = UnifiedToan5Bank.getAvailableSources().length;
-        dom.bankStatusPill.textContent = `✅ Đã nạp ${srcCount}/5 kho đề GDPT 2018 • 12 CĐ • Chống lặp`;
+        dom.bankStatusPill.textContent = `✅ ${srcCount} kho • 12 CĐ`;
         if (dom.btnOpenStagesFromMenu) {
-          dom.btnOpenStagesFromMenu.textContent = `🗺️ Chọn Màn (Đã mở: Ải ${state.highestStage})`;
+          dom.btnOpenStagesFromMenu.textContent = `🗺️ Bản Đồ (Ải ${state.highestStage})`;
         }
 
         if (dom.topicSelect) {
