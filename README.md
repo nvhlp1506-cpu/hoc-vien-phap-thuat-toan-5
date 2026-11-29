@@ -7,4 +7,4 @@ Web Game nhập vai đấu phép thuật ôn luyện **Toán lớp 5 (Chương t
 ## Tính năng nổi bật
 - Tích hợp trọn bộ **4 kho đề Toán lớp 5 GDPT 2018** bao phủ **12 Chủ đề** (Học kì 1 & Học kì 2).
 - 3 mức độ thử thách (**Dễ**, **Trung bình**, **Khó**) cùng bộ lọc theo Học kì hoặc từng Chủ đề 1–12.
-- 10 quái vật vector Canvas 60 FPS (gồm Boss Ải 5 & Trùm Cuối Ải 10), 4 kỹ năng chiến thuật, Ngọc Soi Sáng 50/50, Bảng Nháp tay, Lời giải chi tiết & Công thức ghi nhớ, Cửa hàng Trang bị & Trang phục, Thành tựu và lưu tiến độ tự động.
+- **30 cửa ải chia thành 6 Chương** (gồm **6 Đại Boss** ở Ải 5, 10, 15, 20, 25, 30 và chế độ Tinh Anh +N từ Ải 31 trở đi), hỗ trợ **Thoát màn** & **Bản đồ Chọn màn theo Chương**.

@@ -416,7 +416,7 @@
 
           <button id="btnProfile" class="btn-3d glass-panel rounded-xl px-2 py-1.5 sm:px-3 sm:py-2 min-h-[34px] sm:min-h-[38px] text-amber-300 flex items-center gap-1 text-xs sm:text-sm font-black" title="Thành Tựu & Thống Kê">
             <span>🏆</span>
-            <span id="achCountBadge" class="text-[11px] font-black text-amber-200">0/8</span>
+            <span id="achCountBadge" class="text-[11px] font-black text-amber-200">0/12</span>
           </button>
 
           <button id="btnMusic" class="btn-3d glass-panel rounded-xl p-1.5 sm:p-2 min-w-[34px] min-h-[34px] sm:min-w-[38px] sm:min-h-[38px] flex items-center justify-center text-white" title="Bật / Tắt nhạc nền" aria-label="Bật tắt nhạc nền">
@@ -867,13 +867,15 @@
     <div class="animate-pop glass-panel w-full max-w-2xl rounded-3xl p-4 sm:p-6 border-cyan-300/35 my-auto max-h-[92dvh] overflow-y-auto modal-scroll">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div>
-          <h2 class="text-lg sm:text-2xl font-black text-cyan-300">🗺️ Bản Đồ Chọn Màn (Ải)</h2>
-          <p class="text-xs text-slate-300 font-semibold">Chọn màn đã mở để luyện tập lại hoặc tiếp tục hành trình</p>
+          <h2 class="text-lg sm:text-2xl font-black text-cyan-300">🗺️ Bản Đồ 30 Cửa Ải (6 Chương)</h2>
+          <p id="stagesProgressSummary" class="text-xs text-slate-300 font-semibold">Đã mở: 1 / 30 Ải • Chọn màn đã mở để luyện tập</p>
         </div>
         <button id="btnStagesCloseX" type="button" class="w-8 h-8 rounded-full glass-light font-black text-sm text-slate-200 hover:text-white shrink-0">✕</button>
       </div>
 
-      <div id="stagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[56dvh] overflow-y-auto pr-1 modal-scroll"></div>
+      <div id="stageChapterTabs" class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2.5"></div>
+
+      <div id="stagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[52dvh] overflow-y-auto pr-1 modal-scroll"></div>
 
       <div class="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 gap-2.5">
         <button id="btnStagesToMenu" type="button" class="btn-3d py-2.5 px-3 rounded-2xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 font-black text-xs sm:text-sm text-rose-200">
@@ -1116,57 +1118,57 @@
         12: { name: "CĐ 12: Ôn tập cuối năm", semester: 2 }
       };
 
+      const CHAPTERS = [
+        { id: 1, name: "Ch.1: Rừng Cổ Ngữ Phân Số", range: [1, 5], badge: "CĐ 1–2" },
+        { id: 2, name: "Ch.2: Sa Mạc Thập Phân", range: [6, 10], badge: "CĐ 3–4" },
+        { id: 3, name: "Ch.3: Thung Lũng Hình Phẳng", range: [11, 15], badge: "CĐ 5–6" },
+        { id: 4, name: "Ch.4: Thành Phố Phần Trăm", range: [16, 20], badge: "CĐ 7" },
+        { id: 5, name: "Ch.5: Pháo Đài Hình Khối", range: [21, 25], badge: "CĐ 8–9" },
+        { id: 6, name: "Ch.6: Ngân Hà Chuyển Động", range: [26, 30], badge: "CĐ 10–12" }
+      ];
+
       const MONSTER_ROSTER = [
-        {
-          id: "ice_slime", name: "Slime Băng", subtitle: "Hộ Vệ Tinh Thể Băng",
-          topicId: 1, isBoss: false, baseHp: 95, baseAtk: 13, gold: 28, exp: 42,
-          sky: ["#0b1338", "#18306e", "#2b6cb0"], accent: "#38bdf8"
-        },
-        {
-          id: "rune_shroom", name: "Nấm Độc Cổ Ngữ", subtitle: "Tinh Linh Số Thập Phân",
-          topicId: 2, isBoss: false, baseHp: 120, baseAtk: 15, gold: 34, exp: 50,
-          sky: ["#06221c", "#0f4c3a", "#15803d"], accent: "#4ade80"
-        },
-        {
-          id: "fire_imp", name: "Yêu Tinh Lửa", subtitle: "Kẻ Tinh Nghịch Dung Nham",
-          topicId: 4, isBoss: false, baseHp: 145, baseAtk: 18, gold: 40, exp: 60,
-          sky: ["#1a0b2e", "#5b1a3b", "#c2410c"], accent: "#fb923c"
-        },
-        {
-          id: "sand_scorpion", name: "Bọ Cạp Cát Vàng", subtitle: "Sát Thủ Hình Phẳng",
-          topicId: 5, isBoss: false, baseHp: 170, baseAtk: 20, gold: 46, exp: 70,
-          sky: ["#2c1506", "#78350f", "#d97706"], accent: "#fbbf24"
-        },
-        {
-          id: "stone_golem", name: "Golem Đá Cổ", subtitle: "BOSS • Thử Thách Học Kì 1",
-          topicId: 6, isBoss: true, baseHp: 235, baseAtk: 23, gold: 72, exp: 105,
-          sky: ["#0f172a", "#312e81", "#4c1d95"], accent: "#a78bfa"
-        },
-        {
-          id: "ratio_phantom", name: "Bóng Ma Tỉ Số", subtitle: "U Linh Thành Phố Phần Trăm",
-          topicId: 7, isBoss: false, baseHp: 215, baseAtk: 25, gold: 56, exp: 84,
-          sky: ["#090d24", "#3b0764", "#831843"], accent: "#f472b6"
-        },
-        {
-          id: "mecha_knight", name: "Hiệp Sĩ Cơ Khí", subtitle: "Cỗ Máy Đơn Vị Thể Tích",
-          topicId: 8, isBoss: false, baseHp: 245, baseAtk: 27, gold: 64, exp: 95,
-          sky: ["#0f172a", "#1e293b", "#0284c7"], accent: "#22d3ee"
-        },
-        {
-          id: "crystal_witch", name: "Phù Thủy Tinh Thể", subtitle: "Bậc Thầy Hình Khối",
-          topicId: 9, isBoss: false, baseHp: 275, baseAtk: 29, gold: 74, exp: 108,
-          sky: ["#0b112e", "#1e3a8a", "#06b6d4"], accent: "#67e8f9"
-        },
-        {
-          id: "shadow_dragon", name: "Rồng Bóng Đêm", subtitle: "Chúa Tể Tốc Độ Ngân Hà",
-          topicId: 10, isBoss: false, baseHp: 315, baseAtk: 32, gold: 85, exp: 122,
-          sky: ["#09081b", "#2e1065", "#86198f"], accent: "#e879f9"
-        },
-        {
-          id: "void_overlord", name: "Chúa Tể Hư Không", subtitle: "TRÙM CUỐI • Tổng Hợp Toán 5",
-          topicId: 12, isBoss: true, baseHp: 410, baseAtk: 36, gold: 135, exp: 180,
-          sky: ["#050614", "#1e1b4b", "#3b0764"], accent: "#facc15"
-        }
+        // CHƯƠNG 1: RỪNG CỔ NGỮ PHÂN SỐ (Ải 1 - 5)
+        { id: "ice_slime", name: "Slime Băng", subtitle: "Hộ Vệ Tinh Thể Băng", chapter: 1, topicId: 1, isBoss: false, baseHp: 95, baseAtk: 13, gold: 28, exp: 42, sky: ["#0b1338", "#18306e", "#2b6cb0"], accent: "#38bdf8" },
+        { id: "rune_shroom", name: "Nấm Độc Cổ Ngữ", subtitle: "Tinh Linh Phân Số", chapter: 1, topicId: 1, isBoss: false, baseHp: 115, baseAtk: 14, gold: 32, exp: 48, sky: ["#06221c", "#0f4c3a", "#15803d"], accent: "#4ade80" },
+        { id: "star_wolf", name: "Sói Tinh Tú", subtitle: "Sát Thủ Hỗn Số", chapter: 1, topicId: 1, isBoss: false, baseHp: 135, baseAtk: 16, gold: 36, exp: 54, sky: ["#0a192f", "#1e3a5f", "#1d4ed8"], accent: "#60a5fa" },
+        { id: "arcane_owl", name: "Cú Ma Thuật", subtitle: "Người Gác Hàng Thập Phân", chapter: 1, topicId: 2, isBoss: false, baseHp: 155, baseAtk: 17, gold: 40, exp: 60, sky: ["#101935", "#283593", "#0284c7"], accent: "#7dd3fc" },
+        { id: "forest_treant", name: "Thần Rừng Cổ Thụ", subtitle: "BOSS Ch.1 • Hộ Vệ Rừng Thiêng", chapter: 1, topicId: 2, isBoss: true, baseHp: 215, baseAtk: 20, gold: 65, exp: 92, sky: ["#052e16", "#14532d", "#065f46"], accent: "#34d399" },
+
+        // CHƯƠNG 2: SA MẠC THẬP PHÂN & DIỆN TÍCH (Ải 6 - 10)
+        { id: "sand_mummy", name: "Xác Ướp Héc-ta", subtitle: "Cổ Mộ Đơn Vị Đo", chapter: 2, topicId: 3, isBoss: false, baseHp: 185, baseAtk: 20, gold: 48, exp: 72, sky: ["#2b1705", "#6b3410", "#b45309"], accent: "#fbbf24" },
+        { id: "fire_imp", name: "Yêu Tinh Lửa", subtitle: "Kẻ Tinh Nghịch Dung Nham", chapter: 2, topicId: 4, isBoss: false, baseHp: 210, baseAtk: 22, gold: 52, exp: 78, sky: ["#1a0b2e", "#5b1a3b", "#c2410c"], accent: "#fb923c" },
+        { id: "sand_scorpion", name: "Bọ Cạp Cát Vàng", subtitle: "Sát Thủ Dấu Phẩy", chapter: 2, topicId: 4, isBoss: false, baseHp: 235, baseAtk: 24, gold: 56, exp: 84, sky: ["#2c1506", "#78350f", "#d97706"], accent: "#f59e0b" },
+        { id: "sphinx_guardian", name: "Nhân Sư Dấu Phẩy", subtitle: "Bí Ẩn Kim Tự Tháp", chapter: 2, topicId: 3, isBoss: false, baseHp: 260, baseAtk: 25, gold: 62, exp: 92, sky: ["#1e1b4b", "#581c87", "#b45309"], accent: "#fde047" },
+        { id: "stone_golem", name: "Golem Đá Cổ", subtitle: "BOSS Ch.2 • Đại Hộ Vệ Cổ Ngữ", chapter: 2, topicId: 4, isBoss: true, baseHp: 340, baseAtk: 28, gold: 92, exp: 132, sky: ["#0f172a", "#312e81", "#4c1d95"], accent: "#a78bfa" },
+
+        // CHƯƠNG 3: THUNG LŨNG HÌNH PHẲNG & ÔN HK1 (Ải 11 - 15)
+        { id: "prism_crab", name: "Cua Pha Lê", subtitle: "Vỏ Giáp Tam Giác", chapter: 3, topicId: 5, isBoss: false, baseHp: 295, baseAtk: 28, gold: 68, exp: 100, sky: ["#082f49", "#0e7490", "#0284c7"], accent: "#22d3ee" },
+        { id: "trapezoid_knight", name: "Kỵ Sĩ Hình Thang", subtitle: "Chiến Binh Thung Lũng", chapter: 3, topicId: 5, isBoss: false, baseHp: 325, baseAtk: 30, gold: 74, exp: 108, sky: ["#0f172a", "#1e40af", "#06b6d4"], accent: "#38bdf8" },
+        { id: "circle_octopus", name: "Bạch Tuộc Chu Vi", subtitle: "Xoáy Nước Số Pi 3,14", chapter: 3, topicId: 5, isBoss: false, baseHp: 355, baseAtk: 32, gold: 80, exp: 116, sky: ["#0b1338", "#1e3a8a", "#0f766e"], accent: "#2dd4bf" },
+        { id: "mirror_witch", name: "Phù Thủy Gương Bạc", subtitle: "Thử Thách Tổng Hợp HK1", chapter: 3, topicId: 6, isBoss: false, baseHp: 385, baseAtk: 34, gold: 86, exp: 124, sky: ["#1e1b4b", "#4338ca", "#0ea5e9"], accent: "#93c5fd" },
+        { id: "solar_phoenix", name: "Phượng Hoàng Lửa", subtitle: "BOSS Ch.3 • Trùm Học Kì 1", chapter: 3, topicId: 6, isBoss: true, baseHp: 495, baseAtk: 38, gold: 120, exp: 170, sky: ["#2a0815", "#881337", "#ea580c"], accent: "#fb923c" },
+
+        // CHƯƠNG 4: THÀNH PHỐ PHẦN TRĂM & TỈ SỐ (Ải 16 - 20)
+        { id: "ratio_phantom", name: "Bóng Ma Tỉ Số", subtitle: "U Linh Thành Phố Neon", chapter: 4, topicId: 7, isBoss: false, baseHp: 430, baseAtk: 37, gold: 94, exp: 136, sky: ["#090d24", "#3b0764", "#831843"], accent: "#f472b6" },
+        { id: "percent_drone", name: "Drone Tỉ Lệ %", subtitle: "Robot Tính Phần Trăm", chapter: 4, topicId: 7, isBoss: false, baseHp: 465, baseAtk: 39, gold: 100, exp: 145, sky: ["#090d24", "#1e1b4b", "#701a75"], accent: "#e879f9" },
+        { id: "discount_pirate", name: "Hải Tặc Giảm Giá", subtitle: "Bẫy Khuyến Mãi Liên Tiếp", chapter: 4, topicId: 7, isBoss: false, baseHp: 500, baseAtk: 41, gold: 108, exp: 155, sky: ["#1f092d", "#581c87", "#be123c"], accent: "#fb7185" },
+        { id: "mecha_knight", name: "Hiệp Sĩ Cơ Khí", subtitle: "Hộ Vệ Tỉ Lệ Bản Đồ", chapter: 4, topicId: 7, isBoss: false, baseHp: 540, baseAtk: 43, gold: 116, exp: 165, sky: ["#0f172a", "#1e293b", "#0284c7"], accent: "#22d3ee" },
+        { id: "omega_titan", name: "Titan Cơ Khí", subtitle: "BOSS Ch.4 • Chúa Tể Phần Trăm", chapter: 4, topicId: 7, isBoss: true, baseHp: 680, baseAtk: 47, gold: 155, exp: 215, sky: ["#090d1f", "#1e1b4b", "#0369a1"], accent: "#38bdf8" },
+
+        // CHƯƠNG 5: PHÁO ĐÀI HÌNH KHỐI & THỂ TÍCH (Ải 21 - 25)
+        { id: "living_cube", name: "Khối Lập Phương Sống", subtitle: "Chiến Binh Xăng-ti-mét Khối", chapter: 5, topicId: 8, isBoss: false, baseHp: 590, baseAtk: 46, gold: 125, exp: 178, sky: ["#0a192f", "#1e3a8a", "#0891b2"], accent: "#67e8f9" },
+        { id: "tower_turtle", name: "Rùa Tháp Cổ", subtitle: "Bể Nước Nghìn Lít", chapter: 5, topicId: 8, isBoss: false, baseHp: 635, baseAtk: 48, gold: 132, exp: 188, sky: ["#06221c", "#0e7490", "#155e75"], accent: "#2dd4bf" },
+        { id: "cylinder_bot", name: "Người Máy Hình Trụ", subtitle: "Hình Khai Triển Bí Ẩn", chapter: 5, topicId: 9, isBoss: false, baseHp: 680, baseAtk: 51, gold: 140, exp: 200, sky: ["#0f172a", "#312e81", "#0284c7"], accent: "#60a5fa" },
+        { id: "crystal_witch", name: "Phù Thủy Tinh Thể", subtitle: "Bậc Thầy Hình Hộp Chữ Nhật", chapter: 5, topicId: 9, isBoss: false, baseHp: 730, baseAtk: 53, gold: 150, exp: 215, sky: ["#0b112e", "#1e3a8a", "#06b6d4"], accent: "#a5f3fc" },
+        { id: "frost_wyrm", name: "Băng Long Vĩnh Cửu", subtitle: "BOSS Ch.5 • Hộ Vệ Pháo Đài", chapter: 5, topicId: 9, isBoss: true, baseHp: 900, baseAtk: 58, gold: 195, exp: 270, sky: ["#082032", "#0e4d64", "#0284c7"], accent: "#bae6fd" },
+
+        // CHƯƠNG 6: NGÂN HÀ CHUYỂN ĐỘNG & XÁC SUẤT (Ải 26 - 30)
+        { id: "chrono_wraith", name: "Đồng Hồ Tinh Không", subtitle: "Ma Thuật Giờ Phút Thập Phân", chapter: 6, topicId: 10, isBoss: false, baseHp: 800, baseAtk: 56, gold: 165, exp: 235, sky: ["#09081b", "#312e81", "#6d28d9"], accent: "#c084fc" },
+        { id: "velocity_meteor", name: "Thiên Thạch Tốc Độ", subtitle: "Chuyển Động Ngược & Cùng Chiều", chapter: 6, topicId: 10, isBoss: false, baseHp: 860, baseAtk: 59, gold: 175, exp: 250, sky: ["#140826", "#581c87", "#be185d"], accent: "#f472b6" },
+        { id: "dice_jester", name: "Xúc Xắc Hư Ảo", subtitle: "Biểu Đồ Quạt & Xác Suất", chapter: 6, topicId: 11, isBoss: false, baseHp: 920, baseAtk: 62, gold: 188, exp: 268, sky: ["#0d0a26", "#4338ca", "#a21caf"], accent: "#f0abfc" },
+        { id: "shadow_dragon", name: "Rồng Bóng Đêm", subtitle: "Hộ Pháp Thiên Hà Toán 5", chapter: 6, topicId: 12, isBoss: false, baseHp: 990, baseAtk: 65, gold: 205, exp: 290, sky: ["#09081b", "#2e1065", "#86198f"], accent: "#e879f9" },
+        { id: "void_overlord", name: "Chúa Tể Hư Không", subtitle: "TRÙM CUỐI Ải 30 • Vũ Trụ Toán 5", chapter: 6, topicId: 12, isBoss: true, baseHp: 1260, baseAtk: 72, gold: 260, exp: 360, sky: ["#050614", "#1e1b4b", "#3b0764"], accent: "#facc15" }
       ];
 
       const SKINS = [
@@ -1203,8 +1205,12 @@
         { id: "first_solve", icon: "✨", name: "Khởi Đầu Chuẩn Xác", desc: "Giải đúng câu hỏi Toán 5 đầu tiên", reward: 20 },
         { id: "combo_5", icon: "🔥", name: "Chuỗi Lửa Bất Bại", desc: "Đạt chuỗi 5 câu đúng liên tiếp", reward: 35 },
         { id: "fast_5", icon: "⚡", name: "Tia Chớp Nhẩm Nhanh", desc: "Nhận thưởng tốc độ +25% đủ 5 lần", reward: 40 },
-        { id: "boss_golem", icon: "🗿", name: "Đánh Bại Golem Đá Cổ", desc: "Hạ gục Boss Ải 5", reward: 60 },
-        { id: "boss_overlord", icon: "👑", name: "Chinh Phục Chúa Tể", desc: "Hạ gục Trùm Cuối Ải 10", reward: 120 },
+        { id: "boss_treant", icon: "🌳", name: "Thu Phục Thần Rừng", desc: "Hạ gục Boss Ải 5 (Chương 1)", reward: 50 },
+        { id: "boss_golem", icon: "🗿", name: "Đánh Bại Golem Đá Cổ", desc: "Hạ gục Boss Ải 10 (Chương 2)", reward: 70 },
+        { id: "boss_phoenix", icon: "🦅", name: "Vượt Qua Học Kì 1", desc: "Hạ gục Boss Phượng Hoàng Lửa Ải 15", reward: 90 },
+        { id: "boss_titan", icon: "🤖", name: "Phá Giáp Titan Cơ Khí", desc: "Hạ gục Boss Ải 20 (Chương 4)", reward: 110 },
+        { id: "boss_wyrm", icon: "🐉", name: "Thuần Hóa Băng Long", desc: "Hạ gục Boss Ải 25 (Chương 5)", reward: 130 },
+        { id: "boss_overlord", icon: "👑", name: "Chinh Phục Chúa Tể", desc: "Hạ gục Trùm Cuối Ải 30 (Chương 6)", reward: 200 },
         { id: "solved_25", icon: "📘", name: "Học Bá Toán 5", desc: "Giải đúng tổng cộng 25 câu Toán 5", reward: 55 },
         { id: "shop_3", icon: "🛒", name: "Thương Gia Pháp Thuật", desc: "Mua hoặc nâng cấp 3 lần trong Cửa Hàng", reward: 30 },
         { id: "level_5", icon: "🌟", name: "Pháp Sư Cấp 5", desc: "Đạt tới Cấp 5", reward: 50 }
@@ -1954,6 +1960,8 @@
         btnProfileDone: document.getElementById("btnProfileDone"),
 
         modalStages: document.getElementById("modalStages"),
+        stagesProgressSummary: document.getElementById("stagesProgressSummary"),
+        stageChapterTabs: document.getElementById("stageChapterTabs"),
         stagesGrid: document.getElementById("stagesGrid"),
         btnStagesCloseX: document.getElementById("btnStagesCloseX"),
         btnStagesToMenu: document.getElementById("btnStagesToMenu"),
@@ -2421,14 +2429,24 @@
         ctx.fill();
 
         const id = m.template.id;
+        const accent = m.template.accent || "#38bdf8";
         if (id === "ice_slime") drawIceSlime(t);
         else if (id === "rune_shroom") drawRuneShroom(t);
+        else if (id === "star_wolf" || id === "sphinx_guardian" || id === "velocity_meteor") drawStarBeast(t, accent, id);
+        else if (id === "arcane_owl" || id === "solar_phoenix") drawArcaneBird(t, accent, id === "solar_phoenix");
+        else if (id === "forest_treant") drawForestTreant(t, accent);
+        else if (id === "sand_mummy") drawSandMummy(t, accent);
         else if (id === "fire_imp") drawFireImp(t);
         else if (id === "sand_scorpion") drawSandScorpion(t);
         else if (id === "stone_golem") drawStoneGolem(t);
+        else if (id === "prism_crab" || id === "circle_octopus" || id === "tower_turtle") drawSeaCreature(t, accent, id);
+        else if (id === "trapezoid_knight" || id === "living_cube" || id === "cylinder_bot") drawCubeAndPrism(t, accent, id);
+        else if (id === "mirror_witch" || id === "crystal_witch") drawCrystalWitch(t);
         else if (id === "ratio_phantom") drawRatioPhantom(t);
-        else if (id === "mecha_knight") drawMechaKnight(t);
-        else if (id === "crystal_witch") drawCrystalWitch(t);
+        else if (id === "percent_drone" || id === "discount_pirate" || id === "mecha_knight" || id === "omega_titan") drawCyberUnit(t, accent, id);
+        else if (id === "frost_wyrm") drawFrostWyrm(t, accent);
+        else if (id === "chrono_wraith") drawChronoWraith(t, accent);
+        else if (id === "dice_jester") drawDiceJester(t, accent);
         else if (id === "shadow_dragon") drawShadowDragon(t);
         else drawVoidOverlord(t);
 
@@ -2847,6 +2865,295 @@
         ctx.beginPath();
         ctx.arc(-4, -82, 18, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      function drawStarBeast(t, accent, variant) {
+        if (variant === "velocity_meteor") {
+          const rot = t * 1.8;
+          ctx.save();
+          ctx.translate(0, -54);
+          ctx.rotate(rot);
+          ctx.fillStyle = "#3b0764";
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const ang = (i * Math.PI) / 4;
+            const r = i % 2 === 0 ? 48 : 34;
+            const px = Math.cos(ang) * r;
+            const py = Math.sin(ang) * r;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.arc(-12, -56, 6, 0, Math.PI * 2);
+          ctx.arc(8, -56, 6, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        // Sói Tinh Tú / Nhân Sư
+        ctx.fillStyle = variant === "sphinx_guardian" ? "#b45309" : "#1e3a8a";
+        ctx.beginPath();
+        ctx.ellipse(6, -34, 42, 26, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = variant === "sphinx_guardian" ? "#fbbf24" : "#3b82f6";
+        ctx.beginPath();
+        ctx.arc(-20, -68, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-32, -84); ctx.lineTo(-28, -110); ctx.lineTo(-14, -88);
+        ctx.moveTo(-12, -88); ctx.lineTo(-2, -110); ctx.lineTo(4, -82);
+        ctx.fill();
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(-26, -70, 4.5, 0, Math.PI * 2);
+        ctx.arc(-14, -70, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawArcaneBird(t, accent, isPhoenix) {
+        const flap = Math.sin(t * 7.5) * 16;
+        ctx.fillStyle = isPhoenix ? "#dc2626" : "#1e40af";
+        ctx.beginPath();
+        ctx.moveTo(0, -56);
+        ctx.quadraticCurveTo(64, -102 + flap, 58, -42 + flap * 0.5);
+        ctx.lineTo(14, -36);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(0, -56);
+        ctx.quadraticCurveTo(-64, -102 + flap, -58, -42 + flap * 0.5);
+        ctx.lineTo(-14, -36);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = isPhoenix ? "#f97316" : "#38bdf8";
+        ctx.beginPath();
+        ctx.ellipse(0, -52, 24, 34, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.moveTo(-14, -84); ctx.lineTo(0, -106); ctx.lineTo(14, -84);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(-9, -64, 5, 0, Math.PI * 2);
+        ctx.arc(9, -64, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawForestTreant(t, accent) {
+        ctx.fillStyle = "#78350f";
+        ctx.beginPath();
+        ctx.moveTo(-26, 6); ctx.lineTo(-18, -76); ctx.lineTo(18, -76); ctx.lineTo(26, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#15803d";
+        ctx.beginPath();
+        ctx.arc(-22, -88, 28, 0, Math.PI * 2);
+        ctx.arc(22, -88, 28, 0, Math.PI * 2);
+        ctx.arc(0, -104, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(-10, -56, 5, 0, Math.PI * 2);
+        ctx.arc(10, -56, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawSandMummy(t, accent) {
+        ctx.fillStyle = "#fef3c7";
+        ctx.beginPath();
+        ctx.roundRect(-24, -82, 48, 86, 18);
+        ctx.fill();
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 3;
+        for (let y = -68; y < -4; y += 14) {
+          ctx.beginPath();
+          ctx.moveTo(-22, y); ctx.lineTo(22, y + 4);
+          ctx.stroke();
+        }
+        ctx.fillStyle = accent;
+        ctx.fillRect(-16, -92, 32, 12);
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.arc(-9, -66, 4.5, 0, Math.PI * 2);
+        ctx.arc(9, -66, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawSeaCreature(t, accent, variant) {
+        if (variant === "tower_turtle") {
+          ctx.fillStyle = "#0f766e";
+          ctx.beginPath();
+          ctx.ellipse(0, -26, 46, 28, 0, Math.PI, Math.PI * 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = accent;
+          ctx.fillRect(-14, -76, 28, 26);
+          ctx.beginPath();
+          ctx.arc(-38, -22, 12, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.ellipse(0, -44, 38, 30, 0, 0, Math.PI * 2);
+        ctx.fill();
+        const wave = Math.sin(t * 5) * 6;
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 7;
+        ctx.lineCap = "round";
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * 14, -18);
+          ctx.lineTo(i * 18 + wave, 6);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#082f49";
+        ctx.beginPath();
+        ctx.arc(-12, -46, 5, 0, Math.PI * 2);
+        ctx.arc(10, -46, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawCubeAndPrism(t, accent, variant) {
+        const hover = Math.sin(t * 3.5) * 6;
+        ctx.save();
+        ctx.translate(0, hover);
+        if (variant === "cylinder_bot") {
+          ctx.fillStyle = "#1d4ed8";
+          ctx.fillRect(-26, -86, 52, 76);
+          ctx.fillStyle = accent;
+          ctx.beginPath();
+          ctx.ellipse(0, -86, 26, 10, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, -10, 26, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = "#0284c7";
+          ctx.fillRect(-30, -76, 54, 54);
+          ctx.fillStyle = accent;
+          ctx.beginPath();
+          ctx.moveTo(-30, -76); ctx.lineTo(-10, -96); ctx.lineTo(44, -96); ctx.lineTo(24, -76);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#0369a1";
+          ctx.beginPath();
+          ctx.moveTo(24, -76); ctx.lineTo(44, -96); ctx.lineTo(44, -42); ctx.lineTo(24, -22);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(-12, -52, 5, 0, Math.PI * 2);
+        ctx.arc(8, -52, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawCyberUnit(t, accent, variant) {
+        if (variant === "percent_drone") {
+          const hover = Math.sin(t * 5) * 8;
+          ctx.fillStyle = "#312e81";
+          ctx.beginPath();
+          ctx.arc(0, -58 + hover, 32, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 4;
+          ctx.stroke();
+          ctx.fillStyle = "#fef08a";
+          ctx.font = "900 22px Nunito, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("%", 0, -50 + hover);
+          return;
+        }
+        if (variant === "omega_titan") {
+          ctx.save();
+          ctx.scale(1.16, 1.16);
+          drawMechaKnight(t);
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.moveTo(-22, -92); ctx.lineTo(0, -118); ctx.lineTo(22, -92);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+          return;
+        }
+        drawMechaKnight(t);
+      }
+
+      function drawFrostWyrm(t, accent) {
+        ctx.save();
+        ctx.scale(1.08, 1.08);
+        const flap = Math.sin(t * 5.2) * 16;
+        ctx.fillStyle = "#0369a1";
+        ctx.beginPath();
+        ctx.moveTo(8, -64); ctx.lineTo(78, -122 + flap); ctx.lineTo(66, -48 + flap * 0.5); ctx.lineTo(18, -38);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-8, -64); ctx.lineTo(-78, -122 + flap); ctx.lineTo(-66, -48 + flap * 0.5); ctx.lineTo(-18, -38);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#0ea5e9";
+        ctx.beginPath();
+        ctx.ellipse(0, -40, 32, 42, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.moveTo(-28, -90); ctx.lineTo(0, -120); ctx.lineTo(28, -90); ctx.lineTo(0, -72);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(-10, -88, 4.5, 0, Math.PI * 2);
+        ctx.arc(10, -88, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawChronoWraith(t, accent) {
+        ctx.fillStyle = "#1e1b4b";
+        ctx.beginPath();
+        ctx.arc(0, -56, 40, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -56);
+        ctx.lineTo(Math.cos(t * 2.5) * 24, -56 + Math.sin(t * 2.5) * 24);
+        ctx.moveTo(0, -56);
+        ctx.lineTo(Math.cos(t * 0.6) * 16, -56 + Math.sin(t * 0.6) * 16);
+        ctx.stroke();
+      }
+
+      function drawDiceJester(t, accent) {
+        const hover = Math.sin(t * 4) * 7;
+        ctx.save();
+        ctx.translate(0, -56 + hover);
+        ctx.rotate(Math.sin(t * 2) * 0.14);
+        ctx.fillStyle = "#581c87";
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.roundRect(-34, -34, 68, 68, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        [[-16, -16], [16, -16], [0, 0], [-16, 16], [16, 16]].forEach(([dx, dy]) => {
+          ctx.beginPath();
+          ctx.arc(dx, dy, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
       }
 
       /* --- VÒNG LẶP ANIMATION 60FPS --- */
@@ -3725,15 +4032,49 @@
         spawnStageMonster(targetStage);
       }
 
-      function openStagesModal() {
-        if (state.quizActive || state.waitingExplainContinue) return;
-        sound.click();
-        const totalShow = Math.max(10, state.highestStage);
-        dom.stagesGrid.innerHTML = "";
+      let selectedStageChapter = 1;
 
+      function renderStagesList() {
+        const totalShow = Math.max(MONSTER_ROSTER.length, state.highestStage);
+        if (dom.stagesProgressSummary) {
+          dom.stagesProgressSummary.textContent = `Đã mở: ${Math.min(state.highestStage, MONSTER_ROSTER.length)} / ${MONSTER_ROSTER.length} Ải (Kỷ lục: Ải ${state.highestStage})`;
+        }
+
+        // Tabs lọc theo Chương
+        if (dom.stageChapterTabs) {
+          dom.stageChapterTabs.innerHTML = "";
+          const tabs = [
+            { id: "all", label: "Tất cả" },
+            ...CHAPTERS.map((c) => ({ id: c.id, label: `Ch.${c.id}` }))
+          ];
+          if (totalShow > MONSTER_ROSTER.length) {
+            tabs.push({ id: "elite", label: "Tinh Anh 31+" });
+          }
+
+          tabs.forEach((tab) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const active = selectedStageChapter === tab.id;
+            btn.className = active
+              ? "shrink-0 px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs"
+              : "shrink-0 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold text-xs";
+            btn.textContent = tab.label;
+            btn.addEventListener("click", () => {
+              sound.click();
+              selectedStageChapter = tab.id;
+              renderStagesList();
+            });
+            dom.stageChapterTabs.appendChild(btn);
+          });
+        }
+
+        dom.stagesGrid.innerHTML = "";
         for (let s = 1; s <= totalShow; s++) {
           const tpl = MONSTER_ROSTER[(s - 1) % MONSTER_ROSTER.length];
           const cycle = Math.floor((s - 1) / MONSTER_ROSTER.length);
+          const chId = cycle > 0 ? "elite" : tpl.chapter;
+          if (selectedStageChapter !== "all" && selectedStageChapter !== chId) continue;
+
           const mName = cycle > 0 ? `${tpl.name} +${cycle}` : tpl.name;
           const topicName = TOPIC_META_12[tpl.topicId]?.name || "Toán 5";
           const unlocked = s <= state.highestStage;
@@ -3773,7 +4114,15 @@
           }
           dom.stagesGrid.appendChild(card);
         }
+      }
 
+      function openStagesModal() {
+        if (state.quizActive || state.waitingExplainContinue) return;
+        sound.click();
+        const curCycle = Math.floor((state.stage - 1) / MONSTER_ROSTER.length);
+        const curTpl = MONSTER_ROSTER[(state.stage - 1) % MONSTER_ROSTER.length];
+        selectedStageChapter = curCycle > 0 ? "elite" : curTpl.chapter;
+        renderStagesList();
         dom.modalStages.classList.remove("hidden");
       }
 
@@ -3790,8 +4139,15 @@
         p.exp += expGain;
         p.shieldActive = false;
 
-        if (m.template.id === "stone_golem") unlockAchievement("boss_golem");
-        if (m.template.id === "void_overlord") unlockAchievement("boss_overlord");
+        const bossAchMap = {
+          forest_treant: "boss_treant",
+          stone_golem: "boss_golem",
+          solar_phoenix: "boss_phoenix",
+          omega_titan: "boss_titan",
+          frost_wyrm: "boss_wyrm",
+          void_overlord: "boss_overlord"
+        };
+        if (bossAchMap[m.template.id]) unlockAchievement(bossAchMap[m.template.id]);
 
         let leveledUp = false;
         while (p.exp >= p.expToNext) {
@@ -3913,9 +4269,9 @@
       }
 
       /* --- CỬA HÀNG --- */
-      function getStaffCost() { return 40 + (state.player.staffLevel - 1) * 30; }
-      function getRobeCost() { return 40 + (state.player.robeLevel - 1) * 30; }
-      function getRingCost() { return 50 + (state.player.ringLevel - 1) * 40; }
+      function getStaffCost() { return 40 + (state.player.staffLevel - 1) * 28; }
+      function getRobeCost() { return 40 + (state.player.robeLevel - 1) * 28; }
+      function getRingCost() { return 50 + (state.player.ringLevel - 1) * 35; }
       const POTION_COST = 25;
       const HINT_COST = 30;
 
@@ -3995,7 +4351,7 @@
         const staffCost = getStaffCost();
         const robeCost = getRobeCost();
         const ringCost = getRingCost();
-        const ringMaxed = p.ringLevel >= 6;
+        const ringMaxed = p.ringLevel >= 8;
 
         dom.shopGoldText.textContent = p.gold;
         dom.shopStaffLv.textContent = `Cấp ${p.staffLevel}`;
@@ -4333,7 +4689,7 @@
 
       dom.buyRing.addEventListener("click", () => {
         const cost = getRingCost();
-        if (state.player.ringLevel >= 6 || state.player.gold < cost) return;
+        if (state.player.ringLevel >= 8 || state.player.gold < cost) return;
         state.player.gold -= cost;
         state.player.ringLevel++;
         state.shopPurchaseCount++;
