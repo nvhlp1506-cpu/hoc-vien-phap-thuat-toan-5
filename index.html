@@ -234,6 +234,16 @@
       background: linear-gradient(90deg, #e11d48, #f43f5e, #fb7185);
     }
 
+    /* Khung chân dung Thông Thạo (Phần thưởng Mốc 1) */
+    .mastery-frame-gold {
+      border-color: rgba(253, 224, 71, 0.95) !important;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35), 0 0 16px rgba(250, 204, 21, 0.55), inset 0 0 12px rgba(254, 240, 138, 0.35) !important;
+    }
+    .mastery-stage-gold {
+      border-color: rgba(253, 224, 71, 0.8) !important;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.28), inset 0 2px 18px rgba(250, 204, 21, 0.22) !important;
+    }
+
     /* Định dạng phân số và hỗn số chuẩn SGK Toán 5 */
     .math-mixed {
       display: inline-flex;
@@ -671,9 +681,10 @@
       <!-- 2-Column 3D Lobby Grid -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
         <!-- Cột trái: Sân Khấu Nhân Vật 3D & Bạn Đồng Hành -->
-        <div class="md:col-span-5 rounded-3xl bg-gradient-to-b from-indigo-900/65 via-slate-900/75 to-purple-950/80 border-2 border-cyan-300/35 p-3 sm:p-3.5 flex flex-col justify-between items-center text-center shadow-[inset_0_2px_16px_rgba(56,189,248,0.18)] relative overflow-hidden">
+        <div id="menuHeroStage" class="md:col-span-5 rounded-3xl bg-gradient-to-b from-indigo-900/65 via-slate-900/75 to-purple-950/80 border-2 border-cyan-300/35 p-3 sm:p-3.5 flex flex-col justify-between items-center text-center shadow-[inset_0_2px_16px_rgba(56,189,248,0.18)] relative overflow-hidden transition-all">
           <!-- Ánh sáng sân khấu phép thuật -->
           <div class="pointer-events-none absolute inset-x-6 top-2 h-24 rounded-full bg-cyan-400/15 blur-2xl"></div>
+          <div id="menuHeroMasteryBadge" class="hidden absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 text-slate-950 font-black text-[10px] shadow"></div>
 
           <div class="relative w-full flex items-end justify-center pt-1 pb-1 min-h-[148px] sm:min-h-[172px]">
             <!-- Bạn đồng hành 3D bên trái (Doraemon) -->
@@ -880,27 +891,29 @@
   <!-- =====================================================================
        MODAL CỬA HÀNG PHÉP THUẬT (NÂNG CẤP & TRANG PHỤC)
        ===================================================================== -->
-  <div id="modalShop" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
-    <div class="animate-pop glass-panel w-full max-w-lg rounded-3xl p-5 sm:p-6 border-amber-300/40 max-h-[92dvh] overflow-y-auto modal-scroll">
-      <div class="flex items-center justify-between mb-3">
+  <div id="modalShop" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="animate-pop glass-panel w-full max-w-lg rounded-3xl p-4 sm:p-5 border-amber-300/40 max-h-[94dvh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between mb-2.5 shrink-0">
         <div>
-          <h2 class="text-xl sm:text-2xl font-black text-amber-300">Cửa Hàng Pháp Thuật</h2>
-          <p class="text-xs text-slate-300 font-semibold">Nâng cấp trang bị & mở khóa nhân vật yêu thích</p>
+          <h2 class="text-lg sm:text-2xl font-black text-amber-300">Cửa Hàng Pháp Thuật</h2>
+          <p class="text-[11px] sm:text-xs text-slate-300 font-semibold">Xem thử nhân vật, theo dõi thông thạo & nâng cấp</p>
         </div>
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40">
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 shrink-0">
           <span class="w-5 h-5 rounded-full bg-amber-400 text-amber-950 font-black text-xs flex items-center justify-center">G</span>
           <span id="shopGoldText" class="font-black text-amber-200">0</span>
         </div>
       </div>
 
       <!-- Tabs Cửa Hàng -->
-      <div class="grid grid-cols-2 gap-2 mb-3.5">
+      <div class="grid grid-cols-2 gap-2 mb-3 shrink-0">
         <button id="tabShopUpgrades" type="button" class="py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm">⚔️ Trang Bị & Vật Phẩm</button>
         <button id="tabShopSkins" type="button" class="py-2 rounded-xl bg-white/10 text-slate-200 font-black text-xs sm:text-sm">🎭 Nhân Vật & Trang Phục</button>
       </div>
 
-      <!-- Tab 1: Nâng cấp & Vật phẩm -->
-      <div id="shopPanelUpgrades" class="space-y-2.5">
+      <!-- Vùng nội dung cuộn được (không bao giờ che nút đóng) -->
+      <div id="shopBodyScroll" class="flex-1 min-h-0 overflow-y-auto modal-scroll pr-0.5">
+        <!-- Tab 1: Nâng cấp & Vật phẩm -->
+        <div id="shopPanelUpgrades" class="space-y-2.5">
         <div class="glass-light rounded-2xl p-3 flex items-center justify-between gap-3">
           <div>
             <div class="font-black text-sm text-orange-200">Gậy Phép Cổ Đại <span id="shopStaffLv" class="text-xs text-amber-300">Cấp 1</span></div>
@@ -945,9 +958,66 @@
       <!-- Tab 2: Trang phục Pháp Sư -->
       <div id="shopPanelSkins" class="hidden space-y-2.5"></div>
 
-      <div id="shopMessage" class="mt-3 min-h-[20px] text-center text-xs font-extrabold text-amber-200"></div>
+      <!-- Khu vực Xem Thử Nhân Vật (Đấu trường thu nhỏ + Thông Thạo) -->
+      <div id="shopPreviewBox" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <button id="btnPreviewBack" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 font-black text-xs flex items-center gap-1">
+            <span>←</span><span>Danh sách</span>
+          </button>
+          <div id="previewMasteryPills" class="flex items-center gap-1 flex-wrap justify-end"></div>
+        </div>
 
-      <button id="btnCloseShop" class="btn-3d mt-3 w-full py-2.5 rounded-2xl bg-slate-700 hover:bg-slate-600 font-black text-sm text-white shadow-[0_4px_0_#1e293b]">
+        <!-- Đấu trường thu nhỏ (Canvas thật tái sử dụng hệ thống vẽ) -->
+        <div class="relative rounded-2xl overflow-hidden border border-cyan-300/35 bg-slate-950 shadow-inner">
+          <canvas id="shopPreviewCanvas" width="440" height="196" class="block w-full h-[172px] sm:h-[196px]"></canvas>
+          <div id="previewMoveBanner" class="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-slate-950/75 border border-amber-300/50 text-[11px] font-black text-amber-200 whitespace-nowrap opacity-0 transition-opacity"></div>
+        </div>
+
+        <!-- Nút điều khiển xem thử hoạt ảnh -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="btnPreviewIdle" type="button" class="btn-3d py-2 px-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 font-black text-xs">🧍 Đứng chờ</button>
+          <button id="btnPreviewBasic" type="button" class="btn-3d py-2 px-2 rounded-xl bg-gradient-to-b from-sky-400 to-blue-600 text-slate-950 font-black text-xs shadow-[0_3px_0_#1e3a8a]">⚔️ Xem chiêu</button>
+          <button id="btnPreviewUlt" type="button" class="btn-3d py-2 px-2 rounded-xl bg-gradient-to-b from-fuchsia-400 to-purple-600 text-white font-black text-xs shadow-[0_3px_0_#581c87]">🌟 Tuyệt chiêu</button>
+        </div>
+
+        <!-- Thông tin nhân vật & Nội tại -->
+        <div class="glass-light rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 border border-white/15">
+          <div id="previewPortraitWrap" class="w-16 h-16 rounded-2xl shrink-0 border border-white/25 overflow-hidden flex items-center justify-center p-1 relative shadow-inner">
+            <img id="previewPortraitImg" src="" alt="" class="w-full h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)]" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="previewName" class="font-black text-sm sm:text-base text-white truncate"></span>
+              <span id="previewBadge" class="px-1.5 py-0.5 rounded-md bg-white/10 text-[10px] font-bold text-amber-200"></span>
+            </div>
+            <div id="previewPlaystyle" class="text-[11px] font-black text-cyan-300 mt-0.5"></div>
+            <div id="previewDesc" class="text-xs text-slate-300 font-semibold leading-snug mt-0.5"></div>
+          </div>
+        </div>
+
+        <!-- 4 Chiêu thức đặc trưng -->
+        <div class="glass-light rounded-2xl p-2.5 border border-white/10">
+          <div class="text-[11px] font-black text-amber-200 uppercase tracking-wide mb-1.5">✨ 4 Chiêu Thức Đặc Trưng</div>
+          <div id="previewSkillsGrid" class="grid grid-cols-2 gap-1.5 text-xs"></div>
+        </div>
+
+        <!-- Tiến độ Thông Thạo riêng -->
+        <div class="glass-light rounded-2xl p-2.5 border border-amber-300/25">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-black text-amber-200 uppercase tracking-wide">🏅 Mức Thông Thạo Nhân Vật</span>
+            <span id="previewMasterySummary" class="text-[11px] font-extrabold text-cyan-200"></span>
+          </div>
+          <div id="previewMasteryList" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Hành động Mua / Trang bị / Tiến hóa -->
+        <div id="previewActionsRow" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+      </div>
+
+      <div id="shopMessage" class="mt-2.5 min-h-[18px] text-center text-xs font-extrabold text-amber-200 shrink-0"></div>
+
+      <button id="btnCloseShop" class="btn-3d mt-2 w-full py-2.5 rounded-2xl bg-slate-700 hover:bg-slate-600 font-black text-sm text-white shadow-[0_4px_0_#1e293b] shrink-0">
         Đóng Cửa Hàng
       </button>
     </div>
@@ -1608,41 +1678,46 @@
       ];
 
       const CHARACTER_IMAGES = {};
+      function ensureSkinImagesLoaded(skinId) {
+        if (typeof Image === "undefined") return;
+        const skin = SKINS.find((s) => s.id === skinId);
+        if (!skin) return;
+        if (skin.img && !CHARACTER_IMAGES[skin.id]) {
+          const img = new Image();
+          img.decoding = "async";
+          img.src = skin.img;
+          CHARACTER_IMAGES[skin.id] = img;
+        }
+        if (skin.attackImg && !CHARACTER_IMAGES[`${skin.id}_attack`]) {
+          const aImg = new Image();
+          aImg.decoding = "async";
+          aImg.onerror = () => { aImg._failed = true; };
+          aImg.src = skin.attackImg;
+          CHARACTER_IMAGES[`${skin.id}_attack`] = aImg;
+        }
+        if (skin.transformImg && !CHARACTER_IMAGES[`${skin.id}_transform`]) {
+          const tImg = new Image();
+          tImg.decoding = "async";
+          tImg.onerror = () => { tImg._failed = true; };
+          tImg.src = skin.transformImg;
+          CHARACTER_IMAGES[`${skin.id}_transform`] = tImg;
+        }
+        if (Array.isArray(skin.evolutions)) {
+          skin.evolutions.forEach((evo, idx) => {
+            const key = `${skin.id}_evo${idx + 1}`;
+            if (!evo.img || CHARACTER_IMAGES[key]) return;
+            const eImg = new Image();
+            eImg.decoding = "async";
+            eImg.onerror = () => { eImg._failed = true; };
+            eImg.src = evo.img;
+            CHARACTER_IMAGES[key] = eImg;
+          });
+        }
+      }
+
       function preloadCharacterImages() {
         if (typeof Image === "undefined") return;
-        SKINS.forEach((skin) => {
-          if (skin.img && !CHARACTER_IMAGES[skin.id]) {
-            const img = new Image();
-            img.decoding = "async";
-            img.src = skin.img;
-            CHARACTER_IMAGES[skin.id] = img;
-          }
-          if (skin.attackImg && !CHARACTER_IMAGES[`${skin.id}_attack`]) {
-            const aImg = new Image();
-            aImg.decoding = "async";
-            aImg.onerror = () => { aImg._failed = true; };
-            aImg.src = skin.attackImg;
-            CHARACTER_IMAGES[`${skin.id}_attack`] = aImg;
-          }
-          if (skin.transformImg && !CHARACTER_IMAGES[`${skin.id}_transform`]) {
-            const tImg = new Image();
-            tImg.decoding = "async";
-            tImg.onerror = () => { tImg._failed = true; };
-            tImg.src = skin.transformImg;
-            CHARACTER_IMAGES[`${skin.id}_transform`] = tImg;
-          }
-          if (Array.isArray(skin.evolutions)) {
-            skin.evolutions.forEach((evo, idx) => {
-              const key = `${skin.id}_evo${idx + 1}`;
-              if (!evo.img || CHARACTER_IMAGES[key]) return;
-              const eImg = new Image();
-              eImg.decoding = "async";
-              eImg.onerror = () => { eImg._failed = true; };
-              eImg.src = evo.img;
-              CHARACTER_IMAGES[key] = eImg;
-            });
-          }
-        });
+        SKINS.forEach((skin) => ensureSkinImagesLoaded(skin.id));
       }
 
       const ACHIEVEMENTS = [
@@ -2931,6 +3006,8 @@
         ownedSkins: ["star"],
         equippedSkin: "star",
         skinEvolutions: {},
+        skinMastery: {},
+        stageVictoryRecorded: false,
 
         player: {
           level: 1,
@@ -2951,6 +3028,8 @@
           hitFlash: 0,
           recoilX: 0,
           healGlow: 0,
+          entranceFx: 0,
+          victoryFx: 0,
           action: null
         },
 
@@ -3001,6 +3080,7 @@
             ownedSkins: state.ownedSkins,
             equippedSkin: state.equippedSkin,
             skinEvolutions: state.skinEvolutions,
+            skinMastery: state.skinMastery,
             player: {
               level: state.player.level,
               exp: state.player.exp,
@@ -3063,6 +3143,22 @@
           } else {
             state.skinEvolutions = {};
           }
+          if (data.skinMastery && typeof data.skinMastery === "object" && !Array.isArray(data.skinMastery)) {
+            const cleanedMastery = {};
+            Object.entries(data.skinMastery).forEach(([k, v]) => {
+              const sk = SKINS.find((s) => s.id === k);
+              if (!sk || !v || typeof v !== "object") return;
+              const solved = Math.max(0, parseInt(v.solved, 10) || 0);
+              const wins = Math.max(0, parseInt(v.wins, 10) || 0);
+              const bosses = Math.max(0, parseInt(v.bosses, 10) || 0);
+              if (solved > 0 || wins > 0 || bosses > 0) {
+                cleanedMastery[k] = { solved, wins, bosses };
+              }
+            });
+            state.skinMastery = cleanedMastery;
+          } else {
+            state.skinMastery = {};
+          }
 
           if (data.player) {
             Object.assign(state.player, data.player);
@@ -3071,6 +3167,9 @@
             state.player.hitFlash = 0;
             state.player.recoilX = 0;
             state.player.healGlow = 0;
+            state.player.entranceFx = 0;
+            state.player.victoryFx = 0;
+            state.player.action = null;
             state.player.hp = Math.min(state.player.maxHp, Math.max(1, state.player.hp));
           }
           return true;
@@ -3146,6 +3245,8 @@
         iconSoundOff: document.getElementById("iconSoundOff"),
 
         modalDifficulty: document.getElementById("modalDifficulty"),
+        menuHeroStage: document.getElementById("menuHeroStage"),
+        menuHeroMasteryBadge: document.getElementById("menuHeroMasteryBadge"),
         menuHeroImg: document.getElementById("menuHeroImg"),
         menuHeroName: document.getElementById("menuHeroName"),
         menuHeroStats: document.getElementById("menuHeroStats"),
@@ -3183,11 +3284,30 @@
         btnSpClose: document.getElementById("btnSpClose"),
 
         modalShop: document.getElementById("modalShop"),
+        shopBodyScroll: document.getElementById("shopBodyScroll"),
         shopGoldText: document.getElementById("shopGoldText"),
         tabShopUpgrades: document.getElementById("tabShopUpgrades"),
         tabShopSkins: document.getElementById("tabShopSkins"),
         shopPanelUpgrades: document.getElementById("shopPanelUpgrades"),
         shopPanelSkins: document.getElementById("shopPanelSkins"),
+        shopPreviewBox: document.getElementById("shopPreviewBox"),
+        btnPreviewBack: document.getElementById("btnPreviewBack"),
+        previewMasteryPills: document.getElementById("previewMasteryPills"),
+        shopPreviewCanvas: document.getElementById("shopPreviewCanvas"),
+        previewMoveBanner: document.getElementById("previewMoveBanner"),
+        btnPreviewIdle: document.getElementById("btnPreviewIdle"),
+        btnPreviewBasic: document.getElementById("btnPreviewBasic"),
+        btnPreviewUlt: document.getElementById("btnPreviewUlt"),
+        previewPortraitWrap: document.getElementById("previewPortraitWrap"),
+        previewPortraitImg: document.getElementById("previewPortraitImg"),
+        previewName: document.getElementById("previewName"),
+        previewBadge: document.getElementById("previewBadge"),
+        previewPlaystyle: document.getElementById("previewPlaystyle"),
+        previewDesc: document.getElementById("previewDesc"),
+        previewSkillsGrid: document.getElementById("previewSkillsGrid"),
+        previewMasterySummary: document.getElementById("previewMasterySummary"),
+        previewMasteryList: document.getElementById("previewMasteryList"),
+        previewActionsRow: document.getElementById("previewActionsRow"),
         shopStaffLv: document.getElementById("shopStaffLv"),
         shopRobeLv: document.getElementById("shopRobeLv"),
         shopRingLv: document.getElementById("shopRingLv"),
@@ -3590,6 +3710,81 @@
           b.healMult = +(b.healMult + 0.1 * evoLevel).toFixed(2);
         }
         return b;
+      }
+
+      const MASTERY_REQ = { solved: 10, wins: 5, bosses: 1 };
+
+      function getSkinMastery(skinId = state.equippedSkin) {
+        const base = SKINS.find((s) => s.id === skinId) || SKINS[0];
+        const raw = (state.skinMastery && state.skinMastery[base.id]) || {};
+        const solved = Math.max(0, parseInt(raw.solved, 10) || 0);
+        const wins = Math.max(0, parseInt(raw.wins, 10) || 0);
+        const bosses = Math.max(0, parseInt(raw.bosses, 10) || 0);
+        const m1 = solved >= MASTERY_REQ.solved;
+        const m2 = wins >= MASTERY_REQ.wins;
+        const m3 = bosses >= MASTERY_REQ.bosses;
+        const unlockedCount = (m1 ? 1 : 0) + (m2 ? 1 : 0) + (m3 ? 1 : 0);
+
+        let shortStatus = `${Math.min(solved, MASTERY_REQ.solved)}/${MASTERY_REQ.solved} câu đúng`;
+        if (m1 && !m2) shortStatus = `${Math.min(wins, MASTERY_REQ.wins)}/${MASTERY_REQ.wins} ải thắng`;
+        else if (m1 && m2 && !m3) shortStatus = `${Math.min(bosses, MASTERY_REQ.bosses)}/${MASTERY_REQ.bosses} boss`;
+        else if (m1 && m2 && m3) shortStatus = "👑 Thông thạo tối đa";
+
+        return {
+          skinId: base.id,
+          solved,
+          wins,
+          bosses,
+          m1,
+          m2,
+          m3,
+          unlockedCount,
+          shortStatus
+        };
+      }
+
+      function recordSkinMasteryEvent(eventType, isBoss = false) {
+        const base = SKINS.find((s) => s.id === state.equippedSkin);
+        if (!base) return [];
+        if (!state.skinMastery || typeof state.skinMastery !== "object") state.skinMastery = {};
+        if (!state.skinMastery[base.id]) {
+          state.skinMastery[base.id] = { solved: 0, wins: 0, bosses: 0 };
+        }
+        const prev = getSkinMastery(base.id);
+        const rec = state.skinMastery[base.id];
+        if (eventType === "solved") {
+          rec.solved = (rec.solved || 0) + 1;
+        } else if (eventType === "win") {
+          rec.wins = (rec.wins || 0) + 1;
+          if (isBoss) rec.bosses = (rec.bosses || 0) + 1;
+        }
+        const next = getSkinMastery(base.id);
+        const newlyUnlocked = [];
+        if (!prev.m1 && next.m1) newlyUnlocked.push("🖼️ Khung Chân Dung Thông Thạo");
+        if (!prev.m2 && next.m2) newlyUnlocked.push("✨ Hiệu Ứng Xuất Hiện");
+        if (!prev.m3 && next.m3) newlyUnlocked.push("👑 Hiệu Ứng Chiến Thắng");
+        if (newlyUnlocked.length > 0) {
+          sound.achievement();
+          showBanner(`🏅 ${getEffectiveSkin(base.id).name} mở khóa: ${newlyUnlocked.join(" & ")}!`, 3200);
+        }
+        return newlyUnlocked;
+      }
+
+      // Sinh mô tả lối chơi ngắn dựa trên nội tại THỰC TẾ trong getSkinBonuses()
+      function getSkinPlaystyleTag(skinId) {
+        const b = getSkinBonuses(skinId);
+        const tags = [];
+        if (b.ultDmgMult > 1) tags.push("Sát thương tuyệt chiêu");
+        if (b.bonusCritChance > 0 || b.bonusCritMult > 0) tags.push("Chí mạng");
+        if (b.healMult > 1 || b.onCastHealPct > 0) tags.push("Hồi phục");
+        if (b.bonusDef > 0) tags.push("Phòng thủ");
+        if (b.goldMult > 1) tags.push("Kiếm vàng");
+        if (b.expMult > 1) tags.push("Tăng EXP");
+        if (b.fireDmgMult > 1) tags.push(b.burnChance > 0.6 ? "Đòn cơ bản & Thiêu đốt" : "Đòn cơ bản");
+        if (b.lightningDmgMult > 1) tags.push("Đòn mạnh");
+        if (b.allDmgMult > 1 && tags.length < 3) tags.push("Sát thương đều");
+        if (tags.length === 0) return "Lối chơi: Khởi đầu cân bằng";
+        return `Lối chơi: ${tags.slice(0, 3).join(" • ")}`;
       }
 
       function drawCharacterSprite(c, skin, t, playerState) {
@@ -4470,6 +4665,49 @@
           ctx.restore();
         }
 
+        // Hiệu ứng Xuất Hiện (Phần thưởng Thông Thạo Mốc 2)
+        if (p.entranceFx > 0) {
+          const ef = Math.min(1, p.entranceFx / 1.4);
+          ctx.save();
+          const beamGrad = ctx.createLinearGradient(0, -170, 0, 18);
+          beamGrad.addColorStop(0, "rgba(56, 189, 248, 0)");
+          beamGrad.addColorStop(0.5, `rgba(125, 211, 252, ${0.42 * ef})`);
+          beamGrad.addColorStop(1, `rgba(253, 224, 71, ${0.62 * ef})`);
+          ctx.fillStyle = beamGrad;
+          ctx.fillRect(-42 * ef, -165, 84 * ef, 180);
+          ctx.strokeStyle = `rgba(253, 224, 71, ${0.85 * ef})`;
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.ellipse(0, 12, 42 + (1 - ef) * 28, 13 + (1 - ef) * 9, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Hiệu ứng Chiến Thắng (Phần thưởng Thông Thạo Mốc 3)
+        if (p.victoryFx > 0) {
+          const vf = Math.min(1, p.victoryFx / 1.2);
+          ctx.save();
+          const crownY = -148 * (skin.spriteScale || 1) - 6 + Math.sin(t * 7) * 4;
+          ctx.globalAlpha = vf;
+          ctx.shadowColor = "#facc15";
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.moveTo(-16, crownY + 8);
+          ctx.lineTo(-14, crownY - 6);
+          ctx.lineTo(-6, crownY + 1);
+          ctx.lineTo(0, crownY - 11);
+          ctx.lineTo(6, crownY + 1);
+          ctx.lineTo(14, crownY - 6);
+          ctx.lineTo(16, crownY + 8);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        }
+
         // Lá Chắn Phép (khi dùng Ánh Sáng Hộ Mệnh)
         if (p.shieldActive) {
           ctx.save();
@@ -5272,6 +5510,8 @@
         p.recoilX += (0 - p.recoilX) * Math.min(1, dt * 8);
         p.hitFlash = Math.max(0, p.hitFlash - dt * 3.5);
         p.healGlow = Math.max(0, p.healGlow - dt * 1.4);
+        if (p.entranceFx > 0) p.entranceFx = Math.max(0, p.entranceFx - dt);
+        if (p.victoryFx > 0) p.victoryFx = Math.max(0, p.victoryFx - dt);
 
         if (p.action) {
           const act = p.action;
@@ -6112,7 +6352,17 @@
 
       function spawnStageMonster(stageNum) {
         state.player.action = null;
+        state.stageVictoryRecorded = false;
         specialEffects.length = 0;
+        const mInfo = getSkinMastery(state.equippedSkin);
+        if (mInfo.m2) {
+          state.player.entranceFx = 1.45;
+          const posNow = getPositions();
+          spawnParticles(posNow.playerX, posNow.groundY - 24, 24, {
+            minSpeed: 30, maxSpeed: 140, vyBias: -95,
+            colors: ["#fde047", "#38bdf8", "#ffffff"]
+          });
+        }
         const idx = (stageNum - 1) % MONSTER_ROSTER.length;
         const cycle = Math.floor((stageNum - 1) / MONSTER_ROSTER.length);
         const tpl = MONSTER_ROSTER[idx];
@@ -6193,6 +6443,24 @@
         if (dom.menuHeroName) dom.menuHeroName.textContent = skin.name;
         if (dom.menuHeroStats) {
           dom.menuHeroStats.textContent = `Cấp ${p.level} • Ải ${state.highestStage}/100 • ${p.gold} G`;
+        }
+        const lobbyMastery = getSkinMastery(skin.id);
+        if (dom.menuHeroStage) {
+          dom.menuHeroStage.classList.toggle("mastery-stage-gold", lobbyMastery.m1);
+        }
+        if (dom.menuHeroMasteryBadge) {
+          if (lobbyMastery.m3) {
+            dom.menuHeroMasteryBadge.textContent = "👑 Thông Thạo 3/3";
+            dom.menuHeroMasteryBadge.classList.remove("hidden");
+          } else if (lobbyMastery.m2) {
+            dom.menuHeroMasteryBadge.textContent = "✨ Thông Thạo 2/3";
+            dom.menuHeroMasteryBadge.classList.remove("hidden");
+          } else if (lobbyMastery.m1) {
+            dom.menuHeroMasteryBadge.textContent = "🖼️ Thông Thạo 1/3";
+            dom.menuHeroMasteryBadge.classList.remove("hidden");
+          } else {
+            dom.menuHeroMasteryBadge.classList.add("hidden");
+          }
         }
         const pPct = Math.max(0, (p.hp / p.maxHp) * 100);
         dom.playerHpText.textContent = `${Math.max(0, Math.ceil(p.hp))} / ${p.maxHp}`;
@@ -6583,6 +6851,7 @@
         if (isCorrect) {
           sound.correct();
           state.totalSolved++;
+          recordSkinMasteryEvent("solved", false);
           state.player.combo++;
           if (isFastBonus) state.fastBonusCount++;
           if (state.player.combo > state.maxCombo) state.maxCombo = state.player.combo;
@@ -7344,6 +7613,18 @@
         if (m.template.isBoss && m.template.chapter) {
           unlockAchievement(`boss_ch${m.template.chapter}`);
         }
+        if (!state.stageVictoryRecorded) {
+          state.stageVictoryRecorded = true;
+          recordSkinMasteryEvent("win", !!m.template.isBoss);
+        }
+        if (getSkinMastery(state.equippedSkin).m3) {
+          p.victoryFx = 2.8;
+          const posNow = getPositions();
+          spawnParticles(posNow.playerX, posNow.groundY - 72 * posNow.unitScale, 42, {
+            minSpeed: 55, maxSpeed: 210, vyBias: -70,
+            colors: ["#fde047", "#facc15", "#f472b6", "#38bdf8", "#ffffff"]
+          });
+        }
 
         let leveledUp = false;
         while (p.exp >= p.expToNext) {
@@ -7471,8 +7752,1016 @@
       const POTION_COST = 25;
       const HINT_COST = 30;
 
+      let selectedSkinCategory = "all";
+      let activePreviewSkinId = null;
+
+      /* --- ĐẤU TRƯỜNG THU NHỎ XEM THỬ NHÂN VẬT (TÁI SỬ DỤNG HỆ THỐNG VẼ & CHIÊU HIỆN CÓ) --- */
+      const previewSim = {
+        rafId: null,
+        lastTs: 0,
+        t: 0,
+        lungeX: 0,
+        action: null,
+        dummyHitFlash: 0,
+        dummyRecoilX: 0,
+        screenShake: 0,
+        flashAlpha: 0,
+        flashColor: "#ffffff",
+        projectiles: [],
+        beams: [],
+        particles: [],
+        shockwaves: [],
+        lightningBolts: [],
+        specialEffects: [],
+        timers: [],
+        bannerTimer: null
+      };
+
+      function clearPreviewEffects() {
+        previewSim.timers.forEach((id) => clearTimeout(id));
+        previewSim.timers.length = 0;
+        previewSim.lungeX = 0;
+        previewSim.action = null;
+        previewSim.dummyHitFlash = 0;
+        previewSim.dummyRecoilX = 0;
+        previewSim.screenShake = 0;
+        previewSim.flashAlpha = 0;
+        previewSim.projectiles.length = 0;
+        previewSim.beams.length = 0;
+        previewSim.particles.length = 0;
+        previewSim.shockwaves.length = 0;
+        previewSim.lightningBolts.length = 0;
+        previewSim.specialEffects.length = 0;
+      }
+
+      function stopSkinPreview() {
+        if (previewSim.rafId) {
+          cancelAnimationFrame(previewSim.rafId);
+          previewSim.rafId = null;
+        }
+        clearPreviewEffects();
+        if (previewSim.bannerTimer) {
+          clearTimeout(previewSim.bannerTimer);
+          previewSim.bannerTimer = null;
+        }
+        if (dom.previewMoveBanner) dom.previewMoveBanner.style.opacity = "0";
+      }
+
+      function closeSkinPreview(showList = true) {
+        stopSkinPreview();
+        activePreviewSkinId = null;
+        if (dom.shopPreviewBox) dom.shopPreviewBox.classList.add("hidden");
+        if (showList && dom.shopPanelSkins) {
+          dom.shopPanelSkins.classList.remove("hidden");
+        }
+      }
+
+      function previewSchedule(fn, ms) {
+        const id = setTimeout(() => {
+          const idx = previewSim.timers.indexOf(id);
+          if (idx >= 0) previewSim.timers.splice(idx, 1);
+          fn();
+        }, ms);
+        previewSim.timers.push(id);
+      }
+
+      function showPreviewMoveBanner(text) {
+        if (!dom.previewMoveBanner) return;
+        dom.previewMoveBanner.textContent = text;
+        dom.previewMoveBanner.style.opacity = "1";
+        if (previewSim.bannerTimer) clearTimeout(previewSim.bannerTimer);
+        previewSim.bannerTimer = setTimeout(() => {
+          if (dom.previewMoveBanner) dom.previewMoveBanner.style.opacity = "0";
+        }, 1250);
+      }
+
+      function getPreviewCoords() {
+        const cw = 440;
+        const ch = 196;
+        return {
+          cw, ch,
+          groundY: 162,
+          unitScale: 0.72,
+          playerX: 108,
+          dummyX: 342
+        };
+      }
+
+      function getPreviewAnchor(skin, nx, ny) {
+        const { groundY, unitScale, playerX } = getPreviewCoords();
+        const act = previewSim.action;
+        const offX = (previewSim.lungeX || 0) + (act && act.offsetX ? act.offsetX : 0);
+        const offY = act && act.offsetY ? act.offsetY : 0;
+        const targetH = 148 * (skin.spriteScale || 1);
+        return {
+          x: playerX + offX + nx * targetH * unitScale,
+          y: groundY + offY + (14 + ny * targetH) * unitScale
+        };
+      }
+
+      function spawnPreviewParticles(x, y, count, opts = {}) {
+        const colors = opts.colors || ["#fde047", "#38bdf8", "#ffffff"];
+        for (let i = 0; i < count; i++) {
+          if (previewSim.particles.length >= 160) previewSim.particles.shift();
+          const ang = Math.random() * Math.PI * 2;
+          const spd = (opts.minSpeed || 30) + Math.random() * ((opts.maxSpeed || 160) - (opts.minSpeed || 30));
+          previewSim.particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd + (opts.vyBias || 0),
+            r: (opts.minR || 2) + Math.random() * ((opts.maxR || 5.5) - (opts.minR || 2)),
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 1,
+            decay: (opts.minDecay || 1.5) + Math.random() * ((opts.maxDecay || 2.8) - (opts.minDecay || 1.5))
+          });
+        }
+      }
+
+      function spawnPreviewShockwave(x, y, maxR, color) {
+        previewSim.shockwaves.push({ x, y, r: 8, maxR, color, alpha: 0.95 });
+      }
+
+      function spawnPreviewLightning(x1, y1, x2, y2, color = "#7dd3fc") {
+        const pts = [{ x: x1, y: y1 }];
+        const segs = 7;
+        for (let i = 1; i < segs; i++) {
+          const r = i / segs;
+          pts.push({
+            x: x1 + (x2 - x1) * r + (Math.random() - 0.5) * 20,
+            y: y1 + (y2 - y1) * r + (Math.random() - 0.5) * 20
+          });
+        }
+        pts.push({ x: x2, y: y2 });
+        previewSim.lightningBolts.push({ pts, color, life: 0.34 });
+      }
+
+      function hitPreviewDummy(hx, hy, colors, isUlt = false) {
+        previewSim.dummyHitFlash = 1;
+        previewSim.dummyRecoilX = isUlt ? 20 : 12;
+        previewSim.screenShake = Math.max(previewSim.screenShake, isUlt ? 11 : 6);
+        spawnPreviewParticles(hx, hy, isUlt ? 34 : 18, { minSpeed: 45, maxSpeed: 190, colors });
+        spawnPreviewShockwave(hx, hy, isUlt ? 86 : 54, (colors && colors[0]) || "#fde047");
+        if (isUlt) {
+          previewSim.flashColor = (colors && colors[0]) || "#fef08a";
+          previewSim.flashAlpha = 0.32;
+          spawnPreviewShockwave(hx, hy, 114, "#ffffff");
+        }
+      }
+
+      function playPreviewMove(mode) {
+        if (!activePreviewSkinId) return;
+        const skin = getEffectiveSkin(activePreviewSkinId);
+        ensureSkinImagesLoaded(skin.id);
+        clearPreviewEffects();
+
+        if (mode === "idle") {
+          showPreviewMoveBanner(`🧍 ${skin.name} • Đứng chờ`);
+          return;
+        }
+
+        const skillKey = mode === "ultimate" ? "ultimate" : "fire";
+        const move = getCharacterMoves(skin.id)[skillKey];
+        const isUlt = skillKey === "ultimate";
+        const { groundY, unitScale, playerX, dummyX } = getPreviewCoords();
+        const startX = playerX + 38 * unitScale;
+        const startY = groundY - 56 * unitScale;
+        const targetX = dummyX;
+        const targetY = groundY - 46 * unitScale;
+
+        showPreviewMoveBanner(`${move.icon} ${move.name}`);
+        if (isUlt) sound.castUltimate();
+        else sound.castFire();
+
+        const customPoseVfx = new Set([
+          "conan_kick", "conan_kick_ult",
+          "wukong_staff", "wukong_cloud_ult",
+          "ben10_pulse", "ben10_diamondhead", "ben10_diamondhead_ult",
+          "tomjerry_spring", "tomjerry_spring_ult"
+        ]);
+        if (!customPoseVfx.has(move.vfx)) {
+          previewSim.lungeX = 24;
+        }
+
+        if (move.vfx === "conan_kick" || move.vfx === "conan_kick_ult") {
+          const isKickUlt = move.vfx === "conan_kick_ult";
+          previewSim.action = { pose: "attack", timer: 0, duration: isKickUlt ? 0.92 : 0.72 };
+          const shoe = getPreviewAnchor(skin, 0.38, -0.37);
+          spawnPreviewShockwave(shoe.x, shoe.y, isKickUlt ? 46 : 32, "#38bdf8");
+          spawnPreviewParticles(shoe.x, shoe.y, 12, { colors: move.trailColors });
+          previewSchedule(() => {
+            const kp = getPreviewAnchor(skin, 0.38, -0.37);
+            previewSim.projectiles.push({
+              x1: kp.x, y1: kp.y, x2: targetX, y2: targetY,
+              x: kp.x, y: kp.y,
+              progress: 0, duration: isKickUlt ? 0.42 : 0.34, arcHeight: isKickUlt ? 12 : 16,
+              radius: isKickUlt ? 18 : 14,
+              shape: "soccer_ball",
+              isUlt: isKickUlt,
+              coreColor: move.coreColor, outerColor: move.outerColor, ringColor: move.ringColor,
+              trailColors: move.trailColors, trailCount: isKickUlt ? 5 : 3,
+              onHit: (hx, hy) => {
+                spawnPreviewLightning(hx, hy - 68, hx, hy, "#38bdf8");
+                hitPreviewDummy(hx, hy, move.trailColors, isKickUlt);
+              }
+            });
+          }, 90);
+        } else if (move.vfx === "wukong_staff") {
+          previewSim.action = { pose: "attack", timer: 0, duration: 0.78 };
+          previewSim.specialEffects.push({
+            type: "wukong_staff",
+            empowered: !!move.empowered,
+            age: 0, duration: 0.74, hitAt: 0.25, hitFired: false,
+            onHit: () => hitPreviewDummy(targetX, targetY, move.trailColors, false)
+          });
+        } else if (move.vfx === "wukong_cloud_ult") {
+          const flightDist = Math.max(40, dummyX - playerX - 68 * unitScale);
+          previewSim.action = {
+            pose: "attack",
+            moveType: "wukong_cloud",
+            timer: 0, duration: 1.24, cloudAlpha: 1,
+            offsetX: 0, offsetY: 0, flightDist, liftY: -42 * unitScale
+          };
+          previewSim.specialEffects.push({
+            type: "wukong_cloud_sweep",
+            age: 0, duration: 1.22, hitAt: 0.56, hitFired: false,
+            onHit: () => hitPreviewDummy(targetX, targetY, move.trailColors, true)
+          });
+        } else if (move.vfx === "ben10_pulse") {
+          previewSim.action = { pose: "attack", timer: 0, duration: 0.68, omniWristFlash: 1.0 };
+          const wrist = getPreviewAnchor(skin, 0.048, -0.617);
+          spawnPreviewShockwave(wrist.x, wrist.y, 34, "#4ade80");
+          previewSchedule(() => {
+            for (let k = 0; k < 4; k++) {
+              const isLast = k === 3;
+              previewSchedule(() => {
+                const wp = getPreviewAnchor(skin, 0.048, -0.617);
+                previewSim.projectiles.push({
+                  x1: wp.x, y1: wp.y, x2: targetX, y2: targetY + (Math.random() - 0.5) * 18,
+                  x: wp.x, y: wp.y, progress: 0, duration: 0.32, arcHeight: 10,
+                  radius: 10, shape: "orb",
+                  coreColor: "#4ade80", outerColor: "#15803d", ringColor: "#bbf7d0",
+                  trailColors: move.trailColors, trailCount: 2,
+                  onHit: (hx, hy) => {
+                    if (isLast) hitPreviewDummy(hx, hy, move.trailColors, false);
+                    else spawnPreviewParticles(hx, hy, 8, { colors: move.trailColors });
+                  }
+                });
+              }, k * 60);
+            }
+          }, 100);
+        } else if (move.vfx === "ben10_diamondhead" || move.vfx === "ben10_diamondhead_ult") {
+          const isDhUlt = move.vfx === "ben10_diamondhead_ult";
+          const shardCount = isDhUlt ? 9 : 6;
+          previewSim.action = {
+            pose: "attack",
+            moveType: "ben10_diamondhead",
+            timer: 0,
+            duration: isDhUlt ? 1.44 : 1.24,
+            endTransformAt: isDhUlt ? 1.32 : 1.12,
+            omniWristFlash: 0.5, omniBodyFlash: 0,
+            transformed: false, shardsFired: false, detransformed: false,
+            onFireShards: () => {
+              const armTip = getPreviewAnchor(skin, 0.40, -0.75);
+              spawnPreviewShockwave(armTip.x, armTip.y, isDhUlt ? 48 : 34, "#2dd4bf");
+              for (let k = 0; k < shardCount; k++) {
+                const isLast = k === shardCount - 1;
+                const spreadY = (k - (shardCount - 1) / 2) * 8 * unitScale;
+                previewSchedule(() => {
+                  const orig = getPreviewAnchor(skin, 0.40, -0.75);
+                  previewSim.projectiles.push({
+                    x1: orig.x, y1: orig.y, x2: targetX, y2: targetY + spreadY * 0.5,
+                    x: orig.x, y: orig.y, progress: 0, duration: 0.32, arcHeight: 5,
+                    radius: isDhUlt ? 13 : 10, shape: "crystal_shard",
+                    coreColor: "#2dd4bf", outerColor: "#0d9488", ringColor: "#99f6e4",
+                    trailColors: move.trailColors, trailCount: 2,
+                    onHit: (hx, hy) => {
+                      if (isLast) hitPreviewDummy(hx, hy, move.trailColors, isDhUlt);
+                      else spawnPreviewParticles(hx, hy, 8, { colors: move.trailColors });
+                    }
+                  });
+                }, k * 42);
+              }
+            }
+          };
+        } else if (move.vfx === "tomjerry_spring" || move.vfx === "tomjerry_spring_ult") {
+          const isTjUlt = move.vfx === "tomjerry_spring_ult";
+          previewSim.action = { pose: "attack", timer: 0, duration: isTjUlt ? 0.96 : 0.78 };
+          previewSim.specialEffects.push({
+            type: "tomjerry_spring",
+            empowered: !!move.empowered,
+            isUlt: isTjUlt,
+            age: 0, duration: isTjUlt ? 0.94 : 0.76,
+            hitAt: isTjUlt ? 0.21 : 0.22,
+            secondHitAt: isTjUlt ? 0.47 : 0,
+            hitFired: false, secondHitFired: false,
+            onHit: () => hitPreviewDummy(targetX, targetY, move.trailColors, false),
+            onSecondHit: () => hitPreviewDummy(targetX, targetY, move.trailColors, true)
+          });
+        } else if (move.vfx === "beam" || move.vfx === "spiral_beam") {
+          previewSim.beams.push({
+            x1: startX, y1: startY - 4, x2: targetX, y2: targetY,
+            age: 0, chargeDur: isUlt ? 0.2 : 0.14, duration: isUlt ? 0.78 : 0.62,
+            width: Math.round((move.width || (isUlt ? 38 : 26)) * 0.72),
+            coreColor: move.coreColor, outerColor: move.outerColor, ringColor: move.ringColor,
+            trailColors: move.trailColors,
+            spiral: !!(move.spiral || move.vfx === "spiral_beam"),
+            electric: !!move.electric,
+            hitFired: false,
+            onHit: (hx, hy) => hitPreviewDummy(hx, hy, move.trailColors, isUlt)
+          });
+        } else if (move.vfx === "lightning_storm") {
+          const bolts = move.mega ? 3 : 2;
+          for (let bIdx = 0; bIdx < bolts; bIdx++) {
+            spawnPreviewLightning(startX, startY - 10, targetX + (bIdx - 1) * 10, targetY, move.coreColor);
+            spawnPreviewLightning(targetX + (bIdx - 1) * 16, 6, targetX, targetY, move.ringColor || "#ffffff");
+          }
+          previewSchedule(() => hitPreviewDummy(targetX, targetY, move.trailColors, isUlt), 160);
+        } else if (move.vfx === "volley") {
+          const count = Math.min(6, move.count || (isUlt ? 6 : 4));
+          for (let k = 0; k < count; k++) {
+            const isLast = k === count - 1;
+            previewSchedule(() => {
+              const yOff = (Math.random() - 0.5) * 30;
+              previewSim.projectiles.push({
+                x1: startX, y1: startY + yOff * 0.4, x2: targetX, y2: targetY + yOff * 0.4,
+                x: startX, y: startY, progress: 0, duration: 0.32, arcHeight: 20 + Math.random() * 18,
+                radius: isUlt ? 12 : 10, shape: move.shape || "orb",
+                coreColor: move.coreColor, outerColor: move.outerColor, ringColor: move.ringColor,
+                trailColors: move.trailColors, trailCount: 2,
+                onHit: (hx, hy) => {
+                  if (isLast) hitPreviewDummy(hx, hy, move.trailColors, isUlt);
+                  else spawnPreviewParticles(hx, hy, 8, { colors: move.trailColors });
+                }
+              });
+            }, k * 65);
+          }
+        } else if (move.vfx === "spirit_bomb") {
+          const skyY = 34;
+          previewSim.projectiles.push({
+            x1: playerX + 16, y1: skyY, x2: targetX, y2: targetY,
+            x: playerX + 16, y: skyY, progress: 0, duration: 0.54, arcHeight: 34,
+            radius: 19, shape: move.shape || "spirit_bomb",
+            coreColor: move.coreColor, outerColor: move.outerColor, ringColor: move.ringColor,
+            trailColors: move.trailColors, trailCount: 4,
+            onHit: (hx, hy) => hitPreviewDummy(hx, hy, move.trailColors, true)
+          });
+        } else {
+          previewSim.projectiles.push({
+            x1: startX, y1: startY, x2: targetX, y2: targetY,
+            x: startX, y: startY, progress: 0, duration: isUlt ? 0.46 : 0.36, arcHeight: isUlt ? 44 : 26,
+            radius: isUlt ? 18 : 13, shape: move.shape || "orb",
+            coreColor: move.coreColor, outerColor: move.outerColor, ringColor: move.ringColor,
+            trailColors: move.trailColors, trailCount: isUlt ? 4 : 3,
+            onHit: (hx, hy) => hitPreviewDummy(hx, hy, move.trailColors, isUlt)
+          });
+        }
+      }
+
+      function updatePreviewSim(dt) {
+        previewSim.t += dt;
+        previewSim.lungeX += (0 - previewSim.lungeX) * Math.min(1, dt * 9);
+        previewSim.dummyHitFlash = Math.max(0, previewSim.dummyHitFlash - dt * 3.8);
+        previewSim.dummyRecoilX += (0 - previewSim.dummyRecoilX) * Math.min(1, dt * 9);
+        previewSim.screenShake = Math.max(0, previewSim.screenShake - dt * 32);
+        previewSim.flashAlpha = Math.max(0, previewSim.flashAlpha - dt * 2.5);
+
+        if (previewSim.action) {
+          const act = previewSim.action;
+          act.timer += dt;
+          if (act.omniWristFlash > 0) act.omniWristFlash = Math.max(0, act.omniWristFlash - dt * 1.8);
+          if (act.omniBodyFlash > 0) act.omniBodyFlash = Math.max(0, act.omniBodyFlash - dt * 3.2);
+          if (act.moveType === "wukong_cloud") {
+            const pr = Math.min(1, act.timer / act.duration);
+            if (pr < 0.34) {
+              const e = Math.sin((pr / 0.34) * (Math.PI / 2));
+              act.offsetX = act.flightDist * e;
+              act.offsetY = act.liftY * e;
+            } else if (pr < 0.64) {
+              act.offsetX = act.flightDist;
+              act.offsetY = act.liftY + Math.sin((pr - 0.34) * 24) * 3;
+            } else {
+              const e = Math.cos(((pr - 0.64) / 0.36) * (Math.PI / 2));
+              act.offsetX = act.flightDist * e;
+              act.offsetY = act.liftY * e;
+            }
+          } else if (act.moveType === "ben10_diamondhead") {
+            const tt = act.timer;
+            if (tt < 0.34) {
+              act.pose = "attack";
+              act.omniWristFlash = Math.min(1.2, 0.35 + (tt / 0.34) * 0.9);
+            } else if (tt < act.endTransformAt) {
+              if (!act.transformed) {
+                act.transformed = true;
+                act.omniWristFlash = 0;
+                act.omniBodyFlash = 1.0;
+                const { playerX, groundY, unitScale } = getPreviewCoords();
+                spawnPreviewShockwave(playerX, groundY - 56 * unitScale, 68, "#4ade80");
+                spawnPreviewParticles(playerX, groundY - 56 * unitScale, 20, { colors: ["#ffffff", "#4ade80", "#2dd4bf"] });
+              }
+              act.pose = "transform";
+              if (!act.shardsFired && tt >= 0.48) {
+                act.shardsFired = true;
+                if (act.onFireShards) act.onFireShards();
+              }
+            } else {
+              if (!act.detransformed) {
+                act.detransformed = true;
+                act.omniBodyFlash = 0.85;
+              }
+              act.pose = "idle";
+            }
+          }
+          if (act.timer >= act.duration) previewSim.action = null;
+        }
+
+        for (let i = previewSim.projectiles.length - 1; i >= 0; i--) {
+          const pr = previewSim.projectiles[i];
+          pr.progress += dt / pr.duration;
+          const u = Math.min(1, pr.progress);
+          pr.x = pr.x1 + (pr.x2 - pr.x1) * u;
+          pr.y = pr.y1 + (pr.y2 - pr.y1) * u - Math.sin(u * Math.PI) * pr.arcHeight;
+          if (pr.shape === "air_ring") pr.curRadius = pr.radius * (1 + u * 1.45);
+          spawnPreviewParticles(pr.x, pr.y, pr.trailCount || 2, {
+            minSpeed: 8, maxSpeed: 42, minR: 2, maxR: Math.max(3, pr.radius * 0.48),
+            colors: pr.trailColors, minDecay: 2.4, maxDecay: 3.6
+          });
+          if (pr.progress >= 1) {
+            if (pr.onHit) pr.onHit(pr.x2, pr.y2);
+            previewSim.projectiles.splice(i, 1);
+          }
+        }
+
+        for (let i = previewSim.beams.length - 1; i >= 0; i--) {
+          const b = previewSim.beams[i];
+          b.age += dt;
+          if (b.age >= b.chargeDur && !b.hitFired) {
+            b.hitFired = true;
+            if (b.onHit) b.onHit(b.x2, b.y2);
+          }
+          if (b.age >= b.duration) previewSim.beams.splice(i, 1);
+        }
+
+        for (let i = previewSim.specialEffects.length - 1; i >= 0; i--) {
+          const fx = previewSim.specialEffects[i];
+          fx.age += dt;
+          if (!fx.hitFired && fx.age >= fx.hitAt) {
+            fx.hitFired = true;
+            if (fx.onHit) fx.onHit();
+          }
+          if (fx.secondHitAt && !fx.secondHitFired && fx.age >= fx.secondHitAt) {
+            fx.secondHitFired = true;
+            if (fx.onSecondHit) fx.onSecondHit();
+          }
+          if (fx.age >= fx.duration) previewSim.specialEffects.splice(i, 1);
+        }
+
+        for (let i = previewSim.particles.length - 1; i >= 0; i--) {
+          const pt = previewSim.particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= pt.decay * dt;
+          if (pt.life <= 0) previewSim.particles.splice(i, 1);
+        }
+
+        for (let i = previewSim.shockwaves.length - 1; i >= 0; i--) {
+          const sw = previewSim.shockwaves[i];
+          sw.r += (sw.maxR - sw.r) * Math.min(1, dt * 8);
+          sw.alpha -= dt * 2.2;
+          if (sw.alpha <= 0) previewSim.shockwaves.splice(i, 1);
+        }
+
+        for (let i = previewSim.lightningBolts.length - 1; i >= 0; i--) {
+          previewSim.lightningBolts[i].life -= dt;
+          if (previewSim.lightningBolts[i].life <= 0) previewSim.lightningBolts.splice(i, 1);
+        }
+      }
+
+      function renderPreviewFrame() {
+        const cv = dom.shopPreviewCanvas;
+        if (!cv || !activePreviewSkinId) return;
+        const pCtx = cv.getContext("2d");
+        if (!pCtx) return;
+
+        const { cw, ch, groundY, unitScale, playerX, dummyX } = getPreviewCoords();
+        const t = previewSim.t;
+        const skin = getEffectiveSkin(activePreviewSkinId);
+        const mastery = getSkinMastery(skin.id);
+        const act = previewSim.action;
+
+        pCtx.save();
+        pCtx.clearRect(0, 0, cw, ch);
+        if (previewSim.screenShake > 0) {
+          pCtx.translate((Math.random() - 0.5) * previewSim.screenShake, (Math.random() - 0.5) * previewSim.screenShake);
+        }
+
+        // Nền đấu trường thu nhỏ
+        const skyGrad = pCtx.createLinearGradient(0, 0, 0, ch);
+        skyGrad.addColorStop(0, "#0b1332");
+        skyGrad.addColorStop(0.65, "#1e1b4b");
+        skyGrad.addColorStop(1, "#0f172a");
+        pCtx.fillStyle = skyGrad;
+        pCtx.fillRect(0, 0, cw, ch);
+
+        // Sao nền lấp lánh
+        for (let i = 0; i < 18; i++) {
+          const sx = ((i * 67 + 19) % cw);
+          const sy = ((i * 29 + 11) % 105);
+          pCtx.fillStyle = `rgba(255,255,255,${0.25 + 0.45 * Math.abs(Math.sin(t * 2 + i))})`;
+          pCtx.beginPath();
+          pCtx.arc(sx, sy, (i % 2) + 1, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+
+        // Sàn đá phép thuật
+        const floorGrad = pCtx.createLinearGradient(0, groundY - 6, 0, ch);
+        floorGrad.addColorStop(0, "#312e81");
+        floorGrad.addColorStop(1, "#0f172a");
+        pCtx.fillStyle = floorGrad;
+        pCtx.fillRect(0, groundY - 4, cw, ch - groundY + 4);
+        pCtx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+        pCtx.lineWidth = 2;
+        pCtx.beginPath();
+        pCtx.moveTo(0, groundY - 4);
+        pCtx.lineTo(cw, groundY - 4);
+        pCtx.stroke();
+
+        // Nhân vật xem thử (bên trái)
+        const bob = act ? 0 : Math.sin(t * 3.4) * 3.5;
+        const offX = (previewSim.lungeX || 0) + (act && act.offsetX ? act.offsetX : 0);
+        const offY = act && act.offsetY ? act.offsetY : 0;
+        const drawX = playerX + offX;
+        const drawY = groundY + bob + offY;
+
+        pCtx.save();
+        pCtx.translate(drawX, drawY);
+        pCtx.scale(unitScale, unitScale);
+
+        const shadowRelY = 14 - bob * 0.4 - offY / unitScale;
+        pCtx.fillStyle = "rgba(0,0,0,0.42)";
+        pCtx.beginPath();
+        pCtx.ellipse(0, shadowRelY, 36, 11, 0, 0, Math.PI * 2);
+        pCtx.fill();
+
+        if (act && act.cloudAlpha > 0) {
+          drawGoldenCloud(pCtx, 0, 8, act.cloudAlpha, t);
+        }
+
+        // Hào quang tiến hóa hoặc Thông Thạo Mốc 2/3 trong xem thử
+        if (skin.evoStage >= 1 || mastery.m2) {
+          pCtx.strokeStyle = skin.evoStage >= 2
+            ? `rgba(216, 180, 254, ${0.55 + 0.25 * Math.sin(t * 6)})`
+            : `rgba(250, 204, 21, ${0.5 + 0.25 * Math.sin(t * 6)})`;
+          pCtx.lineWidth = 3;
+          pCtx.beginPath();
+          pCtx.ellipse(0, 12 - bob * 0.4, 50, 15, 0, 0, Math.PI * 2);
+          pCtx.stroke();
+        }
+
+        // Chọn đúng 1 ảnh tư thế tại mỗi thời điểm (idle / attack / transform)
+        let img = null;
+        let drawFlipX = !!skin.baseFlipX;
+        const tfImg = act && act.pose === "transform" ? CHARACTER_IMAGES[`${skin.id}_transform`] : null;
+        const atkImg = act && act.pose === "attack" ? CHARACTER_IMAGES[`${skin.id}_attack`] : null;
+        if (tfImg && !tfImg._failed && tfImg.complete && tfImg.naturalWidth > 0) {
+          img = tfImg;
+          drawFlipX = !!skin.flipX;
+        } else if (atkImg && !atkImg._failed && atkImg.complete && atkImg.naturalWidth > 0) {
+          img = atkImg;
+          drawFlipX = !!skin.flipX;
+        } else {
+          const evoImg = CHARACTER_IMAGES[skin.imgKey];
+          const useEvo = !!(evoImg && !evoImg._failed && evoImg.complete && evoImg.naturalWidth > 0);
+          img = useEvo ? evoImg : CHARACTER_IMAGES[skin.id];
+          drawFlipX = useEvo ? !!skin.flipX : !!skin.baseFlipX;
+        }
+
+        const targetH = 148 * (skin.spriteScale || 1);
+        if (img && img.complete && img.naturalWidth > 0) {
+          const breath = act ? 0 : Math.sin(t * 3.2) * 0.022;
+          const targetW = targetH * (img.naturalWidth / img.naturalHeight);
+          pCtx.save();
+          if (!act && previewSim.lungeX > 4) pCtx.rotate(0.08);
+          pCtx.scale((drawFlipX ? -1 : 1) * (1 - breath * 0.45), 1 + breath);
+          pCtx.drawImage(img, -targetW / 2, 14 - targetH, targetW, targetH);
+          pCtx.restore();
+        } else {
+          drawCharacterSprite(pCtx, skin, t, { lungeX: previewSim.lungeX, staffLevel: 2 });
+        }
+
+        if (act && act.omniWristFlash > 0) {
+          const wx = targetH * 0.048;
+          const wy = 14 - targetH * 0.617;
+          const r = 22 + act.omniWristFlash * 20;
+          const og = pCtx.createRadialGradient(wx, wy, 2, wx, wy, r);
+          og.addColorStop(0, "rgba(255,255,255,0.95)");
+          og.addColorStop(0.4, `rgba(74,222,128,${0.85 * act.omniWristFlash})`);
+          og.addColorStop(1, "rgba(34,197,94,0)");
+          pCtx.fillStyle = og;
+          pCtx.beginPath();
+          pCtx.arc(wx, wy, r, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+        if (act && act.omniBodyFlash > 0) {
+          const cy = 14 - targetH * 0.48;
+          const r = 52 + (1 - act.omniBodyFlash) * 40;
+          const bg = pCtx.createRadialGradient(0, cy, 4, 0, cy, r);
+          bg.addColorStop(0, `rgba(255,255,255,${0.9 * act.omniBodyFlash})`);
+          bg.addColorStop(0.5, `rgba(74,222,128,${0.75 * act.omniBodyFlash})`);
+          bg.addColorStop(1, "rgba(45,212,191,0)");
+          pCtx.fillStyle = bg;
+          pCtx.beginPath();
+          pCtx.arc(0, cy, r, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+        pCtx.restore();
+
+        // Bù nhìn mục tiêu phép thuật (bên phải — không mất HP thật)
+        pCtx.save();
+        const wobble = previewSim.dummyRecoilX > 0.5 ? Math.sin(t * 45) * 0.14 : Math.sin(t * 2.2) * 0.03;
+        pCtx.translate(dummyX + previewSim.dummyRecoilX, groundY);
+        pCtx.fillStyle = "rgba(0,0,0,0.38)";
+        pCtx.beginPath();
+        pCtx.ellipse(0, 8, 24, 7, 0, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.rotate(wobble);
+        pCtx.fillStyle = "#78350f";
+        pCtx.fillRect(-4, -56, 8, 60);
+        pCtx.fillRect(-20, -40, 40, 7);
+        const bodyCol = previewSim.dummyHitFlash > 0.25 ? "#fde047" : "#a855f7";
+        pCtx.fillStyle = bodyCol;
+        pCtx.beginPath();
+        pCtx.roundRect(-16, -46, 32, 34, 8);
+        pCtx.fill();
+        pCtx.strokeStyle = "#f5d0fe";
+        pCtx.lineWidth = 2;
+        pCtx.stroke();
+        // Bia ngắm trên ngực bù nhìn
+        pCtx.strokeStyle = "#ffffff";
+        pCtx.lineWidth = 2;
+        pCtx.beginPath();
+        pCtx.arc(0, -29, 9, 0, Math.PI * 2);
+        pCtx.stroke();
+        pCtx.fillStyle = "#ef4444";
+        pCtx.beginPath();
+        pCtx.arc(0, -29, 4, 0, Math.PI * 2);
+        pCtx.fill();
+        // Đầu bù nhìn
+        pCtx.fillStyle = previewSim.dummyHitFlash > 0.25 ? "#ffffff" : "#fef08a";
+        pCtx.beginPath();
+        pCtx.arc(0, -58, 13, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.fillStyle = "#1e1b4b";
+        pCtx.beginPath();
+        pCtx.arc(-4, -60, 2.2, 0, Math.PI * 2);
+        pCtx.arc(4, -60, 2.2, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.restore();
+
+        // Hiệu ứng đặc trưng gắn liền nhân vật (Gậy Như Ý, Cân Đẩu Vân, Lò Xo Găng Đỏ)
+        for (const fx of previewSim.specialEffects) {
+          pCtx.save();
+          if (fx.type === "wukong_staff") {
+            const pr = fx.age / fx.duration;
+            let ext = 0;
+            if (pr < 0.34) ext = Math.sin((pr / 0.34) * (Math.PI / 2));
+            else if (pr < 0.56) ext = 1 + Math.sin(t * 75) * 0.025;
+            else ext = Math.max(0, 1 - (pr - 0.56) / 0.44);
+            const hand = getPreviewAnchor(skin, 0.22, -0.422);
+            const tipX = hand.x + (dummyX - 12 - hand.x) * ext;
+            const tipY = hand.y + (groundY - 46 * unitScale - hand.y) * ext;
+            const ang = Math.atan2(tipY - hand.y, tipX - hand.x);
+            const len = Math.max(18, Math.hypot(tipX - hand.x, tipY - hand.y));
+            const thick = 8;
+            pCtx.translate(hand.x, hand.y);
+            pCtx.rotate(ang);
+            pCtx.shadowColor = "#facc15";
+            pCtx.shadowBlur = 12;
+            pCtx.fillStyle = "#dc2626";
+            pCtx.fillRect(0, -thick * 0.5, len, thick);
+            const capLen = Math.min(len * 0.28, 20);
+            pCtx.fillStyle = "#facc15";
+            pCtx.fillRect(-3, -thick * 0.62, capLen, thick * 1.24);
+            pCtx.fillRect(len - capLen, -thick * 0.62, capLen, thick * 1.24);
+          } else if (fx.type === "wukong_cloud_sweep") {
+            const pr = fx.age / fx.duration;
+            if (pr >= 0.30 && pr <= 0.72) {
+              const s = (pr - 0.30) / 0.42;
+              const hand = getPreviewAnchor(skin, 0.24, -0.44);
+              const sweepAng = -1.35 + s * 2.7;
+              const staffLen = 78;
+              pCtx.save();
+              pCtx.translate(hand.x + 18, hand.y + 6);
+              pCtx.shadowColor = "#facc15";
+              pCtx.shadowBlur = 18;
+              pCtx.strokeStyle = `rgba(250, 204, 21, ${Math.sin(s * Math.PI) * 0.92})`;
+              pCtx.lineWidth = 14;
+              pCtx.lineCap = "round";
+              pCtx.beginPath();
+              pCtx.arc(0, 0, staffLen * 0.92, -1.35, sweepAng);
+              pCtx.stroke();
+              pCtx.restore();
+              pCtx.translate(hand.x, hand.y);
+              pCtx.rotate(sweepAng);
+              pCtx.fillStyle = "#dc2626";
+              pCtx.fillRect(-10, -4, staffLen, 8);
+              pCtx.fillStyle = "#facc15";
+              pCtx.fillRect(staffLen - 20, -5, 14, 10);
+            }
+          } else if (fx.type === "tomjerry_spring") {
+            const pr = fx.age / fx.duration;
+            let ext = 0;
+            if (fx.isUlt) {
+              if (pr < 0.22) ext = Math.sin((pr / 0.22) * (Math.PI / 2));
+              else if (pr < 0.36) ext = 1 - 0.52 * Math.sin(((pr - 0.22) / 0.14) * (Math.PI / 2));
+              else if (pr < 0.50) ext = 0.48 + 0.52 * Math.sin(((pr - 0.36) / 0.14) * (Math.PI / 2));
+              else if (pr < 0.62) ext = 1 + Math.sin(t * 60) * 0.03;
+              else ext = Math.max(0, 1 - (pr - 0.62) / 0.38);
+            } else {
+              if (pr < 0.28) ext = Math.sin((pr / 0.28) * (Math.PI / 2));
+              else if (pr < 0.46) ext = 1 + Math.sin(t * 50) * 0.03;
+              else ext = Math.max(0, 1 - (pr - 0.46) / 0.54);
+            }
+            const mouth = getPreviewAnchor(skin, 0.345, -0.415);
+            const gx = mouth.x + (dummyX - 18 - mouth.x) * ext;
+            const gy = mouth.y + (groundY - 46 * unitScale - mouth.y) * ext;
+            const dx = gx - mouth.x;
+            const dy = gy - mouth.y;
+            const dist = Math.max(6, Math.hypot(dx, dy));
+            const ang = Math.atan2(dy, dx);
+            pCtx.translate(mouth.x, mouth.y);
+            pCtx.rotate(ang);
+            const coils = 11;
+            const coilAmp = Math.max(4, 11 - ext * 3.5);
+            pCtx.lineCap = "round";
+            pCtx.lineJoin = "round";
+            pCtx.strokeStyle = "#475569";
+            pCtx.lineWidth = 4.5;
+            pCtx.beginPath();
+            pCtx.moveTo(0, 0);
+            for (let i = 1; i <= coils; i++) {
+              pCtx.lineTo((i / (coils + 1)) * dist, (i % 2 === 0 ? 1 : -1) * coilAmp);
+            }
+            pCtx.lineTo(dist, 0);
+            pCtx.stroke();
+            pCtx.strokeStyle = "#e2e8f0";
+            pCtx.lineWidth = 2;
+            pCtx.stroke();
+            if (ext > 0.03) {
+              const gs = fx.isUlt ? 0.92 : 0.74;
+              pCtx.save();
+              pCtx.translate(dist, 0);
+              pCtx.scale(gs, gs);
+              pCtx.fillStyle = "#f8fafc";
+              pCtx.beginPath();
+              pCtx.roundRect(-12, -11, 10, 22, 3);
+              pCtx.fill();
+              pCtx.fillStyle = "#ef4444";
+              pCtx.beginPath();
+              pCtx.ellipse(9, 0, 19, 16, 0, 0, Math.PI * 2);
+              pCtx.fill();
+              pCtx.strokeStyle = "#7f1d1d";
+              pCtx.lineWidth = 2;
+              pCtx.stroke();
+              pCtx.fillStyle = "rgba(255,255,255,0.45)";
+              pCtx.beginPath();
+              pCtx.ellipse(12, -6, 6, 3, -0.25, 0, Math.PI * 2);
+              pCtx.fill();
+              pCtx.restore();
+            }
+          }
+          pCtx.restore();
+        }
+
+        // Tái sử dụng trực tiếp renderProjectile & renderBeam của đấu trường chính
+        for (const sw of previewSim.shockwaves) {
+          pCtx.save();
+          pCtx.strokeStyle = sw.color;
+          pCtx.globalAlpha = Math.max(0, sw.alpha);
+          pCtx.lineWidth = 3.5;
+          pCtx.beginPath();
+          pCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          pCtx.stroke();
+          pCtx.restore();
+        }
+        for (const pr of previewSim.projectiles) renderProjectile(pCtx, pr, t);
+        for (const b of previewSim.beams) renderBeam(pCtx, b, t);
+        for (const lb of previewSim.lightningBolts) {
+          pCtx.save();
+          pCtx.globalAlpha = Math.min(1, lb.life * 3);
+          pCtx.strokeStyle = lb.color;
+          pCtx.shadowColor = lb.color;
+          pCtx.shadowBlur = 12;
+          pCtx.lineWidth = 4.5;
+          pCtx.beginPath();
+          lb.pts.forEach((pt, idx) => idx === 0 ? pCtx.moveTo(pt.x, pt.y) : pCtx.lineTo(pt.x, pt.y));
+          pCtx.stroke();
+          pCtx.strokeStyle = "#ffffff";
+          pCtx.lineWidth = 2;
+          pCtx.stroke();
+          pCtx.restore();
+        }
+        for (const pt of previewSim.particles) {
+          pCtx.save();
+          pCtx.globalAlpha = Math.max(0, pt.life);
+          pCtx.fillStyle = pt.color;
+          pCtx.beginPath();
+          pCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.restore();
+        }
+        if (previewSim.flashAlpha > 0) {
+          pCtx.fillStyle = previewSim.flashColor;
+          pCtx.globalAlpha = previewSim.flashAlpha;
+          pCtx.fillRect(0, 0, cw, ch);
+        }
+
+        pCtx.restore();
+      }
+
+      function startPreviewLoop() {
+        if (previewSim.rafId) return;
+        previewSim.lastTs = performance.now();
+        const tick = (now) => {
+          if (!activePreviewSkinId) {
+            previewSim.rafId = null;
+            return;
+          }
+          const dt = Math.min(0.05, Math.max(0.001, (now - previewSim.lastTs) / 1000));
+          previewSim.lastTs = now;
+          updatePreviewSim(dt);
+          renderPreviewFrame();
+          previewSim.rafId = requestAnimationFrame(tick);
+        };
+        previewSim.rafId = requestAnimationFrame(tick);
+      }
+
+      function renderPreviewDetails() {
+        if (!activePreviewSkinId) return;
+        const skin = SKINS.find((s) => s.id === activePreviewSkinId);
+        if (!skin) return;
+        const eff = getEffectiveSkin(skin.id);
+        const owned = state.ownedSkins.includes(skin.id);
+        const equipped = state.equippedSkin === skin.id;
+        const mastery = getSkinMastery(skin.id);
+        const moves = getCharacterMoves(skin.id);
+
+        dom.previewName.textContent = eff.name;
+        dom.previewBadge.textContent = eff.badge;
+        dom.previewPlaystyle.textContent = getSkinPlaystyleTag(skin.id);
+        dom.previewDesc.textContent = eff.desc;
+
+        dom.previewPortraitWrap.style.background = `radial-gradient(circle at 50% 35%, ${skin.robeTop}77, ${skin.robeBot}cc)`;
+        dom.previewPortraitWrap.classList.toggle("mastery-frame-gold", mastery.m1);
+        dom.previewPortraitImg.src = eff.img;
+        dom.previewPortraitImg.alt = eff.name;
+        dom.previewPortraitImg.className = `w-full h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)]${eff.flipX ? " -scale-x-100" : ""}`;
+
+        const pills = [];
+        if (mastery.m1) pills.push(`<span class="px-1.5 py-0.5 rounded-md bg-amber-400/25 border border-amber-300 text-[10px] font-black text-amber-200">🖼️ Khung Vàng</span>`);
+        if (mastery.m2) pills.push(`<span class="px-1.5 py-0.5 rounded-md bg-cyan-400/20 border border-cyan-300 text-[10px] font-black text-cyan-200">✨ Xuất Hiện</span>`);
+        if (mastery.m3) pills.push(`<span class="px-1.5 py-0.5 rounded-md bg-fuchsia-400/25 border border-amber-300 text-[10px] font-black text-amber-100">👑 Chiến Thắng</span>`);
+        if (pills.length === 0) pills.push(`<span class="px-1.5 py-0.5 rounded-md bg-white/10 text-[10px] font-bold text-slate-300">Chưa mở mốc thông thạo</span>`);
+        dom.previewMasteryPills.innerHTML = pills.join("");
+
+        const skillItems = [
+          { label: "Đòn cơ bản", m: moves.fire, cls: "border-orange-400/35 bg-orange-500/10 text-orange-100" },
+          { label: "Đòn mạnh", m: moves.lightning, cls: "border-sky-400/35 bg-sky-500/10 text-sky-100" },
+          { label: "Hồi / Thủ", m: moves.heal, cls: "border-emerald-400/35 bg-emerald-500/10 text-emerald-100" },
+          { label: "Tuyệt chiêu", m: moves.ultimate, cls: "border-fuchsia-400/35 bg-fuchsia-500/10 text-fuchsia-100" }
+        ];
+        dom.previewSkillsGrid.innerHTML = skillItems.map((it) => `
+          <div class="rounded-xl px-2 py-1.5 border ${it.cls}">
+            <div class="text-[10px] opacity-80 font-bold">${it.label}</div>
+            <div class="font-black text-xs truncate">${it.m.icon} ${it.m.name}</div>
+          </div>
+        `).join("");
+
+        dom.previewMasterySummary.textContent = `${mastery.unlockedCount}/3 mốc đã mở`;
+        const milestones = [
+          {
+            title: "Mốc 1: Giải đúng 10 câu",
+            progressText: `${Math.min(mastery.solved, MASTERY_REQ.solved)}/${MASTERY_REQ.solved} câu đúng`,
+            pct: Math.min(100, Math.round((mastery.solved / MASTERY_REQ.solved) * 100)),
+            done: mastery.m1,
+            reward: "🖼️ Khung Chân Dung Vàng"
+          },
+          {
+            title: "Mốc 2: Thắng 5 ải",
+            progressText: `${Math.min(mastery.wins, MASTERY_REQ.wins)}/${MASTERY_REQ.wins} ải thắng`,
+            pct: Math.min(100, Math.round((mastery.wins / MASTERY_REQ.wins) * 100)),
+            done: mastery.m2,
+            reward: "✨ Hiệu Ứng Xuất Hiện"
+          },
+          {
+            title: "Mốc 3: Hạ 1 Boss",
+            progressText: `${Math.min(mastery.bosses, MASTERY_REQ.bosses)}/${MASTERY_REQ.bosses} boss`,
+            pct: Math.min(100, Math.round((mastery.bosses / MASTERY_REQ.bosses) * 100)),
+            done: mastery.m3,
+            reward: "👑 Hiệu Ứng Chiến Thắng"
+          }
+        ];
+        dom.previewMasteryList.innerHTML = milestones.map((ms) => `
+          <div class="rounded-xl px-2.5 py-1.5 bg-slate-950/50 border ${ms.done ? "border-amber-300/60" : "border-white/10"}">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-black ${ms.done ? "text-amber-200" : "text-slate-200"}">${ms.done ? "✓ " : ""}${ms.title}</span>
+              <span class="font-extrabold ${ms.done ? "text-emerald-300" : "text-cyan-200"}">${ms.progressText}</span>
+            </div>
+            <div class="mt-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full ${ms.done ? "bg-gradient-to-r from-amber-300 to-emerald-400" : "bg-cyan-400"}" style="width:${ms.pct}%"></div>
+            </div>
+            <div class="mt-0.5 text-[10px] font-bold text-slate-300">Thưởng hình ảnh: <span class="text-amber-200">${ms.reward}</span></div>
+          </div>
+        `).join("");
+
+        dom.previewActionsRow.innerHTML = "";
+        const mainBtn = document.createElement("button");
+        mainBtn.type = "button";
+        if (equipped) {
+          mainBtn.className = "flex-1 py-2.5 px-3 rounded-xl bg-emerald-500/25 border border-emerald-400 text-emerald-200 font-black text-xs";
+          mainBtn.textContent = "✓ Đang trang bị";
+          mainBtn.disabled = true;
+        } else if (owned) {
+          mainBtn.className = "btn-3d flex-1 py-2.5 px-3 rounded-xl bg-sky-500 text-slate-950 font-black text-xs";
+          mainBtn.textContent = "Trang bị ngay";
+          mainBtn.addEventListener("click", () => {
+            state.equippedSkin = skin.id;
+            state.player.action = null;
+            specialEffects.length = 0;
+            sound.buy();
+            dom.shopMessage.textContent = `✨ Đã chọn nhân vật ${getEffectiveSkin(skin.id).name}!`;
+            saveProgress();
+            refreshShopUI();
+            updateUI();
+            renderPreviewDetails();
+          });
+        } else {
+          mainBtn.className = "btn-3d flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 text-amber-950 font-black text-xs shadow-[0_4px_0_#92400e]";
+          mainBtn.textContent = `Mua ngay (${skin.cost} G)`;
+          mainBtn.disabled = state.player.gold < skin.cost;
+          mainBtn.addEventListener("click", () => {
+            if (state.player.gold < skin.cost) return;
+            state.player.gold -= skin.cost;
+            state.ownedSkins.push(skin.id);
+            state.equippedSkin = skin.id;
+            state.shopPurchaseCount++;
+            sound.buy();
+            dom.shopMessage.textContent = `🎉 Đã mở khóa & chọn nhân vật ${skin.name}!`;
+            checkAchievements();
+            saveProgress();
+            refreshShopUI();
+            updateUI();
+            renderPreviewDetails();
+          });
+        }
+        dom.previewActionsRow.appendChild(mainBtn);
+
+        if (owned && eff.nextEvo) {
+          const nextEvo = eff.nextEvo;
+          const lackLevel = state.player.level < nextEvo.reqLevel;
+          const lackGold = state.player.gold < nextEvo.cost;
+          const evoBtn = document.createElement("button");
+          evoBtn.type = "button";
+          evoBtn.disabled = lackLevel || lackGold;
+          evoBtn.className = "btn-3d flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-fuchsia-500 via-purple-500 to-amber-400 text-white font-black text-xs shadow-[0_3px_0_#581c87]";
+          evoBtn.textContent = lackLevel
+            ? `Cần Cấp ${nextEvo.reqLevel} • ${nextEvo.cost} G`
+            : `⚡ Tiến hóa (${nextEvo.cost} G)`;
+          evoBtn.addEventListener("click", () => {
+            if (state.player.level < nextEvo.reqLevel || state.player.gold < nextEvo.cost) return;
+            state.player.gold -= nextEvo.cost;
+            state.skinEvolutions[skin.id] = eff.evoStage + 1;
+            state.equippedSkin = skin.id;
+            state.shopPurchaseCount++;
+            sound.levelUp();
+            const evolvedName = getEffectiveSkin(skin.id).name;
+            dom.shopMessage.textContent = `🌟 Tiến hóa thành công! ${skin.name} đã thăng cấp thành ${evolvedName}!`;
+            checkAchievements();
+            saveProgress();
+            refreshShopUI();
+            updateUI();
+            renderPreviewDetails();
+          });
+          dom.previewActionsRow.appendChild(evoBtn);
+        }
+      }
+
+      function openSkinPreview(skinId) {
+        const skin = SKINS.find((s) => s.id === skinId);
+        if (!skin) return;
+        sound.click();
+        ensureSkinImagesLoaded(skin.id);
+        activePreviewSkinId = skin.id;
+        clearPreviewEffects();
+        dom.shopPanelSkins.classList.add("hidden");
+        dom.shopPreviewBox.classList.remove("hidden");
+        renderPreviewDetails();
+        if (dom.shopBodyScroll) dom.shopBodyScroll.scrollTop = 0;
+        startPreviewLoop();
+      }
+
       function switchShopTab(tab) {
         const isUpgrades = tab === "upgrades";
+        closeSkinPreview(false);
         dom.shopPanelUpgrades.classList.toggle("hidden", !isUpgrades);
         dom.shopPanelSkins.classList.toggle("hidden", isUpgrades);
         dom.tabShopUpgrades.className = isUpgrades
@@ -7481,9 +8770,8 @@
         dom.tabShopSkins.className = !isUpgrades
           ? "py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm"
           : "py-2 rounded-xl bg-white/10 text-slate-200 font-black text-xs sm:text-sm";
+        if (dom.shopBodyScroll) dom.shopBodyScroll.scrollTop = 0;
       }
-
-      let selectedSkinCategory = "all";
 
       function renderSkinsShop() {
         dom.shopPanelSkins.innerHTML = "";
@@ -7514,21 +8802,25 @@
         dom.shopPanelSkins.appendChild(catBar);
 
         const listBox = document.createElement("div");
-        listBox.className = "space-y-2.5 max-h-[48dvh] overflow-y-auto modal-scroll pr-1";
+        listBox.className = "space-y-2.5 pr-0.5";
 
         SKINS.filter((s) => selectedSkinCategory === "all" || s.category === selectedSkinCategory).forEach((skin) => {
           const eff = getEffectiveSkin(skin.id);
           const owned = state.ownedSkins.includes(skin.id);
           const equipped = state.equippedSkin === skin.id;
+          const mastery = getSkinMastery(skin.id);
+          const playstyleTag = getSkinPlaystyleTag(skin.id);
 
           const card = document.createElement("div");
-          card.className = `group glass-light rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-2.5 border transition-colors ${equipped ? "border-emerald-400/50 bg-emerald-500/10" : "border-white/10 hover:border-amber-300/35"}`;
+          card.dataset.skinId = skin.id;
+          card.className = `group glass-light cursor-pointer rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-2.5 border transition-colors ${equipped ? "border-emerald-400/50 bg-emerald-500/10" : "border-white/10 hover:border-amber-300/45"}`;
+          card.addEventListener("click", () => openSkinPreview(skin.id));
 
           const leftWrap = document.createElement("div");
           leftWrap.className = "flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1";
 
           const avatarBox = document.createElement("div");
-          avatarBox.className = "w-[64px] h-[64px] sm:w-[68px] sm:h-[68px] rounded-2xl shrink-0 border border-white/25 overflow-hidden flex items-center justify-center p-1 relative shadow-inner";
+          avatarBox.className = `w-[64px] h-[64px] sm:w-[68px] sm:h-[68px] rounded-2xl shrink-0 border border-white/25 overflow-hidden flex items-center justify-center p-1 relative shadow-inner${mastery.m1 ? " mastery-frame-gold" : ""}`;
           avatarBox.style.background = `radial-gradient(circle at 50% 35%, ${skin.robeTop}77, ${skin.robeBot}cc)`;
 
           if (eff.img) {
@@ -7560,6 +8852,13 @@
             avatarBox.appendChild(miniCanvas);
           }
 
+          if (mastery.unlockedCount > 0) {
+            const mTag = document.createElement("span");
+            mTag.className = "absolute top-0.5 right-0.5 px-1 rounded bg-amber-400 text-slate-950 font-black text-[9px] leading-tight shadow";
+            mTag.textContent = mastery.m3 ? "👑" : `★${mastery.unlockedCount}`;
+            avatarBox.appendChild(mTag);
+          }
+
           const evoStagePill = owned && eff.maxEvoStage > 0
             ? (eff.nextEvo
               ? `<span class="px-1.5 py-0.5 rounded-md bg-purple-500/30 border border-purple-300/50 text-[10px] font-black text-purple-100">★ Bậc ${eff.evoStage + 1}/${eff.maxEvoStage + 1}</span>`
@@ -7578,7 +8877,9 @@
               <span class="px-1.5 py-0.5 rounded-md bg-white/10 text-[10px] font-bold text-amber-200">${eff.badge}</span>
               ${evoStagePill}
             </div>
+            <div class="text-[11px] text-cyan-300 font-black leading-snug mt-0.5">${playstyleTag}</div>
             <div class="text-xs text-slate-300 font-semibold leading-snug mt-0.5">${eff.desc}</div>
+            <div class="text-[11px] text-amber-200/90 font-bold leading-snug mt-0.5">🏅 Thông thạo (${mastery.unlockedCount}/3): <span class="text-white">${mastery.shortStatus}</span></div>
             ${evoHintHtml}
           `;
 
@@ -7598,7 +8899,8 @@
           } else if (owned) {
             btn.className = "btn-3d px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-black text-xs whitespace-nowrap";
             btn.textContent = "Chọn ngay";
-            btn.addEventListener("click", () => {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
               state.equippedSkin = skin.id;
               state.player.action = null;
               specialEffects.length = 0;
@@ -7612,7 +8914,8 @@
             btn.className = "btn-3d px-3.5 py-2 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 text-amber-950 font-black text-xs shadow-[0_4px_0_#92400e] whitespace-nowrap";
             btn.textContent = `${skin.cost} G`;
             btn.disabled = state.player.gold < skin.cost;
-            btn.addEventListener("click", () => {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
               if (state.player.gold < skin.cost) return;
               state.player.gold -= skin.cost;
               state.ownedSkins.push(skin.id);
@@ -7628,6 +8931,16 @@
           }
           actionsCol.appendChild(btn);
 
+          const previewBtn = document.createElement("button");
+          previewBtn.type = "button";
+          previewBtn.className = "px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 border border-cyan-300/35 text-cyan-200 font-black text-[11px] whitespace-nowrap";
+          previewBtn.textContent = "👁️ Xem thử";
+          previewBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSkinPreview(skin.id);
+          });
+          actionsCol.appendChild(previewBtn);
+
           if (owned && eff.nextEvo) {
             const nextEvo = eff.nextEvo;
             const lackLevel = state.player.level < nextEvo.reqLevel;
@@ -7639,7 +8952,8 @@
             evoBtn.textContent = lackLevel
               ? `Cần Cấp ${nextEvo.reqLevel} • ${nextEvo.cost} G`
               : `⚡ Tiến hóa (${nextEvo.cost} G)`;
-            evoBtn.addEventListener("click", () => {
+            evoBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
               if (state.player.level < nextEvo.reqLevel || state.player.gold < nextEvo.cost) return;
               state.player.gold -= nextEvo.cost;
               state.skinEvolutions[skin.id] = eff.evoStage + 1;
@@ -7975,8 +9289,13 @@
       dom.btnShop.addEventListener("click", openShop);
       dom.tabShopUpgrades.addEventListener("click", () => switchShopTab("upgrades"));
       dom.tabShopSkins.addEventListener("click", () => switchShopTab("skins"));
+      if (dom.btnPreviewBack) dom.btnPreviewBack.addEventListener("click", () => { sound.click(); closeSkinPreview(true); });
+      if (dom.btnPreviewIdle) dom.btnPreviewIdle.addEventListener("click", () => { sound.click(); playPreviewMove("idle"); });
+      if (dom.btnPreviewBasic) dom.btnPreviewBasic.addEventListener("click", () => { playPreviewMove("fire"); });
+      if (dom.btnPreviewUlt) dom.btnPreviewUlt.addEventListener("click", () => { playPreviewMove("ultimate"); });
       dom.btnCloseShop.addEventListener("click", () => {
         sound.click();
+        closeSkinPreview(false);
         dom.modalShop.classList.add("hidden");
         if (state.returnToResultAfterShop) {
           state.returnToResultAfterShop = false;
