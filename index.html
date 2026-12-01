@@ -7052,7 +7052,7 @@
           spawnShockwave(playerX, groundY - 40, 96, move.coreColor);
           spawnFloatingText(playerX, groundY - 112, `+${healAmt} HP`, move.coreColor, 1.15, `${move.icon} ${move.shout}`);
           updateUI();
-          setTimeout(() => processBurnAndMonsterTurn(), 820);
+          setTimeout(() => processBurnAndMonsterTurn(false), 820);
           return;
         }
 
@@ -7405,13 +7405,22 @@
         if (m.hp <= 0) {
           triggerMonsterDissolve();
         } else {
-          setTimeout(() => processBurnAndMonsterTurn(), 700);
+          setTimeout(() => processBurnAndMonsterTurn(false), 700);
         }
       }
 
-      function processBurnAndMonsterTurn() {
+      function processBurnAndMonsterTurn(allowMonsterAttack = false) {
         const m = state.monster;
         if (m.hp <= 0) return;
+
+        const finishTurn = () => {
+          if (allowMonsterAttack) {
+            executeMonsterAttack();
+          } else {
+            state.turnLocked = false;
+            updateUI();
+          }
+        };
 
         if (m.burnTurns > 0) {
           const { groundY, monsterX } = getPositions();
@@ -7425,9 +7434,9 @@
             setTimeout(() => triggerMonsterDissolve(), 350);
             return;
           }
-          setTimeout(() => executeMonsterAttack(), 420);
+          setTimeout(finishTurn, 420);
         } else {
-          executeMonsterAttack();
+          finishTurn();
         }
       }
 
